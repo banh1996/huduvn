@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HUDU DauThau — Phần Mềm Tìm Kiếm &amp; Chọn Lọc Gói Thầu Thông Minh · Bảng Giá</title>
-  <meta name="description" content="Phần mềm tự động tìm kiếm, chấm điểm độ phù hợp (0–10 điểm) và chọn lọc gói thầu đúng năng lực, quy mô vốn và khu vực hoạt động của doanh nghiệp. Bảng giá Gói Cơ Bản 575k/tháng (6tr325/năm) · Gói Nâng Cao 962k/tháng (10tr582/năm)." />
+  <meta name="description" content="Phần mềm tự động tìm kiếm, chấm điểm độ phù hợp (0–10 điểm) và chọn lọc gói thầu đúng năng lực, quy mô vốn và khu vực hoạt động của doanh nghiệp. Bảng giá Gói Cơ Bản 6tr325/năm (575k/tháng) · Gói Nâng Cao 10tr582/năm (962k/tháng)." />
   <link rel="canonical" href="https://huduvn.com/dauthau/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://huduvn.com/dauthau/" />
@@ -908,7 +908,7 @@
     }
 
     .price-amount {
-      font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+      font-size: clamp(1.44rem, 2.2vw, 1.96rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text-main);
@@ -940,15 +940,25 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
+      gap: 4px;
       padding-top: 10px;
       border-top: 1px dashed var(--border-light);
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .setup-fee-row > span:first-child {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
     }
 
     .pricing-card.featured .setup-fee-row {
       border-top-color: rgba(148, 163, 184, 0.28);
+    }
+
+    .pricing-card.featured .setup-fee-row > span:first-child {
+      color: #94A3B8;
     }
 
     .setup-annual-val {
@@ -957,7 +967,7 @@
       align-items: baseline;
       column-gap: 5px;
       row-gap: 2px;
-      color: var(--blue-primary);
+      color: var(--text-body);
       font-weight: 700;
       font-size: 0.88rem;
       line-height: 1.35;
@@ -969,21 +979,15 @@
       align-items: baseline;
       column-gap: 5px;
       row-gap: 2px;
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.18);
-      color: #7DD3FC;
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      font-size: 0.83rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #BAE6FD;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 0.84rem;
       line-height: 1.35;
-      font-weight: 700;
-      max-width: 100%;
-    }
-
-    .annual-promo-tag {
-      white-space: nowrap;
       font-weight: 600;
-      opacity: 0.92;
+      max-width: 100%;
     }
 
     .role-quota-banner {
@@ -2533,19 +2537,19 @@
         <div class="mini-card" style="background: linear-gradient(145deg, #0B192C, #132A46); color: #F8FAFC; border-color: #38BDF8;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <span style="font-size:0.86rem; font-weight:800; color:#7DD3FC; text-transform:uppercase; letter-spacing:0.04em;" data-i18n="sc_price_head">Đăng Ký Theo Tháng Hoặc Trọn Năm</span>
-            <span style="font-size:0.82rem; background:rgba(56,189,248,0.2); color:#7DD3FC; padding:4px 11px; border-radius:99px; font-weight:700;" data-i18n="sc_price_badge">Mua Năm KM 1 Tháng</span>
+            <span style="font-size:0.82rem; background:rgba(56,189,248,0.2); color:#7DD3FC; padding:4px 11px; border-radius:99px; font-weight:700;" data-i18n="sc_price_badge">Trọn Gói Theo Năm</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div style="background:rgba(15,23,42,0.7); padding:12px 14px; border-radius:10px; border:1px solid rgba(148,163,184,0.25);">
               <div style="font-size:0.86rem; color:#CBD5E1; font-weight:700;" data-i18n="sc_s_title">GÓI CƠ BẢN</div>
-              <div style="font-size:1.3rem; font-weight:800; color:#FFFFFF; margin-top:2px;">575.000đ<span style="font-size:0.85rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_mo">/tháng</span></div>
-              <div style="font-size:0.85rem; color:#7DD3FC; font-weight:700; margin-top:4px;" data-i18n="sc_s_yr">Cả năm: 6.325.000đ/năm</div>
+              <div style="font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-top:2px; white-space:nowrap;">6.325.000đ<span style="font-size:0.8rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_yr">/năm</span></div>
+              <div style="font-size:0.8rem; color:#94A3B8; font-weight:500; margin-top:4px;" data-i18n="sc_s_mo">Theo tháng: 575.000đ/tháng</div>
               <div style="font-size:0.84rem; color:#E2E8F0; margin-top:3px;" data-i18n="sc_s_sub">01 Lĩnh vực (01 Công ty)</div>
             </div>
             <div style="background:rgba(2,132,199,0.25); padding:12px 14px; border-radius:10px; border:1px solid #38BDF8;">
               <div style="font-size:0.86rem; color:#7DD3FC; font-weight:700;" data-i18n="sc_p_title">GÓI NÂNG CAO</div>
-              <div style="font-size:1.3rem; font-weight:800; color:#7DD3FC; margin-top:2px;">962.000đ<span style="font-size:0.85rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_mo">/tháng</span></div>
-              <div style="font-size:0.85rem; color:#FFFFFF; font-weight:700; margin-top:4px;" data-i18n="sc_p_yr">Cả năm: 10.582.000đ/năm</div>
+              <div style="font-size:1.15rem; font-weight:800; color:#7DD3FC; margin-top:2px; white-space:nowrap;">10.582.000đ<span style="font-size:0.8rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_yr">/năm</span></div>
+              <div style="font-size:0.8rem; color:#CBD5E1; font-weight:500; margin-top:4px;" data-i18n="sc_p_mo">Theo tháng: 962.000đ/tháng</div>
               <div style="font-size:0.84rem; color:#BAE6FD; font-weight:700; margin-top:3px;" data-i18n="sc_p_sub">02 Lĩnh vực (02 Công ty) · SMS, Zalo</div>
             </div>
           </div>
@@ -2794,7 +2798,7 @@
         </div>
         <h2 data-i18n="price_title">Chi Phí Hợp Lý Cho Doanh Nghiệp &amp; Phòng Đấu Thầu</h2>
         <p data-i18n="price_desc">
-          Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký theo tháng hoặc <strong>mua cả năm để nhận khuyến mãi 1 tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.
+          Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký <strong>trọn gói cả năm hoặc theo tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.
         </p>
       </div>
 
@@ -2812,12 +2816,12 @@
 
           <div class="pricing-price-box">
             <div class="price-main-line">
-              <span class="price-amount">575.000đ</span>
-              <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
+              <span class="price-amount">6.325.000đ</span>
+              <span class="price-period" data-i18n="plan_per_year">/ năm</span>
             </div>
             <div class="setup-fee-row">
-              <span data-i18n="plan1_setup_lbl">Ưu đãi đăng ký cả năm:</span>
-              <strong class="setup-annual-val" data-i18n="plan1_setup_val">6.325.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span></strong>
+              <span data-i18n="plan1_setup_lbl">Đăng ký theo tháng:</span>
+              <strong class="setup-annual-val" data-i18n="plan1_setup_val">575.000đ / tháng</strong>
             </div>
           </div>
 
@@ -2868,12 +2872,12 @@
 
           <div class="pricing-price-box">
             <div class="price-main-line">
-              <span class="price-amount">962.000đ</span>
-              <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
+              <span class="price-amount">10.582.000đ</span>
+              <span class="price-period" data-i18n="plan_per_year">/ năm</span>
             </div>
             <div class="setup-fee-row">
-              <span data-i18n="plan2_setup_lbl">Ưu đãi đăng ký cả năm:</span>
-              <span class="setup-free-badge" data-i18n="plan2_setup_val">10.582.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span></span>
+              <span data-i18n="plan2_setup_lbl">Đăng ký theo tháng:</span>
+              <span class="setup-free-badge" data-i18n="plan2_setup_val">962.000đ / tháng</span>
             </div>
           </div>
 
@@ -3081,7 +3085,7 @@
             Đăng ký ngay để đội ngũ HUDU hỗ trợ thiết lập tiêu chí ngành nghề, tầm vốn và nhận ngay danh sách các gói thầu đang mở phù hợp nhất.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 0.96rem; color: #E2E8F0;">
-            <span data-i18n="cta_b1">&#10003; Mua cả năm khuyến mãi 1 tháng</span>
+            <span data-i18n="cta_b1">&#10003; Hỗ trợ cài đặt tiêu chí miễn phí</span>
             <span data-i18n="cta_b2">&#10003; Có ngay danh sách gói thầu đang mở</span>
             <span data-i18n="cta_b3">&#10003; Kèm đường dẫn gốc chính thống</span>
           </div>
@@ -3114,8 +3118,8 @@
           <div class="form-group">
             <label data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
             <select id="formProdSelect">
-              <option value="DAUTHAU_PREMIUM" data-i18n="form_opt_pro">Gói Nâng Cao (962k/tháng hoặc 10tr582/năm — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)</option>
-              <option value="DAUTHAU_BASIC" data-i18n="form_opt_starter">Gói Cơ Bản (575k/tháng hoặc 6tr325/năm — 01 Lĩnh vực / 01 Công ty)</option>
+              <option value="DAUTHAU_PREMIUM" data-i18n="form_opt_pro">Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)</option>
+              <option value="DAUTHAU_BASIC" data-i18n="form_opt_starter">Gói Cơ Bản (6tr325/năm hoặc 575k/tháng — 01 Lĩnh vực / 01 Công ty)</option>
               <option value="DAUTHAU_ENTERPRISE" data-i18n="form_opt_ent">Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)</option>
             </select>
           </div>
@@ -3325,23 +3329,23 @@
         sc_pkg_rev: "✓ Đã cập nhật thông báo mới nhất",
         sc_pkg_push: "✓ Đã báo qua Zalo & Điện thoại",
         sc_price_head: "Đăng Ký Theo Tháng Hoặc Trọn Năm",
-        sc_price_badge: "Mua Năm KM 1 Tháng",
+        sc_price_badge: "Trọn Gói Theo Năm",
         sc_s_title: "GÓI CƠ BẢN",
         sc_p_title: "GÓI NÂNG CAO",
-        sc_per_mo: "/tháng",
-        sc_s_yr: "Cả năm: 6.325.000đ/năm",
-        sc_p_yr: "Cả năm: 10.582.000đ/năm",
+        sc_per_yr: "/năm",
+        sc_s_mo: "Theo tháng: 575.000đ/tháng",
+        sc_p_mo: "Theo tháng: 962.000đ/tháng",
         sc_s_sub: "01 Lĩnh vực (01 Công ty)",
         sc_p_sub: "02 Lĩnh vực (02 Công ty) · SMS, Zalo",
         price_tag: "Bảng Giá Phần Mềm Đấu Thầu HUDU",
         price_title: "Chi Phí Hợp Lý Cho Doanh Nghiệp & Phòng Đấu Thầu",
-        price_desc: "Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký theo tháng hoặc <strong>mua cả năm để nhận khuyến mãi 1 tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.",
-        plan_per_month: "/ tháng",
+        price_desc: "Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký <strong>trọn gói cả năm hoặc theo tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.",
+        plan_per_year: "/ năm",
         plan1_tier: "GÓI TIÊU CHUẨN",
         plan1_name: "Gói Cơ Bản",
         plan1_sub: "Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực (01 công ty), cần tự động tìm và chọn lọc gói thầu hàng ngày.",
-        plan1_setup_lbl: "Ưu đãi đăng ký cả năm:",
-        plan1_setup_val: '6.325.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span>',
+        plan1_setup_lbl: "Đăng ký theo tháng:",
+        plan1_setup_val: "575.000đ / tháng",
         plan1_quota: "01 Lĩnh vực ngành nghề (01&nbsp;Công&nbsp;ty)",
         plan1_f1: "<strong>Đầy đủ công cụ tìm &amp; lọc thầu thông minh:</strong> Sử dụng toàn bộ công cụ tìm kiếm, đọc tóm tắt hồ sơ mời thầu, chấm điểm và chọn lọc gói thầu.",
         plan1_f2: "<strong>Thiết lập tiêu chí riêng biệt, bảo mật:</strong> Cài đặt ngành nghề, tầm vốn, kinh nghiệm thi công cho 01 lĩnh vực (01 công ty).",
@@ -3353,8 +3357,8 @@
         plan2_tier: "GÓI NÂNG CAO",
         plan2_name: "Gói Nâng Cao",
         plan2_sub: "Tối ưu cho doanh nghiệp hoạt động trên 02 lĩnh vực (02 công ty) và cần nhận thông báo gói thầu tức thì qua SMS, Zalo.",
-        plan2_setup_lbl: "Ưu đãi đăng ký cả năm:",
-        plan2_setup_val: '10.582.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span>',
+        plan2_setup_lbl: "Đăng ký theo tháng:",
+        plan2_setup_val: "962.000đ / tháng",
         plan2_quota: "02 Lĩnh vực ngành nghề (02&nbsp;Công&nbsp;ty)",
         plan2_f1: "<strong>Trọn bộ tính năng Gói Cơ Bản:</strong> Tự động đọc tóm tắt hồ sơ mời thầu, chấm điểm độ phù hợp và chọn lọc gói thầu đúng tầm vốn.",
         plan2_f2: "<strong>Mở rộng 02 Lĩnh vực (02 Công ty):</strong> Thiết lập tiêu chí năng lực và theo dõi đồng thời 02 lĩnh vực ngành nghề hoặc 02 công ty khác nhau.",
@@ -3408,7 +3412,7 @@
         cta_tag: "HUDU DauThau · Hỗ Trợ Cài Đặt Trọn Gói Trong 15 Phút",
         cta_title: "Sẵn Sàng Tìm Kiếm Gói Thầu Nhanh & Nhàn Hơn Cho Doanh Nghiệp?",
         cta_desc: "Đăng ký ngay để đội ngũ HUDU hỗ trợ thiết lập tiêu chí ngành nghề, tầm vốn và nhận ngay danh sách các gói thầu đang mở phù hợp nhất.",
-        cta_b1: "✓ Mua cả năm khuyến mãi 1 tháng",
+        cta_b1: "✓ Hỗ trợ cài đặt tiêu chí miễn phí",
         cta_b2: "✓ Có ngay danh sách gói thầu đang mở",
         cta_b3: "✓ Kèm đường dẫn gốc chính thống",
         cta_portal_lbl: "Hệ Thống Trực Tuyến Chính Thức",
@@ -3419,8 +3423,8 @@
         form_phone_lbl: "Số điện thoại / Zalo nhận thông báo thầu",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "Gói dịch vụ lựa chọn",
-        form_opt_pro: "Gói Nâng Cao (962k/tháng hoặc 10tr582/năm — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)",
-        form_opt_starter: "Gói Cơ Bản (575k/tháng hoặc 6tr325/năm — 01 Lĩnh vực / 01 Công ty)",
+        form_opt_pro: "Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)",
+        form_opt_starter: "Gói Cơ Bản (6tr325/năm hoặc 575k/tháng — 01 Lĩnh vực / 01 Công ty)",
         form_opt_ent: "Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)",
         form_submit: "Gửi Yêu Cầu Đăng Ký",
         form_portal_lbl: "Đã có tài khoản hoặc muốn xem thử ngay?",
@@ -3469,23 +3473,23 @@
         sc_pkg_rev: "✓ Merged revision notice (-00 → -01)",
         sc_pkg_push: "✓ Alerted via App & Zalo",
         sc_price_head: "Flexible Monthly or Discounted Annual Plans",
-        sc_price_badge: "1 Month Free Yearly",
+        sc_price_badge: "Annual & Monthly",
         sc_s_title: "BASIC PLAN",
         sc_p_title: "PREMIUM PLAN",
-        sc_per_mo: "/month",
-        sc_s_yr: "Full year: 6,325,000đ/year",
-        sc_p_yr: "Full year: 10,582,000đ/year",
+        sc_per_yr: "/year",
+        sc_s_mo: "Monthly: 575,000đ/month",
+        sc_p_mo: "Monthly: 962,000đ/month",
         sc_s_sub: "01 Domain (01 Company)",
         sc_p_sub: "02 Domains (02 Companies) · SMS, Zalo",
         price_tag: "Smart Tender Matching Pricing (HUDU DauThau)",
         price_title: "Smart Investment for Bidding & Technical Planning Teams",
-        price_desc: "Automatically discover, score, and match tenders to your capability. Choose flexible monthly billing or <strong>annual billing with 1 month free</strong>, plus free initial capability filter setup.",
-        plan_per_month: "/ month",
+        price_desc: "Automatically discover, score, and match tenders to your capability. Choose flexible <strong>annual or monthly billing</strong>, plus free initial capability filter setup.",
+        plan_per_year: "/ year",
         plan1_tier: "STANDARD · BASIC PLAN",
         plan1_name: "Basic Plan",
         plan1_sub: "Designed for contractors focusing on 01 core domain (01 company) with intelligent daily tender discovery and matching.",
-        plan1_setup_lbl: "Discounted annual billing:",
-        plan1_setup_val: '6,325,000đ / year <span class="annual-promo-tag">(1 month free)</span>',
+        plan1_setup_lbl: "Monthly billing:",
+        plan1_setup_val: "575,000đ / month",
         plan1_quota: "01 Industry Domain (01 Company)",
         plan1_f1: "<strong>Full Smart Discovery &amp; Matching Tools:</strong> Complete access to algorithmic search, E-HSMT summary extraction, scoring, and smart filtering.",
         plan1_f2: "<strong>Secure Internal Capability Criteria Setup:</strong> Configures revenue bounds, similar contract scale, construction grades (I–IV), and key equipment for <strong>01 domain (01 company)</strong> with full privacy.",
@@ -3497,8 +3501,8 @@
         plan2_tier: "ADVANCED · PREMIUM PLAN",
         plan2_name: "Premium Plan",
         plan2_sub: "Ideal for enterprises operating across 02 industry domains (02 companies) that need instant tender alerts via SMS and Zalo.",
-        plan2_setup_lbl: "Discounted annual billing:",
-        plan2_setup_val: '10,582,000đ / year <span class="annual-promo-tag">(1 month free)</span>',
+        plan2_setup_lbl: "Monthly billing:",
+        plan2_setup_val: "962,000đ / month",
         plan2_quota: "02 Industry Domains (02 Companies)",
         plan2_f1: "<strong>Everything in Basic Plan:</strong> 2-tier algorithmic capability analysis, PDF E-HSMT Chapter III &amp; V extraction, region/province priority, negative sector exclusion, and Financial Scale matching.",
         plan2_f2: "<strong>Expanded to 02 Domains (02 Companies):</strong> Configure capability criteria and track tenders simultaneously across 02 distinct domains or 02 separate companies.",
@@ -3552,7 +3556,7 @@
         cta_tag: "HUDU DauThau · Fast 15-Minute Activation",
         cta_title: "Ready to Automate Tender Discovery for Your Business?",
         cta_desc: "Register now to configure secure internal Financial Scale capability filters and receive your matched open tenders today.",
-        cta_b1: "✓ 1 Month Free on Annual Billing",
+        cta_b1: "✓ Free Capability Criteria Setup",
         cta_b2: "✓ Instant Scan of Open Tenders",
         cta_b3: "✓ Official Source Links Preserved",
         cta_portal_lbl: "Official Web App Platform",
@@ -3563,8 +3567,8 @@
         form_phone_lbl: "Phone Number / Email for Tender Alerts",
         form_phone_ph: "090x xxx xxx / bidding@company.vn",
         form_plan_lbl: "Select Subscription Plan",
-        form_opt_pro: "DauThau Premium Plan (962k/mo or 10.582M/year — 02 Domains / 02 Companies · SMS, Zalo Alerts)",
-        form_opt_starter: "DauThau Basic Plan (575k/mo or 6.325M/year — 01 Domain / 01 Company)",
+        form_opt_pro: "DauThau Premium Plan (10.582M/year or 962k/mo — 02 Domains / 02 Companies · SMS, Zalo Alerts)",
+        form_opt_starter: "DauThau Basic Plan (6.325M/year or 575k/mo — 01 Domain / 01 Company)",
         form_opt_ent: "DauThau Enterprise Plan (Unlimited Domains · Multi-Company & Custom Integration)",
         form_submit: "Request Account Activation",
         form_portal_lbl: "Direct portal access:",
@@ -3613,23 +3617,23 @@
         sc_pkg_rev: "✓ Enmienda unificada (-00 → -01)",
         sc_pkg_push: "✓ Notificado por App y Zalo",
         sc_price_head: "Planes Mensuales Flexibles o Ahorro Anual",
-        sc_price_badge: "1 Mes Gratis Anual",
+        sc_price_badge: "Anual y Mensual",
         sc_s_title: "PLAN BASIC",
         sc_p_title: "PLAN PREMIUM",
-        sc_per_mo: "/mes",
-        sc_s_yr: "Anual: 6.325.000đ/año",
-        sc_p_yr: "Anual: 10.582.000đ/año",
+        sc_per_yr: "/año",
+        sc_s_mo: "Mensual: 575.000đ/mes",
+        sc_p_mo: "Mensual: 962.000đ/mes",
         sc_s_sub: "01 Dominio (01 Empresa)",
         sc_p_sub: "02 Dominios (02 Empresas) · SMS, Zalo",
         price_tag: "Precios del Sistema de Licitaciones Inteligentes (HUDU DauThau)",
         price_title: "Inversión Óptima para Departamentos de Licitaciones",
-        price_desc: "Busque, califique y seleccione licitaciones automáticamente. Pago mensual flexible o <strong>plan anual con 1 mes gratis</strong>, más configuración inicial gratuita de criterios.",
-        plan_per_month: "/ mes",
+        price_desc: "Busque, califique y seleccione licitaciones automáticamente. Flexibilidad de <strong>pago anual o mensual</strong>, más configuración inicial gratuita de criterios.",
+        plan_per_year: "/ año",
         plan1_tier: "ESTÁNDAR · PLAN BASIC",
         plan1_name: "Plan Basic",
         plan1_sub: "Para contratistas enfocados en 01 dominio principal (01 empresa) con búsqueda y filtrado inteligente diario de licitaciones.",
-        plan1_setup_lbl: "Oferta pago anual completo:",
-        plan1_setup_val: '6.325.000đ / año <span class="annual-promo-tag">(1 mes gratis)</span>',
+        plan1_setup_lbl: "Pago mensual:",
+        plan1_setup_val: "575.000đ / mes",
         plan1_quota: "01 Dominio Sectorial (01 Empresa)",
         plan1_f1: "<strong>Herramientas completas de búsqueda y filtrado inteligente:</strong> Acceso a todo el análisis algorítmico, resumen de pliegos, calificación y selección.",
         plan1_f2: "<strong>Configuración Segura de Criterios de Capacidad:</strong> Establece rangos de facturación, contratos similares, grado de obra (I–IV) y equipos para <strong>01 dominio (01 empresa)</strong> con total privacidad interna.",
@@ -3641,8 +3645,8 @@
         plan2_tier: "AVANZADO · PLAN PREMIUM",
         plan2_name: "Plan Premium",
         plan2_sub: "Óptimo para empresas que operan en 02 dominios (02 empresas) y necesitan alertas inmediatas por SMS y Zalo.",
-        plan2_setup_lbl: "Oferta pago anual completo:",
-        plan2_setup_val: '10.582.000đ / año <span class="annual-promo-tag">(1 mes gratis)</span>',
+        plan2_setup_lbl: "Pago mensual:",
+        plan2_setup_val: "962.000đ / mes",
         plan2_quota: "02 Dominios Sectoriales (02 Empresas)",
         plan2_f1: "<strong>Todo lo incluido en el Plan Basic:</strong> Análisis algorítmico de 2 niveles, extracción PDF de Capítulos III y V, prioridad por región/provincia, exclusión de sectores no deseados y filtro Suelo/Techo.",
         plan2_f2: "<strong>Ampliado a 02 Dominios (02 Empresas):</strong> Configure criterios y busque licitaciones simultáneamente en 02 áreas sectoriales o 02 empresas diferentes.",
@@ -3696,7 +3700,7 @@
         cta_tag: "HUDU DauThau · Activación Rápida en 15 Minutos",
         cta_title: "¿Listo para Automatizar la Búsqueda de Licitaciones?",
         cta_desc: "Regístrese hoy para configurar sus filtros Suelo/Techo con privacidad interna y recibir al instante las licitaciones abiertas compatibles.",
-        cta_b1: "✓ 1 Mes Gratis en Pago Anual",
+        cta_b1: "✓ Configuración Inicial de Criterios Gratis",
         cta_b2: "✓ Escaneo inmediato de licitaciones vigentes",
         cta_b3: "✓ Enlaces oficiales de origen garantizados",
         cta_portal_lbl: "Plataforma Web App Oficial",
@@ -3707,8 +3711,8 @@
         form_phone_lbl: "Teléfono / Correo para recibir alertas",
         form_phone_ph: "090x xxx xxx / licitaciones@empresa.vn",
         form_plan_lbl: "Plan seleccionado",
-        form_opt_pro: "DauThau Plan Premium (962k/mes o 10,582M/año — 02 Dominios / 02 Empresas · SMS, Zalo)",
-        form_opt_starter: "DauThau Plan Basic (575k/mes o 6,325M/año — 01 Dominio / 01 Empresa)",
+        form_opt_pro: "DauThau Plan Premium (10,582M/año o 962k/mes — 02 Dominios / 02 Empresas · SMS, Zalo)",
+        form_opt_starter: "DauThau Plan Basic (6,325M/año o 575k/mes — 01 Dominio / 01 Empresa)",
         form_opt_ent: "DauThau Plan Enterprise (Dominios Ilimitados · Multiempresa e Integración a Medida)",
         form_submit: "Solicitar Activación de Cuenta",
         form_portal_lbl: "Acceso directo al sistema:",
@@ -3757,23 +3761,23 @@
         sc_pkg_rev: "✓ 已合并修正公告 (-00 → -01)",
         sc_pkg_push: "✓ 已通过 App 与 Zalo 推送",
         sc_price_head: "支持按月灵活订阅或包年特惠",
-        sc_price_badge: "包年赠送 1 个月",
+        sc_price_badge: "年付 / 月付",
         sc_s_title: "基础版 BASIC",
         sc_p_title: "高级版 PREMIUM",
-        sc_per_mo: "/月",
-        sc_s_yr: "包年特惠: 6,325,000đ/年",
-        sc_p_yr: "包年特惠: 10,582,000đ/年",
+        sc_per_yr: "/年",
+        sc_s_mo: "按月: 575,000đ/月",
+        sc_p_mo: "按月: 962,000đ/月",
         sc_s_sub: "01 个领域 (01 家公司)",
         sc_p_sub: "02 个领域 (02 家公司) · SMS, Zalo",
         price_tag: "智能招投标匹配系统价格表 (HUDU DauThau)",
         price_title: "为投标部与市场经营部打造的高回报投资",
-        price_desc: "自动搜标、评分并精准匹配能力范围。支持按月灵活订阅或<strong>包年赠送 1 个月</strong>，免费初始化内部能力筛选指标。",
-        plan_per_month: "/ 月",
+        price_desc: "自动搜标、评分并精准匹配能力范围。支持灵活<strong>包年或按月订阅</strong>，免费初始化内部能力筛选指标。",
+        plan_per_year: "/ 年",
         plan1_tier: "标准版 · BASIC",
         plan1_name: "Basic 套餐",
         plan1_sub: "适合专注于 01 个核心领域（01 家公司）的承包商，日常自动搜标并精准筛选合适标段。",
-        plan1_setup_lbl: "包年特惠价格：",
-        plan1_setup_val: '6,325,000đ / 年 <span class="annual-promo-tag">(赠送1个月)</span>',
+        plan1_setup_lbl: "按月订阅：",
+        plan1_setup_val: "575,000đ / 月",
         plan1_quota: "01 个业务领域 (01 家公司)",
         plan1_f1: "<strong>完整智能搜标与筛标工具：</strong>开放全部算法解析、标书摘要提取、多维评分与智能筛选功能。",
         plan1_f2: "<strong>安全配置内部企业能力指标：</strong>配置年均营收、类似合同规模、工程等级（一至四级）与核心设备，管理 <strong>01 个领域（01 家公司）</strong>，全面保护数据隐私。",
@@ -3785,8 +3789,8 @@
         plan2_tier: "高级版 · PREMIUM",
         plan2_name: "Premium 套餐",
         plan2_sub: "专为跨 02 个业务领域（02 家公司）经营、需要通过 SMS 与 Zalo 即时接收标讯的企业打造。",
-        plan2_setup_lbl: "包年特惠价格：",
-        plan2_setup_val: '10,582,000đ / 年 <span class="annual-promo-tag">(赠送1个月)</span>',
+        plan2_setup_lbl: "按月订阅：",
+        plan2_setup_val: "962,000đ / 月",
         plan2_quota: "02 个业务领域 (02 家公司)",
         plan2_f1: "<strong>包含 Basic 套餐全部功能：</strong>涵盖双层算法能力核验、PDF 标书第三章与第五章提取、区域/省市优先、自动排除不做行业及上下限精准匹配。",
         plan2_f2: "<strong>扩展至 02 个领域 (02 家公司)：</strong>可同时为企业旗下的 02 个业务领域或 02 家不同公司独立配置能力标准并追踪标讯。",
@@ -3840,7 +3844,7 @@
         cta_tag: "HUDU DauThau · 15 分钟快速开通",
         cta_title: "准备好为您的企业实现自动化搜标与筛标了吗？",
         cta_desc: "立即登记，安全配置企业能力上下限匹配区间，并在今天获取所有匹配的在招项目清单。",
-        cta_b1: "✓ 包年订阅赠送 1 个月",
+        cta_b1: "✓ 免费初始化能力标准",
         cta_b2: "✓ 自动扫描当前全部有效在招项目",
         cta_b3: "✓ 完整保留官方原始招标链接",
         cta_portal_lbl: "官方 Web App 平台",
@@ -3851,8 +3855,8 @@
         form_phone_lbl: "接收标讯的联系电话 / 企业邮箱",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "选择服务套餐",
-        form_opt_pro: "DauThau Premium 套餐 (962k/月 或 1,058.2万盾/年 — 02 领域 / 02 公司 · SMS, Zalo)",
-        form_opt_starter: "DauThau Basic 套餐 (575k/月 或 632.5万盾/年 — 01 领域 / 01 公司)",
+        form_opt_pro: "DauThau Premium 套餐 (1,058.2万盾/年 或 962k/月 — 02 领域 / 02 公司 · SMS, Zalo)",
+        form_opt_starter: "DauThau Basic 套餐 (632.5万盾/年 或 575k/月 — 01 领域 / 01 公司)",
         form_opt_ent: "DauThau Enterprise 套餐 (不限领域 · 多公司与专属系统对接)",
         form_submit: "提交账号激活申请",
         form_portal_lbl: "直接访问系统平台：",
@@ -3901,23 +3905,23 @@
         sc_pkg_rev: "✓ 訂正公告を統合済 (-00 → -01)",
         sc_pkg_push: "✓ アプリ＆Zaloで通知済",
         sc_price_head: "柔軟な月額プラン・お得な年額一括プラン",
-        sc_price_badge: "年額1ヶ月無料",
+        sc_price_badge: "年額・月額対応",
         sc_s_title: "BASIC プラン",
         sc_p_title: "PREMIUM プラン",
-        sc_per_mo: "/月",
-        sc_s_yr: "年額一括: 6,325,000đ/年",
-        sc_p_yr: "年額一括: 10,582,000đ/年",
+        sc_per_yr: "/年",
+        sc_s_mo: "月額: 575,000đ/月",
+        sc_p_mo: "月額: 962,000đ/月",
         sc_s_sub: "01 事業領域 (01社)",
         sc_p_sub: "02 事業領域 (02社) · SMS, Zalo",
         price_tag: "スマート入札マッチングシステム料金表 (HUDU DauThau)",
         price_title: "入札担当部門・技術営業チームに最適な投資",
-        price_desc: "入札案件を自動で検索・採点・選別。柔軟な月額払いまたは<strong>1ヶ月無料特典付きの年額払い</strong>を選択でき、能力基準の初期設定は無料です。",
-        plan_per_month: "/ 月",
+        price_desc: "入札案件を自動で検索・採点・選別。柔軟な<strong>年額払い・月額払い</strong>を選択でき、能力基準の初期設定は無料です。",
+        plan_per_year: "/ 年",
         plan1_tier: "スタンダード · BASIC",
         plan1_name: "Basic プラン",
         plan1_sub: "01つの事業領域（01社）に特化し、毎日の入札案件発掘・選別を自動化したい企業に最適です。",
-        plan1_setup_lbl: "年額一括払い優待価格：",
-        plan1_setup_val: '6,325,000đ / 年 <span class="annual-promo-tag">(1ヶ月無料)</span>',
+        plan1_setup_lbl: "月額プラン：",
+        plan1_setup_val: "575,000đ / 月",
         plan1_quota: "01 事業領域 (01社)",
         plan1_f1: "<strong>充実のスマート入札検索・選別ツール：</strong>アルゴリズム解析、仕様書要約、適合度スコアリング、スマートフィルタを完備。",
         plan1_f2: "<strong>安全な社内能力基準の設定：</strong>平均売上高、類似契約規模、工事等級（I〜IV級）、主要機材を安全に設定し<strong>01領域（01社）</strong>を管理。",
@@ -3929,8 +3933,8 @@
         plan2_tier: "アドバンス · PREMIUM",
         plan2_name: "Premium プラン",
         plan2_sub: "02つの事業領域（02社）を展開し、SMSおよびZaloで入札通知をリアルタイムに受け取りたい企業に最適です。",
-        plan2_setup_lbl: "年額一括払い優待価格：",
-        plan2_setup_val: '10,582,000đ / 年 <span class="annual-promo-tag">(1ヶ月無料)</span>',
+        plan2_setup_lbl: "月額プラン：",
+        plan2_setup_val: "962,000đ / 月",
         plan2_quota: "02 事業領域 (02社)",
         plan2_f1: "<strong>Basic プランの全機能を収録：</strong>2段階アルゴリズム能力解析、PDF第III章・第V章抽出、地域・省市優先、対象外業種の自動除外、下限/上限マッチングを完備。",
         plan2_f2: "<strong>02つの事業領域 (02社) に対応：</strong>異なる2つの事業領域または2社分の能力基準設定と案件追跡を同時に実行可能。",
@@ -3984,7 +3988,7 @@
         cta_tag: "HUDU DauThau · 最短15分でスピード開通",
         cta_title: "貴社の入札案件発掘を今すぐ自動化しませんか？",
         cta_desc: "今すぐお申し込みいただくと、安全な社内下限/上限レンジ設定により、公募中の適合案件リストを即日お届けします。",
-        cta_b1: "✓ 年額プランで1ヶ月無料",
+        cta_b1: "✓ 能力基準の初期設定無料",
         cta_b2: "✓ 公募中の全案件を即時自動スキャン",
         cta_b3: "✓ 公式の元リンクを完全保持",
         cta_portal_lbl: "公式 Web App プラットフォーム",
@@ -3995,8 +3999,8 @@
         form_phone_lbl: "通知を受け取る電話番号 / メールアドレス",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "ご希望のプラン",
-        form_opt_pro: "DauThau Premium プラン (962k/月 または 1,058.2万VND/年 — 02 領域 / 02社 · SMS, Zalo)",
-        form_opt_starter: "DauThau Basic プラン (575k/月 または 632.5万VND/年 — 01 領域 / 01社)",
+        form_opt_pro: "DauThau Premium プラン (1,058.2万VND/年 または 962k/月 — 02 領域 / 02社 · SMS, Zalo)",
+        form_opt_starter: "DauThau Basic プラン (632.5万VND/年 または 575k/月 — 01 領域 / 01社)",
         form_opt_ent: "DauThau Enterprise プラン (領域無制限 · 複数企業＆専用連携)",
         form_submit: "アカウント有効化を申し込む",
         form_portal_lbl: "システムへ直接アクセス：",
@@ -4045,23 +4049,23 @@
         sc_pkg_rev: "✓ 정정공고 자동 병합 완료 (-00 → -01)",
         sc_pkg_push: "✓ 앱 & Zalo 알림 발송 완료",
         sc_price_head: "유연한 월간 구독 또는 연간 할인 요금제",
-        sc_price_badge: "연간 1개월 무료",
+        sc_price_badge: "연간 · 월간 지원",
         sc_s_title: "BASIC 플랜",
         sc_p_title: "PREMIUM 플랜",
-        sc_per_mo: "/월",
-        sc_s_yr: "연간 결제: 6,325,000đ/년",
-        sc_p_yr: "연간 결제: 10,582,000đ/년",
+        sc_per_yr: "/년",
+        sc_s_mo: "월간: 575,000đ/월",
+        sc_p_mo: "월간: 962,000đ/월",
         sc_s_sub: "01개 분야 (01개 기업)",
         sc_p_sub: "02개 분야 (02개 기업) · SMS, Zalo",
         price_tag: "스마트 입찰 매칭 시스템 요금표 (HUDU DauThau)",
         price_title: "입찰팀 및 기술영업부를 위한 최적의 투자",
-        price_desc: "기업 역량에 맞는 입찰 공고를 자동으로 검색·평가·선별합니다. 월간 구독 또는 <strong>1개월 무료 연간 구독</strong>을 선택할 수 있으며 초기 기준 세팅비가 무료입니다.",
-        plan_per_month: "/ 월",
+        price_desc: "기업 역량에 맞는 입찰 공고를 자동으로 검색·평가·선별합니다. <strong>연간 또는 월간 구독</strong>을 선택할 수 있으며 초기 기준 세팅비가 무료입니다.",
+        plan_per_year: "/ 년",
         plan1_tier: "스탠다드 · BASIC",
         plan1_name: "Basic 플랜",
         plan1_sub: "01개 핵심 사업 분야(01개 기업)에 집중하며 매일 입찰 공고를 자동으로 탐색·선별하고자 하는 기업에 적합합니다.",
-        plan1_setup_lbl: "연간 일시불 할인 혜택:",
-        plan1_setup_val: '6,325,000đ / 년 <span class="annual-promo-tag">(1개월 무료)</span>',
+        plan1_setup_lbl: "월간 결제:",
+        plan1_setup_val: "575,000đ / 월",
         plan1_quota: "01개 전문 분야 (01개 기업)",
         plan1_f1: "<strong>완벽한 스마트 입찰 검색·선별 도구:</strong> 알고리즘 문서 분석, 입찰서 요약, 다차원 점수 산출 및 스마트 필터링 기능을 모두 제공합니다.",
         plan1_f2: "<strong>안전한 내부 기업 역량 기준 설정:</strong> 연평균 매출, 유사 계약 실적, 공사 등급(I~IV급) 및 주요 장비를 안전하게 표준화하여 <strong>01개 분야(01개 기업)</strong>를 설정합니다.",
@@ -4073,8 +4077,8 @@
         plan2_tier: "어드밴스드 · PREMIUM",
         plan2_name: "Premium 플랜",
         plan2_sub: "02개 사업 분야(02개 기업)를 운영하며 SMS와 Zalo로 실시간 입찰 알림을 받아야 하는 기업에 최적입니다.",
-        plan2_setup_lbl: "연간 일시불 할인 혜택:",
-        plan2_setup_val: '10,582,000đ / 년 <span class="annual-promo-tag">(1개월 무료)</span>',
+        plan2_setup_lbl: "월간 결제:",
+        plan2_setup_val: "962,000đ / 월",
         plan2_quota: "02개 전문 분야 (02개 기업)",
         plan2_f1: "<strong>Basic 플랜의 모든 기능 포함:</strong> 2단계 알고리즘 역량 분석, PDF 제3장·제5장 추출, 권역/시·도 우선순위, 비수행 업종 자동 제외 및 하한/상한 매칭 완비.",
         plan2_f2: "<strong>02개 전문 분야 (02개 기업) 확장:</strong> 서로 다른 02개 사업 분야 또는 02개 기업의 역량 기준을 설정하고 동시에 입찰 추적.",
@@ -4128,7 +4132,7 @@
         cta_tag: "HUDU DauThau · 15분 내 신속 개통",
         cta_title: "귀사의 입찰 발굴 프로세스를 지금 자동화하시겠습니까?",
         cta_desc: "지금 신청하여 사내 보안 하한/상한 역량 기준을 설정하고 오늘 바로 진행 중인 맞춤 입찰 목록을 받아보세요.",
-        cta_b1: "✓ 연간 결제 시 1개월 무료",
+        cta_b1: "✓ 초기 역량 기준 세팅 무료",
         cta_b2: "✓ 진행 중인 입찰 공고 즉시 자동 스캔",
         cta_b3: "✓ 공식 원본 입찰 링크 완벽 보존",
         cta_portal_lbl: "공식 웹 앱 플랫폼",
@@ -4139,8 +4143,8 @@
         form_phone_lbl: "입찰 알림을 받을 연락처 / 이메일",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "선택 요금제",
-        form_opt_pro: "DauThau Premium 플랜 (962k/월 또는 1,058.2만동/년 — 02개 분야 / 02개 기업 · SMS, Zalo)",
-        form_opt_starter: "DauThau Basic 플랜 (575k/월 또는 632.5만동/년 — 01개 분야 / 01개 기업)",
+        form_opt_pro: "DauThau Premium 플랜 (1,058.2만동/년 또는 962k/월 — 02개 분야 / 02개 기업 · SMS, Zalo)",
+        form_opt_starter: "DauThau Basic 플랜 (632.5만동/년 또는 575k/월 — 01개 분야 / 01개 기업)",
         form_opt_ent: "DauThau Enterprise 플랜 (무제한 분야 · 다중 기업 및 맞춤형 연동)",
         form_submit: "계정 개통 요청하기",
         form_portal_lbl: "시스템 직접 접속:",
