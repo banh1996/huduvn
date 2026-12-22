@@ -771,6 +771,58 @@
       line-height: 1.62;
     }
 
+    .billing-toggle-wrap {
+      margin: -18px auto 34px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 99px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+
+    body.dark-mode .billing-toggle {
+      background: rgba(15, 35, 62, 0.85);
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+
+    .billing-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .billing-toggle-btn:not(.active) {
+      color: #CBD5E1;
+    }
+
+    .billing-toggle-btn.active {
+      background: linear-gradient(135deg, #0052A3 0%, #0284C7 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 102, 204, 0.28);
+    }
+
+    .billing-toggle-btn:focus-visible {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 2px;
+    }
+
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -898,6 +950,44 @@
       border-color: rgba(125, 211, 252, 0.32);
     }
 
+    .price-strike-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      min-height: 22px;
+      margin-bottom: 4px;
+    }
+
+    .price-strike-amount {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      opacity: 0.85;
+    }
+
+    .price-strike-period {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    .pricing-card.featured .price-strike-amount,
+    .pricing-card.featured .price-strike-period {
+      color: #94A3B8;
+    }
+
+    .price-strike-spacer {
+      visibility: hidden;
+      user-select: none;
+    }
+
+    #pricingGrid[data-billing="monthly"] .price-strike-row {
+      display: none;
+    }
+
     .price-main-line {
       display: flex;
       align-items: baseline;
@@ -908,7 +998,7 @@
     }
 
     .price-amount {
-      font-size: clamp(1.44rem, 2.2vw, 1.96rem);
+      font-size: clamp(1.62rem, 2.25vw, 2.1rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text-main);
@@ -967,7 +1057,7 @@
       align-items: baseline;
       column-gap: 5px;
       row-gap: 2px;
-      color: var(--text-body);
+      color: var(--blue-primary);
       font-weight: 700;
       font-size: 0.88rem;
       line-height: 1.35;
@@ -2270,6 +2360,13 @@
       .section-header p {
         font-size: 0.92rem;
       }
+      .billing-toggle-wrap {
+        margin: -10px auto 26px;
+      }
+      .billing-toggle-btn {
+        padding: 8px 13px;
+        font-size: 0.8rem;
+      }
       .pricing-card,
       .benefit-card,
       .contact-form {
@@ -2542,15 +2639,17 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div style="background:rgba(15,23,42,0.7); padding:12px 14px; border-radius:10px; border:1px solid rgba(148,163,184,0.25);">
               <div style="font-size:0.86rem; color:#CBD5E1; font-weight:700;" data-i18n="sc_s_title">GÓI CƠ BẢN</div>
-              <div style="font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-top:2px; white-space:nowrap;">6.325.000đ<span style="font-size:0.8rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_yr">/năm</span></div>
-              <div style="font-size:0.8rem; color:#94A3B8; font-weight:500; margin-top:4px;" data-i18n="sc_s_mo">Theo tháng: 575.000đ/tháng</div>
-              <div style="font-size:0.84rem; color:#E2E8F0; margin-top:3px;" data-i18n="sc_s_sub">01 Lĩnh vực (01 Công ty)</div>
+              <div style="font-size:0.78rem; color:#94A3B8; margin-top:2px; text-decoration:line-through;"><span id="scP1Strike">575.000đ</span><span data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-top:1px; white-space:nowrap;"><span id="scP1Main">~527.000đ</span><span style="font-size:0.78rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:0.8rem; color:#7DD3FC; font-weight:600; margin-top:4px;" data-i18n="sc_s_yr">Cả năm: 6.325.000đ/năm</div>
+              <div style="font-size:0.82rem; color:#E2E8F0; margin-top:3px;" data-i18n="sc_s_sub">01 Lĩnh vực (01 Công ty)</div>
             </div>
             <div style="background:rgba(2,132,199,0.25); padding:12px 14px; border-radius:10px; border:1px solid #38BDF8;">
               <div style="font-size:0.86rem; color:#7DD3FC; font-weight:700;" data-i18n="sc_p_title">GÓI NÂNG CAO</div>
-              <div style="font-size:1.15rem; font-weight:800; color:#7DD3FC; margin-top:2px; white-space:nowrap;">10.582.000đ<span style="font-size:0.8rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_yr">/năm</span></div>
-              <div style="font-size:0.8rem; color:#CBD5E1; font-weight:500; margin-top:4px;" data-i18n="sc_p_mo">Theo tháng: 962.000đ/tháng</div>
-              <div style="font-size:0.84rem; color:#BAE6FD; font-weight:700; margin-top:3px;" data-i18n="sc_p_sub">02 Lĩnh vực (02 Công ty) · SMS, Zalo</div>
+              <div style="font-size:0.78rem; color:#94A3B8; margin-top:2px; text-decoration:line-through;"><span id="scP2Strike">962.000đ</span><span data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:1.15rem; font-weight:800; color:#7DD3FC; margin-top:1px; white-space:nowrap;"><span id="scP2Main">~882.000đ</span><span style="font-size:0.78rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:0.8rem; color:#FFFFFF; font-weight:600; margin-top:4px;" data-i18n="sc_p_yr">Cả năm: 10.582.000đ/năm</div>
+              <div style="font-size:0.82rem; color:#BAE6FD; font-weight:700; margin-top:3px;" data-i18n="sc_p_sub">02 Lĩnh vực (02 Công ty) · SMS, Zalo</div>
             </div>
           </div>
         </div>
@@ -2802,7 +2901,18 @@
         </p>
       </div>
 
-      <div class="pricing-grid">
+      <div class="billing-toggle-wrap">
+        <div class="billing-toggle" role="group" aria-label="Chu kỳ thanh toán">
+          <button type="button" class="billing-toggle-btn active" id="billBtnAnnual" data-cycle="annual" aria-pressed="true" onclick="setBillingCycle('annual')">
+            <span data-i18n="bill_annual">Thanh toán theo Năm</span>
+          </button>
+          <button type="button" class="billing-toggle-btn" id="billBtnMonthly" data-cycle="monthly" aria-pressed="false" onclick="setBillingCycle('monthly')">
+            <span data-i18n="bill_monthly">Thanh toán theo Tháng</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid" data-billing="annual">
         <!-- PLAN 1: BASIC -->
         <div class="pricing-card">
           <div class="pricing-tier-label">
@@ -2815,13 +2925,19 @@
           </p>
 
           <div class="pricing-price-box">
-            <div class="price-main-line">
-              <span class="price-amount">6.325.000đ</span>
-              <span class="price-period" data-i18n="plan_per_year">/ năm</span>
+            <div>
+              <div class="price-strike-row" id="plan1StrikeRow">
+                <span class="price-strike-amount" id="plan1Strike">575.000đ</span>
+                <span class="price-strike-period" data-i18n="plan_per_month">/ tháng</span>
+              </div>
+              <div class="price-main-line">
+                <span class="price-amount" id="plan1MainPrice">~527.000đ</span>
+                <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
+              </div>
             </div>
             <div class="setup-fee-row">
-              <span data-i18n="plan1_setup_lbl">Đăng ký theo tháng:</span>
-              <strong class="setup-annual-val" data-i18n="plan1_setup_val">575.000đ / tháng</strong>
+              <span id="plan1BillLbl">Thanh toán cả năm:</span>
+              <strong class="setup-annual-val" id="plan1BillVal">6.325.000đ / năm</strong>
             </div>
           </div>
 
@@ -2871,13 +2987,19 @@
           </p>
 
           <div class="pricing-price-box">
-            <div class="price-main-line">
-              <span class="price-amount">10.582.000đ</span>
-              <span class="price-period" data-i18n="plan_per_year">/ năm</span>
+            <div>
+              <div class="price-strike-row" id="plan2StrikeRow">
+                <span class="price-strike-amount" id="plan2Strike">962.000đ</span>
+                <span class="price-strike-period" data-i18n="plan_per_month">/ tháng</span>
+              </div>
+              <div class="price-main-line">
+                <span class="price-amount" id="plan2MainPrice">~882.000đ</span>
+                <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
+              </div>
             </div>
             <div class="setup-fee-row">
-              <span data-i18n="plan2_setup_lbl">Đăng ký theo tháng:</span>
-              <span class="setup-free-badge" data-i18n="plan2_setup_val">962.000đ / tháng</span>
+              <span id="plan2BillLbl">Thanh toán cả năm:</span>
+              <span class="setup-free-badge" id="plan2BillVal">10.582.000đ / năm</span>
             </div>
           </div>
 
@@ -2926,9 +3048,12 @@
           </p>
 
           <div class="pricing-price-box">
-            <div class="price-main-line">
-              <span class="price-amount price-custom" data-i18n="plan3_price">Báo giá riêng</span>
-              <span class="price-period" data-i18n="plan3_period">/ theo quy mô đơn vị</span>
+            <div>
+              <div class="price-strike-row price-strike-spacer" aria-hidden="true">&nbsp;</div>
+              <div class="price-main-line">
+                <span class="price-amount price-custom" data-i18n="plan3_price">Báo giá riêng</span>
+                <span class="price-period" data-i18n="plan3_period">/ theo quy mô đơn vị</span>
+              </div>
             </div>
             <div class="setup-fee-row">
               <span data-i18n="plan3_setup_lbl">Triển khai &amp; Cài đặt:</span>
@@ -3332,15 +3457,26 @@
         sc_price_badge: "Trọn Gói Theo Năm",
         sc_s_title: "GÓI CƠ BẢN",
         sc_p_title: "GÓI NÂNG CAO",
-        sc_per_yr: "/năm",
-        sc_s_mo: "Theo tháng: 575.000đ/tháng",
-        sc_p_mo: "Theo tháng: 962.000đ/tháng",
+        sc_per_mo: "/tháng",
+        sc_s_yr: "Cả năm: 6.325.000đ/năm",
+        sc_p_yr: "Cả năm: 10.582.000đ/năm",
         sc_s_sub: "01 Lĩnh vực (01 Công ty)",
         sc_p_sub: "02 Lĩnh vực (02 Công ty) · SMS, Zalo",
         price_tag: "Bảng Giá Phần Mềm Đấu Thầu HUDU",
         price_title: "Chi Phí Hợp Lý Cho Doanh Nghiệp & Phòng Đấu Thầu",
         price_desc: "Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký <strong>trọn gói cả năm hoặc theo tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.",
-        plan_per_year: "/ năm",
+        bill_annual: "Thanh toán theo Năm",
+        bill_monthly: "Thanh toán theo Tháng",
+        plan_per_month: "/ tháng",
+        plan_bill_yr_lbl: "Thanh toán cả năm:",
+        plan1_bill_yr_val: "6.325.000đ / năm",
+        plan2_bill_yr_val: "10.582.000đ / năm",
+        plan_bill_mo_lbl: "Chu kỳ thanh toán:",
+        plan_bill_mo_val: "Thanh toán linh hoạt hàng tháng",
+        p1_mo_price: "575.000đ",
+        p1_yr_eff: "~527.000đ",
+        p2_mo_price: "962.000đ",
+        p2_yr_eff: "~882.000đ",
         plan1_tier: "GÓI TIÊU CHUẨN",
         plan1_name: "Gói Cơ Bản",
         plan1_sub: "Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực (01 công ty), cần tự động tìm và chọn lọc gói thầu hàng ngày.",
@@ -3476,15 +3612,26 @@
         sc_price_badge: "Annual & Monthly",
         sc_s_title: "BASIC PLAN",
         sc_p_title: "PREMIUM PLAN",
-        sc_per_yr: "/year",
-        sc_s_mo: "Monthly: 575,000đ/month",
-        sc_p_mo: "Monthly: 962,000đ/month",
+        sc_per_mo: "/month",
+        sc_s_yr: "Full year: 6,325,000đ/year",
+        sc_p_yr: "Full year: 10,582,000đ/year",
         sc_s_sub: "01 Domain (01 Company)",
         sc_p_sub: "02 Domains (02 Companies) · SMS, Zalo",
         price_tag: "Smart Tender Matching Pricing (HUDU DauThau)",
         price_title: "Smart Investment for Bidding & Technical Planning Teams",
         price_desc: "Automatically discover, score, and match tenders to your capability. Choose flexible <strong>annual or monthly billing</strong>, plus free initial capability filter setup.",
-        plan_per_year: "/ year",
+        bill_annual: "Annual Billing",
+        bill_monthly: "Monthly Billing",
+        plan_per_month: "/ month",
+        plan_bill_yr_lbl: "Billed annually:",
+        plan1_bill_yr_val: "6,325,000đ / year",
+        plan2_bill_yr_val: "10,582,000đ / year",
+        plan_bill_mo_lbl: "Billing cycle:",
+        plan_bill_mo_val: "Flexible monthly billing",
+        p1_mo_price: "575,000đ",
+        p1_yr_eff: "~527,000đ",
+        p2_mo_price: "962,000đ",
+        p2_yr_eff: "~882,000đ",
         plan1_tier: "STANDARD · BASIC PLAN",
         plan1_name: "Basic Plan",
         plan1_sub: "Designed for contractors focusing on 01 core domain (01 company) with intelligent daily tender discovery and matching.",
@@ -3620,15 +3767,26 @@
         sc_price_badge: "Anual y Mensual",
         sc_s_title: "PLAN BASIC",
         sc_p_title: "PLAN PREMIUM",
-        sc_per_yr: "/año",
-        sc_s_mo: "Mensual: 575.000đ/mes",
-        sc_p_mo: "Mensual: 962.000đ/mes",
+        sc_per_mo: "/mes",
+        sc_s_yr: "Anual: 6.325.000đ/año",
+        sc_p_yr: "Anual: 10.582.000đ/año",
         sc_s_sub: "01 Dominio (01 Empresa)",
         sc_p_sub: "02 Dominios (02 Empresas) · SMS, Zalo",
         price_tag: "Precios del Sistema de Licitaciones Inteligentes (HUDU DauThau)",
         price_title: "Inversión Óptima para Departamentos de Licitaciones",
         price_desc: "Busque, califique y seleccione licitaciones automáticamente. Flexibilidad de <strong>pago anual o mensual</strong>, más configuración inicial gratuita de criterios.",
-        plan_per_year: "/ año",
+        bill_annual: "Pago Anual",
+        bill_monthly: "Pago Mensual",
+        plan_per_month: "/ mes",
+        plan_bill_yr_lbl: "Facturación anual:",
+        plan1_bill_yr_val: "6.325.000đ / año",
+        plan2_bill_yr_val: "10.582.000đ / año",
+        plan_bill_mo_lbl: "Ciclo de pago:",
+        plan_bill_mo_val: "Pago mensual flexible",
+        p1_mo_price: "575.000đ",
+        p1_yr_eff: "~527.000đ",
+        p2_mo_price: "962.000đ",
+        p2_yr_eff: "~882.000đ",
         plan1_tier: "ESTÁNDAR · PLAN BASIC",
         plan1_name: "Plan Basic",
         plan1_sub: "Para contratistas enfocados en 01 dominio principal (01 empresa) con búsqueda y filtrado inteligente diario de licitaciones.",
@@ -3764,15 +3922,26 @@
         sc_price_badge: "年付 / 月付",
         sc_s_title: "基础版 BASIC",
         sc_p_title: "高级版 PREMIUM",
-        sc_per_yr: "/年",
-        sc_s_mo: "按月: 575,000đ/月",
-        sc_p_mo: "按月: 962,000đ/月",
+        sc_per_mo: "/月",
+        sc_s_yr: "包年: 6,325,000đ/年",
+        sc_p_yr: "包年: 10,582,000đ/年",
         sc_s_sub: "01 个领域 (01 家公司)",
         sc_p_sub: "02 个领域 (02 家公司) · SMS, Zalo",
         price_tag: "智能招投标匹配系统价格表 (HUDU DauThau)",
         price_title: "为投标部与市场经营部打造的高回报投资",
         price_desc: "自动搜标、评分并精准匹配能力范围。支持灵活<strong>包年或按月订阅</strong>，免费初始化内部能力筛选指标。",
-        plan_per_year: "/ 年",
+        bill_annual: "按年付费",
+        bill_monthly: "按月付费",
+        plan_per_month: "/ 月",
+        plan_bill_yr_lbl: "按年支付总额：",
+        plan1_bill_yr_val: "6,325,000đ / 年",
+        plan2_bill_yr_val: "10,582,000đ / 年",
+        plan_bill_mo_lbl: "计费周期：",
+        plan_bill_mo_val: "按月灵活支付",
+        p1_mo_price: "575,000đ",
+        p1_yr_eff: "~527,000đ",
+        p2_mo_price: "962,000đ",
+        p2_yr_eff: "~882,000đ",
         plan1_tier: "标准版 · BASIC",
         plan1_name: "Basic 套餐",
         plan1_sub: "适合专注于 01 个核心领域（01 家公司）的承包商，日常自动搜标并精准筛选合适标段。",
@@ -3908,15 +4077,26 @@
         sc_price_badge: "年額・月額対応",
         sc_s_title: "BASIC プラン",
         sc_p_title: "PREMIUM プラン",
-        sc_per_yr: "/年",
-        sc_s_mo: "月額: 575,000đ/月",
-        sc_p_mo: "月額: 962,000đ/月",
+        sc_per_mo: "/月",
+        sc_s_yr: "年額: 6,325,000đ/年",
+        sc_p_yr: "年額: 10,582,000đ/年",
         sc_s_sub: "01 事業領域 (01社)",
         sc_p_sub: "02 事業領域 (02社) · SMS, Zalo",
         price_tag: "スマート入札マッチングシステム料金表 (HUDU DauThau)",
         price_title: "入札担当部門・技術営業チームに最適な投資",
         price_desc: "入札案件を自動で検索・採点・選別。柔軟な<strong>年額払い・月額払い</strong>を選択でき、能力基準の初期設定は無料です。",
-        plan_per_year: "/ 年",
+        bill_annual: "年額払い",
+        bill_monthly: "月額払い",
+        plan_per_month: "/ 月",
+        plan_bill_yr_lbl: "年額一括お支払い：",
+        plan1_bill_yr_val: "6,325,000đ / 年",
+        plan2_bill_yr_val: "10,582,000đ / 年",
+        plan_bill_mo_lbl: "お支払い周期：",
+        plan_bill_mo_val: "柔軟な月額払い",
+        p1_mo_price: "575,000đ",
+        p1_yr_eff: "~527,000đ",
+        p2_mo_price: "962,000đ",
+        p2_yr_eff: "~882,000đ",
         plan1_tier: "スタンダード · BASIC",
         plan1_name: "Basic プラン",
         plan1_sub: "01つの事業領域（01社）に特化し、毎日の入札案件発掘・選別を自動化したい企業に最適です。",
@@ -4052,15 +4232,26 @@
         sc_price_badge: "연간 · 월간 지원",
         sc_s_title: "BASIC 플랜",
         sc_p_title: "PREMIUM 플랜",
-        sc_per_yr: "/년",
-        sc_s_mo: "월간: 575,000đ/월",
-        sc_p_mo: "월간: 962,000đ/월",
+        sc_per_mo: "/월",
+        sc_s_yr: "연간: 6,325,000đ/년",
+        sc_p_yr: "연간: 10,582,000đ/년",
         sc_s_sub: "01개 분야 (01개 기업)",
         sc_p_sub: "02개 분야 (02개 기업) · SMS, Zalo",
         price_tag: "스마트 입찰 매칭 시스템 요금표 (HUDU DauThau)",
         price_title: "입찰팀 및 기술영업부를 위한 최적의 투자",
         price_desc: "기업 역량에 맞는 입찰 공고를 자동으로 검색·평가·선별합니다. <strong>연간 또는 월간 구독</strong>을 선택할 수 있으며 초기 기준 세팅비가 무료입니다.",
-        plan_per_year: "/ 년",
+        bill_annual: "연간 결제",
+        bill_monthly: "월간 결제",
+        plan_per_month: "/ 월",
+        plan_bill_yr_lbl: "연간 일시불 결제:",
+        plan1_bill_yr_val: "6,325,000đ / 년",
+        plan2_bill_yr_val: "10,582,000đ / 년",
+        plan_bill_mo_lbl: "결제 주기:",
+        plan_bill_mo_val: "유연한 월간 결제",
+        p1_mo_price: "575,000đ",
+        p1_yr_eff: "~527,000đ",
+        p2_mo_price: "962,000đ",
+        p2_yr_eff: "~882,000đ",
         plan1_tier: "스탠다드 · BASIC",
         plan1_name: "Basic 플랜",
         plan1_sub: "01개 핵심 사업 분야(01개 기업)에 집중하며 매일 입찰 공고를 자동으로 탐색·선별하고자 하는 기업에 적합합니다.",
@@ -4211,6 +4402,52 @@
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key]) el.placeholder = dict[key];
       });
+      applyBillingCycle(validLang);
+    }
+
+    let currentBillingCycle = 'annual';
+
+    function applyBillingCycle(langOverride) {
+      const lang = langOverride || document.documentElement.lang || 'vi';
+      const dict = I18N[lang] || I18N.vi;
+      const isAnnual = currentBillingCycle === 'annual';
+      const grid = document.getElementById('pricingGrid');
+      if (grid) grid.setAttribute('data-billing', isAnnual ? 'annual' : 'monthly');
+
+      const btnA = document.getElementById('billBtnAnnual');
+      const btnM = document.getElementById('billBtnMonthly');
+      if (btnA) {
+        btnA.classList.toggle('active', isAnnual);
+        btnA.setAttribute('aria-pressed', String(isAnnual));
+      }
+      if (btnM) {
+        btnM.classList.toggle('active', !isAnnual);
+        btnM.setAttribute('aria-pressed', String(!isAnnual));
+      }
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val != null) el.textContent = val;
+      };
+
+      setText('plan1Strike', dict.p1_mo_price);
+      setText('plan2Strike', dict.p2_mo_price);
+      setText('plan1MainPrice', isAnnual ? dict.p1_yr_eff : dict.p1_mo_price);
+      setText('plan2MainPrice', isAnnual ? dict.p2_yr_eff : dict.p2_mo_price);
+      setText('plan1BillLbl', isAnnual ? dict.plan_bill_yr_lbl : dict.plan_bill_mo_lbl);
+      setText('plan2BillLbl', isAnnual ? dict.plan_bill_yr_lbl : dict.plan_bill_mo_lbl);
+      setText('plan1BillVal', isAnnual ? dict.plan1_bill_yr_val : dict.plan_bill_mo_val);
+      setText('plan2BillVal', isAnnual ? dict.plan2_bill_yr_val : dict.plan_bill_mo_val);
+
+      setText('scP1Strike', dict.p1_mo_price);
+      setText('scP1Main', dict.p1_yr_eff);
+      setText('scP2Strike', dict.p2_mo_price);
+      setText('scP2Main', dict.p2_yr_eff);
+    }
+
+    function setBillingCycle(cycle) {
+      currentBillingCycle = cycle === 'monthly' ? 'monthly' : 'annual';
+      applyBillingCycle();
     }
 
     function selectPricingPlan(planVal) {
