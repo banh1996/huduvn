@@ -1344,6 +1344,13 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
+    .form-group select {
+      min-height: 40px;
+      height: auto;
+      padding: 9px 12px;
+      line-height: 1.35;
+    }
+
     .form-group input:focus-visible,
     .form-group select:focus-visible {
       outline: 2px solid var(--blue-primary);
@@ -1402,6 +1409,12 @@
       font-size: 0.84rem;
       font-weight: 600;
       text-align: center;
+    }
+
+    .form-toast.is-error {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
     }
 
     .footer {
@@ -3280,7 +3293,7 @@
           </a>
         </div>
 
-        <form id="consultationForm" class="contact-form" novalidate onsubmit="submitConsultation(event)">
+        <form id="consultationForm" class="contact-form" novalidate>
           <h3 data-i18n="form_title">Đăng Ký Sử Dụng Phần Mềm HUDU DauThau</h3>
           <input type="text" id="formWebsiteHp" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="visually-hidden" />
           <div class="form-group">
@@ -3321,6 +3334,7 @@
           <div id="formToast" class="form-toast" role="status" aria-live="polite" data-i18n="form_toast">
             &#10003; Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ hỗ trợ cài đặt ngay.
           </div>
+          <div id="formErrorToast" class="form-toast is-error" role="alert"></div>
         </form>
       </div>
     </div>
@@ -3398,6 +3412,7 @@
     </div>
   </footer>
 
+  <script src="../lead-client.js?v=20261222"></script>
   <script>
     (function initHeroCanvas() {
       const canvas = document.getElementById('heroCanvas');
@@ -3632,6 +3647,9 @@
         form_submit: "Gửi Yêu Cầu Đăng Ký",
         form_portal_lbl: "Đã có tài khoản hoặc muốn xem thử ngay?",
         form_toast: "✓ Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ hỗ trợ cài đặt ngay.",
+        form_sending: "Đang gửi yêu cầu...",
+        form_err_network: "Không thể gửi yêu cầu lúc này. Vui lòng thử lại sau hoặc liên hệ trực tiếp HUDU.",
+        form_err_ratelimit: "Bạn thao tác hơi nhanh. Vui lòng đợi ít phút rồi thử lại.",
         footer_desc: "HUDU — Đơn vị phát triển các giải pháp phần mềm quản trị, phân tích dữ liệu và tự động hóa vận hành chuyên sâu cho doanh nghiệp và tổ chức.",
         footer_col1: "Sản phẩm",
         footer_col2: "Tính năng nổi bật",
@@ -3794,6 +3812,9 @@
         form_submit: "Request Account Activation",
         form_portal_lbl: "Direct portal access:",
         form_toast: "✓ Request received! Our HUDU team will contact you to activate your system.",
+        form_sending: "Sending request...",
+        form_err_network: "Unable to send your request right now. Please try again shortly or contact HUDU directly.",
+        form_err_ratelimit: "Too many requests. Please wait a moment and try again.",
         footer_desc: "HUDU — Enterprise software company specializing in data analytics, management platforms, and workflow automation for businesses and organizations.",
         footer_col1: "Products",
         footer_col2: "DauThau Features",
@@ -3956,6 +3977,9 @@
         form_submit: "Solicitar Activación de Cuenta",
         form_portal_lbl: "Acceso directo al sistema:",
         form_toast: "✓ ¡Solicitud registrada! El equipo de HUDU se pondrá en contacto de inmediato.",
+        form_sending: "Enviando solicitud...",
+        form_err_network: "No se pudo enviar la solicitud en este momento. Inténtelo de nuevo o contacte directamente con HUDU.",
+        form_err_ratelimit: "Demasiados intentos. Espere un momento y vuelva a intentarlo.",
         footer_desc: "HUDU — Empresa de soluciones de software empresarial, analítica de datos y automatización operativa para empresas y organizaciones.",
         footer_col1: "Productos",
         footer_col2: "Funciones DauThau",
@@ -4118,6 +4142,9 @@
         form_submit: "提交账号激活申请",
         form_portal_lbl: "直接访问系统平台：",
         form_toast: "✓ 申请已收到！HUDU 团队将立即联系您协助开通系统。",
+        form_sending: "正在提交...",
+        form_err_network: "暂时无法提交申请，请稍后重试或直接联系 HUDU。",
+        form_err_ratelimit: "提交过于频繁，请稍候再试。",
         footer_desc: "HUDU — 专注于企业管理软件研发、深度数据分析与业务流程自动化解决方案的科技企业。",
         footer_col1: "产品中心",
         footer_col2: "DauThau 功能",
@@ -4280,6 +4307,9 @@
         form_submit: "アカウント有効化を申し込む",
         form_portal_lbl: "システムへ直接アクセス：",
         form_toast: "✓ お申し込みを受け付けました！HUDUチームより速やかにご連絡いたします。",
+        form_sending: "送信中...",
+        form_err_network: "現在お申し込みを送信できません。しばらくしてから再度お試しいただくか、HUDUまで直接ご連絡ください。",
+        form_err_ratelimit: "リクエストが多すぎます。少し待ってから再度お試しください。",
         footer_desc: "HUDU — 業務管理ソフトウェア開発、データ解析および業務プロセス自動化ソリューションを提供するテクノロジー企業。",
         footer_col1: "製品一覧",
         footer_col2: "DauThau 機能",
@@ -4442,6 +4472,9 @@
         form_submit: "계정 개통 요청하기",
         form_portal_lbl: "시스템 직접 접속:",
         form_toast: "✓ 요청이 접수되었습니다! HUDU 팀에서 즉시 연락드리겠습니다.",
+        form_sending: "요청 전송 중...",
+        form_err_network: "지금은 요청을 보낼 수 없습니다. 잠시 후 다시 시도하거나 HUDU로 직접 문의해 주세요.",
+        form_err_ratelimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
         footer_desc: "HUDU — 기업 관리 소프트웨어, 데이터 분석 및 업무 프로세스 자동화 솔루션을 개발하는 기술 기업.",
         footer_col1: "제품 안내",
         footer_col2: "DauThau 기능",
@@ -4557,159 +4590,20 @@
       if (sel) sel.value = planVal;
     }
 
-    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-    function linkFieldError(inputEl, errorId, shown) {
-      if (!inputEl || !errorId) return;
-      const ids = (inputEl.getAttribute('aria-describedby') || '')
-        .split(/\s+/)
-        .filter(id => id && id !== errorId);
-      if (shown) ids.push(errorId);
-      if (ids.length) inputEl.setAttribute('aria-describedby', ids.join(' '));
-      else inputEl.removeAttribute('aria-describedby');
-    }
-
-    function setFieldInvalid(inputEl, errorEl, isInvalid) {
-      if (inputEl) {
-        inputEl.classList.toggle('is-invalid', isInvalid);
-        inputEl.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
-        if (errorEl?.id) linkFieldError(inputEl, errorEl.id, isInvalid);
-      }
-      if (errorEl) {
-        errorEl.classList.toggle('is-visible', isInvalid);
-      }
-    }
-
-    function setContactMissingError(isMissing) {
-      const phoneEl = document.getElementById('formPhoneInput');
-      const emailEl = document.getElementById('formEmailInput');
-      const errEl = document.getElementById('formContactError');
-      if (errEl) errEl.classList.toggle('is-visible', isMissing);
-      if (phoneEl) {
-        phoneEl.classList.toggle('is-invalid', isMissing);
-        phoneEl.setAttribute('aria-invalid', isMissing ? 'true' : 'false');
-        linkFieldError(phoneEl, 'formContactError', isMissing);
-      }
-      if (emailEl) {
-        const emailHasFormatErr = document.getElementById('formEmailError')?.classList.contains('is-visible');
-        emailEl.classList.toggle('is-invalid', isMissing || emailHasFormatErr);
-        emailEl.setAttribute('aria-invalid', (isMissing || emailHasFormatErr) ? 'true' : 'false');
-        linkFieldError(emailEl, 'formContactError', isMissing);
-      }
-    }
-
-    function clearFormValidation() {
-      setFieldInvalid(document.getElementById('formNameInput'), document.getElementById('formNameError'), false);
-      setFieldInvalid(document.getElementById('formEmailInput'), document.getElementById('formEmailError'), false);
-      setContactMissingError(false);
-    }
-
-    (function initConsultationValidation() {
-      const nameEl = document.getElementById('formNameInput');
-      const phoneEl = document.getElementById('formPhoneInput');
-      const emailEl = document.getElementById('formEmailInput');
-      const nameErr = document.getElementById('formNameError');
-      const emailErr = document.getElementById('formEmailError');
-
-      if (nameEl) {
-        nameEl.addEventListener('input', () => {
-          if (nameEl.value.trim()) setFieldInvalid(nameEl, nameErr, false);
-        });
-      }
-      if (phoneEl) {
-        phoneEl.addEventListener('input', () => {
-          if (phoneEl.value.trim()) setContactMissingError(false);
-        });
-      }
-      if (emailEl) {
-        emailEl.addEventListener('input', () => {
-          const val = emailEl.value.trim();
-          if (val) setContactMissingError(false);
-          if (!val || EMAIL_REGEX.test(val)) {
-            emailEl.setCustomValidity('');
-            setFieldInvalid(emailEl, emailErr, false);
-          }
-        });
-        emailEl.addEventListener('blur', () => {
-          const val = emailEl.value.trim();
-          if (val && !EMAIL_REGEX.test(val)) {
-            const lang = document.documentElement.lang || 'vi';
-            emailEl.setCustomValidity((I18N[lang] || I18N.vi).form_err_email);
-            setFieldInvalid(emailEl, emailErr, true);
-          } else {
-            emailEl.setCustomValidity('');
-            setFieldInvalid(emailEl, emailErr, false);
-          }
-        });
-      }
-    })();
-
-    function submitConsultation(e) {
-      e.preventDefault();
-      const form = e.target;
-      const toast = document.getElementById('formToast');
-      if (toast) toast.style.display = 'none';
-
-      const nameEl = document.getElementById('formNameInput');
-      const phoneEl = document.getElementById('formPhoneInput');
-      const emailEl = document.getElementById('formEmailInput');
-      const planEl = document.getElementById('formProdSelect');
-      const hpEl = document.getElementById('formWebsiteHp');
-      const nameErr = document.getElementById('formNameError');
-      const emailErr = document.getElementById('formEmailError');
-
-      const fullName = (nameEl?.value || '').trim();
-      const phone = (phoneEl?.value || '').trim();
-      const email = (emailEl?.value || '').trim();
-      const lang = document.documentElement.lang || 'vi';
-      const dict = I18N[lang] || I18N.vi;
-
-      let firstInvalid = null;
-
-      if (!fullName) {
-        setFieldInvalid(nameEl, nameErr, true);
-        firstInvalid = firstInvalid || nameEl;
-      } else {
-        setFieldInvalid(nameEl, nameErr, false);
-      }
-
-      if (!phone && !email) {
-        setContactMissingError(true);
-        firstInvalid = firstInvalid || phoneEl;
-      } else {
-        setContactMissingError(false);
-      }
-
-      if (email && !EMAIL_REGEX.test(email)) {
-        if (emailEl) emailEl.setCustomValidity(dict.form_err_email);
-        setFieldInvalid(emailEl, emailErr, true);
-        firstInvalid = firstInvalid || emailEl;
-      } else {
-        if (emailEl) emailEl.setCustomValidity('');
-        setFieldInvalid(emailEl, emailErr, false);
-      }
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-
-      // Ready-to-wire payload matching backend POST /api/v1/public/registration-requests
-      const payload = {
-        full_name: fullName,
-        phone: phone || null,
-        email: email ? email.toLowerCase() : null,
-        plan_code: planEl?.value || 'DAUTHAU_TRIAL',
-        billing_cycle: currentBillingCycle,
-        lang,
-        source_page: window.location.pathname,
-        website: (hpEl?.value || '').trim()
-      };
-      void payload;
-
-      if (toast) toast.style.display = 'block';
-      form.reset();
-      clearFormValidation();
+    if (window.HUDULeadClient) {
+      window.HUDULeadClient.attachForm({
+        formId: 'consultationForm',
+        getLang: () => document.documentElement.lang || 'vi',
+        getDict: () => I18N[document.documentElement.lang || 'vi'] || I18N.vi,
+        resolvePlan: (rawVal) => {
+          const planCode = rawVal || 'DAUTHAU_TRIAL';
+          return {
+            project: 'DAUTHAU',
+            plan_code: planCode,
+            billing_cycle: (planCode === 'DAUTHAU_BASIC' || planCode === 'DAUTHAU_PREMIUM') ? currentBillingCycle : null
+          };
+        }
+      });
     }
   </script>
   <script src="realtime-map-data.js?v=20261022"></script>

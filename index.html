@@ -1803,6 +1803,59 @@
       font-size: 0.95rem;
       font-family: inherit;
       color: #0F233A;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .form-group select {
+      min-height: 44px;
+      height: auto;
+      padding: 10px 14px;
+      line-height: 1.35;
+    }
+
+    .form-group input:focus-visible,
+    .form-group select:focus-visible {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 1px;
+      border-color: var(--blue-primary);
+    }
+
+    .form-group input.is-invalid,
+    .form-group input:user-invalid {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    .form-contact-hint {
+      font-size: 0.82rem;
+      color: #475569;
+      margin: -4px 0 -4px;
+      line-height: 1.4;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #DC2626;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
     }
 
     .form-toast {
@@ -1814,6 +1867,12 @@
       font-size: 0.92rem;
       font-weight: 600;
       text-align: center;
+    }
+
+    .form-toast.is-error {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
     }
 
     /* ==========================================================================
@@ -3026,19 +3085,28 @@
           </div>
         </div>
 
-        <form class="contact-form" onsubmit="submitConsultation(event)">
+        <form id="consultationForm" class="contact-form" novalidate>
           <h3 data-i18n="form_title">Yêu Cầu Tư Vấn &amp; Đăng Ký Gói</h3>
+          <input type="text" id="formWebsiteHp" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="visually-hidden" />
           <div class="form-group">
-            <label data-i18n="form_name_label">Họ tên / Tên doanh nghiệp, phòng khám *</label>
-            <input type="text" required id="formNameInput" data-i18n-placeholder="form_name_ph" placeholder="Công ty / Bệnh viện / Phòng khám..." />
+            <label for="formNameInput" data-i18n="form_name_label">Họ tên / Tên doanh nghiệp, phòng khám *</label>
+            <input type="text" required id="formNameInput" name="full_name" autocomplete="name" enterkeyhint="next" aria-invalid="false" data-i18n-placeholder="form_name_ph" placeholder="Công ty / Bệnh viện / Phòng khám..." />
+            <div id="formNameError" class="field-error" data-i18n="form_err_name">Vui lòng nhập họ tên hoặc tên đơn vị.</div>
+          </div>
+          <div class="form-contact-hint" id="formContactHint" data-i18n="form_contact_hint">Nhập ít nhất Số điện thoại / Zalo hoặc Email để HUDU liên hệ.</div>
+          <div class="form-group">
+            <label for="formPhoneInput" data-i18n="form_phone_label">Số điện thoại / Zalo</label>
+            <input type="tel" id="formPhoneInput" name="phone" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-invalid="false" aria-describedby="formContactHint" data-i18n-placeholder="form_phone_ph" placeholder="VD: 0909 xxx xxx" />
           </div>
           <div class="form-group">
-            <label data-i18n="form_phone_label">Số điện thoại / Zalo liên hệ *</label>
-            <input type="text" required id="formPhoneInput" data-i18n-placeholder="form_phone_ph" placeholder="0909 xxx xxx / contact@company.com" />
+            <label for="formEmailInput" data-i18n="form_email_lbl">Email</label>
+            <input type="email" id="formEmailInput" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="false" aria-describedby="formContactHint" data-i18n-placeholder="form_email_ph" placeholder="VD: contact@company.com" />
+            <div id="formEmailError" class="field-error" data-i18n="form_err_email">Email chưa đúng định dạng (VD: ten@congty.vn).</div>
           </div>
+          <div id="formContactError" class="field-error" role="alert" style="margin-top: -6px;" data-i18n="form_err_contact">Vui lòng nhập ít nhất Số điện thoại / Zalo hoặc Email.</div>
           <div class="form-group">
-            <label data-i18n="form_prod_label">Phần mềm &amp; Gói dịch vụ quan tâm *</label>
-            <select required id="formProdSelect">
+            <label for="formProdSelect" data-i18n="form_prod_label">Phần mềm &amp; Gói dịch vụ quan tâm *</label>
+            <select required id="formProdSelect" name="plan_code">
               <option value="dauthau-trial" data-i18n="form_opt_dt_trial">Phần mềm Đấu thầu — Dùng thử 2 tuần miễn phí</option>
               <option value="dauthau-premium" data-i18n="form_opt_dt_prem">Phần mềm Đấu thầu Gói Nâng Cao — 10tr582/năm · 962k/tháng (02 Lĩnh vực / 02 Công ty · SMS, Zalo)</option>
               <option value="dauthau-basic" data-i18n="form_opt_1">Phần mềm Đấu thầu Gói Cơ Bản — 6tr325/năm · 575k/tháng (01 Lĩnh vực / 01 Công ty)</option>
@@ -3052,9 +3120,10 @@
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; border-radius: 10px;" data-i18n="form_submit">
             Gửi Yêu Cầu Đăng Ký
           </button>
-          <div id="formToast" class="form-toast" data-i18n="form_success">
+          <div id="formToast" class="form-toast" role="status" aria-live="polite" data-i18n="form_success">
             &#10003; Đã ghi nhận thông tin! Đội ngũ HUDU sẽ liên hệ hỗ trợ ngay.
           </div>
+          <div id="formErrorToast" class="form-toast is-error" role="alert"></div>
         </form>
       </div>
     </div>
@@ -3133,6 +3202,7 @@
   </footer>
 
   <!-- ANIMATED TECH CONSTELLATION CANVAS + MULTI-LANGUAGE LOGIC -->
+  <script src="lead-client.js?v=20261222"></script>
   <script>
     (function initHeroCanvas() {
       const canvas = document.getElementById('heroCanvas');
@@ -3363,8 +3433,14 @@
         form_title: "Yêu Cầu Tư Vấn & Đăng Ký Gói",
         form_name_label: "Họ tên / Tên doanh nghiệp, phòng khám *",
         form_name_ph: "Công ty / Bệnh viện / Phòng khám...",
-        form_phone_label: "Số điện thoại / Zalo liên hệ *",
-        form_phone_ph: "0909 xxx xxx / contact@company.com",
+        form_phone_label: "Số điện thoại / Zalo",
+        form_phone_ph: "VD: 0909 xxx xxx",
+        form_email_lbl: "Email",
+        form_email_ph: "VD: contact@company.com",
+        form_contact_hint: "Nhập ít nhất Số điện thoại / Zalo hoặc Email để HUDU liên hệ.",
+        form_err_name: "Vui lòng nhập họ tên hoặc tên đơn vị.",
+        form_err_contact: "Vui lòng nhập ít nhất Số điện thoại / Zalo hoặc Email.",
+        form_err_email: "Email chưa đúng định dạng (VD: ten@congty.vn).",
         form_prod_label: "Phần mềm & Gói dịch vụ quan tâm *",
         form_opt_dt_trial: "Phần mềm Đấu thầu — Dùng thử 2 tuần miễn phí",
         form_opt_dt_prem: "Phần mềm Đấu thầu Gói Nâng Cao — 10tr582/năm · 962k/tháng (02 Lĩnh vực / 02 Công ty · SMS, Zalo)",
@@ -3376,6 +3452,9 @@
         form_opt_4: "Tư vấn toàn bộ giải pháp HUDU",
         form_submit: "Gửi Yêu Cầu Đăng Ký",
         form_success: "✓ Đã ghi nhận thông tin! Đội ngũ HUDU sẽ liên hệ hỗ trợ ngay.",
+        form_sending: "Đang gửi yêu cầu...",
+        form_err_network: "Không thể gửi yêu cầu lúc này. Vui lòng thử lại sau hoặc liên hệ trực tiếp HUDU.",
+        form_err_ratelimit: "Bạn thao tác hơi nhanh. Vui lòng đợi ít phút rồi thử lại.",
         footer_desc: "HUDU — Đơn vị phát triển các giải pháp phần mềm quản trị, phân tích dữ liệu và tự động hóa vận hành chuyên sâu cho doanh nghiệp và tổ chức.",
         footer_col1: "Sản phẩm",
         footer_col2: "Tính năng nổi bật",
@@ -3534,8 +3613,14 @@
         form_title: "Request Consultation & Plan Subscription",
         form_name_label: "Full Name / Organization *",
         form_name_ph: "Company / Hospital / Clinic...",
-        form_phone_label: "Phone Number / Work Email *",
-        form_phone_ph: "0909 xxx xxx / contact@company.com",
+        form_phone_label: "Phone / Zalo",
+        form_phone_ph: "e.g., 0909 xxx xxx",
+        form_email_lbl: "Email",
+        form_email_ph: "e.g., contact@company.com",
+        form_contact_hint: "Enter at least a Phone / Zalo number or an Email so HUDU can reach you.",
+        form_err_name: "Please enter your name or organization.",
+        form_err_contact: "Please enter at least a Phone / Zalo number or an Email.",
+        form_err_email: "Please enter a valid email address (e.g., name@company.com).",
         form_prod_label: "Solution & Plan of Interest *",
         form_opt_dt_trial: "DauThau — 2-Week Free Trial",
         form_opt_dt_prem: "DauThau Premium Plan — 10.582M VND/yr · 962k/mo (02 Domains / 02 Companies · SMS, Zalo)",
@@ -3547,6 +3632,9 @@
         form_opt_4: "Full HUDU Enterprise Suite",
         form_submit: "Submit Registration Request",
         form_success: "✓ Request received! Our engineering team at HUDU will contact you shortly.",
+        form_sending: "Sending request...",
+        form_err_network: "Unable to send your request right now. Please try again shortly or contact HUDU directly.",
+        form_err_ratelimit: "Too many requests. Please wait a moment and try again.",
         footer_desc: "HUDU — Enterprise software provider specializing in data analytics, management platforms, and workflow automation for businesses and organizations.",
         footer_col1: "Products",
         footer_col2: "Key Features",
@@ -3705,8 +3793,14 @@
         form_title: "Solicitar Asesoría y Suscripción",
         form_name_label: "Nombre Completo / Organización *",
         form_name_ph: "Empresa / Hospital / Clínica...",
-        form_phone_label: "Teléfono / Correo Corporativo *",
-        form_phone_ph: "0909 xxx xxx / contact@company.com",
+        form_phone_label: "Teléfono / Zalo",
+        form_phone_ph: "Ej: 0909 xxx xxx",
+        form_email_lbl: "Correo electrónico",
+        form_email_ph: "Ej: contact@company.com",
+        form_contact_hint: "Ingrese al menos un Teléfono / Zalo o un Correo electrónico para que HUDU se comunique.",
+        form_err_name: "Por favor ingrese su nombre u organización.",
+        form_err_contact: "Por favor ingrese al menos un Teléfono / Zalo o un Correo electrónico.",
+        form_err_email: "El correo electrónico no tiene un formato válido (Ej: nombre@empresa.com).",
         form_prod_label: "Solución y Plan de Interés *",
         form_opt_dt_trial: "DauThau — Prueba gratuita de 2 semanas",
         form_opt_dt_prem: "DauThau Plan Premium — 10,582M VND/año · 962k/mes (02 Dominios / 02 Empresas · SMS, Zalo)",
@@ -3718,6 +3812,9 @@
         form_opt_4: "Suite Empresarial Completa HUDU",
         form_submit: "Enviar Solicitud",
         form_success: "✓ ¡Solicitud recibida! El equipo de HUDU se pondrá en contacto con usted pronto.",
+        form_sending: "Enviando solicitud...",
+        form_err_network: "No se pudo enviar la solicitud en este momento. Inténtelo de nuevo o contacte directamente con HUDU.",
+        form_err_ratelimit: "Demasiados intentos. Espere un momento y vuelva a intentarlo.",
         footer_desc: "HUDU — Desarrollo de soluciones de software empresarial, analítica de datos y automatización operativa para empresas y organizaciones.",
         footer_col1: "Productos",
         footer_col2: "Funciones Clave",
@@ -3876,8 +3973,14 @@
         form_title: "预约产品演示与套餐订购",
         form_name_label: "您的姓名 / 企业或诊所名称 *",
         form_name_ph: "公司 / 医院 / 诊所...",
-        form_phone_label: "联系电话 / 企业邮箱 *",
-        form_phone_ph: "0909 xxx xxx / contact@company.com",
+        form_phone_label: "电话 / Zalo",
+        form_phone_ph: "例如：0909 xxx xxx",
+        form_email_lbl: "电子邮箱",
+        form_email_ph: "例如：contact@company.com",
+        form_contact_hint: "请至少填写电话 / Zalo 或电子邮箱中的一项，以便 HUDU 与您联系。",
+        form_err_name: "请输入您的姓名或单位名称。",
+        form_err_contact: "请至少填写电话 / Zalo 或电子邮箱中的一项。",
+        form_err_email: "电子邮箱格式不正确（例如：name@company.com）。",
         form_prod_label: "意向解决方案与套餐 *",
         form_opt_dt_trial: "DauThau — 免费试用 2 周",
         form_opt_dt_prem: "DauThau 高级版 Premium — 1,058.2万盾/年 · 962k/月 (02 领域 / 02 公司 · SMS, Zalo)",
@@ -3889,6 +3992,9 @@
         form_opt_4: "HUDU 全套企业级解决方案",
         form_submit: "提交预约申请",
         form_success: "✓ 提交成功！HUDU 技术团队将尽快与您联系。",
+        form_sending: "正在提交...",
+        form_err_network: "暂时无法提交申请，请稍后重试或直接联系 HUDU。",
+        form_err_ratelimit: "提交过于频繁，请稍候再试。",
         footer_desc: "HUDU — 专注于企业管理软件研发、深度数据分析与业务流程自动化解决方案的科技公司。",
         footer_col1: "核心产品",
         footer_col2: "核心功能",
@@ -4047,8 +4153,14 @@
         form_title: "お問い合わせ・プラン申込",
         form_name_label: "お名前 / 貴社・貴院名 *",
         form_name_ph: "企業 / 病院 / クリニック名...",
-        form_phone_label: "電話番号 / メールアドレス *",
-        form_phone_ph: "0909 xxx xxx / contact@company.com",
+        form_phone_label: "電話番号 / Zalo",
+        form_phone_ph: "例：0909 xxx xxx",
+        form_email_lbl: "メールアドレス",
+        form_email_ph: "例：contact@company.com",
+        form_contact_hint: "HUDUからのご連絡のため、電話番号 / Zalo またはメールアドレスのいずれかをご入力ください。",
+        form_err_name: "お名前または貴社・施設名をご入力ください。",
+        form_err_contact: "電話番号 / Zalo またはメールアドレスのいずれかをご入力ください。",
+        form_err_email: "メールアドレスの形式が正しくありません（例：name@company.com）。",
         form_prod_label: "ご希望のソリューション＆プラン *",
         form_opt_dt_trial: "DauThau — 2週間無料トライアル",
         form_opt_dt_prem: "DauThau プレミアム — 1,058.2万VND/年 · 962k/月 (02 分野 / 02社 · SMS, Zalo)",
@@ -4060,6 +4172,9 @@
         form_opt_4: "HUDU エンタープライズ統合スイート",
         form_submit: "申し込む",
         form_success: "✓ 受付いたしました。HUDU エンジニアリングチームより速やかにご連絡いたします。",
+        form_sending: "送信中...",
+        form_err_network: "現在お申し込みを送信できません。しばらくしてから再度お試しいただくか、HUDUまで直接ご連絡ください。",
+        form_err_ratelimit: "リクエストが多すぎます。少し待ってから再度お試しください。",
         footer_desc: "HUDU — 業務管理ソフトウェア開発、データ解析および業務プロセス自動化ソリューションを提供するテクノロジー企業。",
         footer_col1: "製品一覧",
         footer_col2: "主な機能",
@@ -4218,8 +4333,14 @@
         form_title: "도입 상담 및 요금제 신청",
         form_name_label: "성함 / 기업·병원명 *",
         form_name_ph: "기업 / 병원 / 클리닉...",
-        form_phone_label: "연락처 / 이메일 *",
-        form_phone_ph: "0909 xxx xxx / contact@company.com",
+        form_phone_label: "전화번호 / Zalo",
+        form_phone_ph: "예: 0909 xxx xxx",
+        form_email_lbl: "이메일",
+        form_email_ph: "예: contact@company.com",
+        form_contact_hint: "HUDU에서 연락드릴 수 있도록 전화번호 / Zalo 또는 이메일 중 하나 이상을 입력해 주세요.",
+        form_err_name: "성함 또는 기업·기관명을 입력해 주세요.",
+        form_err_contact: "전화번호 / Zalo 또는 이메일 중 하나 이상을 입력해 주세요.",
+        form_err_email: "이메일 형식이 올바르지 않습니다 (예: name@company.com).",
         form_prod_label: "관심 솔루션 및 요금제 *",
         form_opt_dt_trial: "DauThau — 2주 무료 체험",
         form_opt_dt_prem: "DauThau 프리미엄 — 1,058.2만동/년 · 962k/월 (02개 분야 / 02개 기업 · SMS, Zalo)",
@@ -4231,6 +4352,9 @@
         form_opt_4: "HUDU 엔터프라이즈 통합 솔루션",
         form_submit: "상담 및 신청하기",
         form_success: "✓ 신청이 접수되었습니다! HUDU 기술팀에서 빠르게 연락드리겠습니다.",
+        form_sending: "요청 전송 중...",
+        form_err_network: "지금은 요청을 보낼 수 없습니다. 잠시 후 다시 시도하거나 HUDU로 직접 문의해 주세요.",
+        form_err_ratelimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
         footer_desc: "HUDU — 기업 관리 소프트웨어, 데이터 분석 및 업무 프로세스 자동화 솔루션을 개발하는 기술 기업.",
         footer_col1: "제품",
         footer_col2: "주요 기능",
@@ -5101,11 +5225,24 @@
       }
     }
 
-    function submitConsultation(e) {
-      e.preventDefault();
-      const toast = document.getElementById('formToast');
-      toast.style.display = 'block';
-      e.target.reset();
+    const HOME_PLAN_MAP = {
+      'dauthau-trial': { project: 'DAUTHAU', plan_code: 'DAUTHAU_TRIAL', billing_cycle: null },
+      'dauthau-premium': { project: 'DAUTHAU', plan_code: 'DAUTHAU_PREMIUM', billing_cycle: 'annual' },
+      'dauthau-basic': { project: 'DAUTHAU', plan_code: 'DAUTHAU_BASIC', billing_cycle: 'annual' },
+      'cfms-premium': { project: 'CFMS', plan_code: 'CFMS_PREMIUM', billing_cycle: 'monthly' },
+      'cfms-basic': { project: 'CFMS', plan_code: 'CFMS_BASIC', billing_cycle: 'monthly' },
+      'cfms-enterprise': { project: 'CFMS', plan_code: 'CFMS_ENTERPRISE', billing_cycle: null },
+      'cfms-edu': { project: 'CFMS', plan_code: 'CFMS_EDU', billing_cycle: null },
+      'all': { project: 'GENERAL', plan_code: 'HUDU_ALL', billing_cycle: null }
+    };
+
+    if (window.HUDULeadClient) {
+      window.HUDULeadClient.attachForm({
+        formId: 'consultationForm',
+        getLang: () => document.documentElement.lang || 'vi',
+        getDict: () => I18N[document.documentElement.lang || 'vi'] || I18N.vi,
+        resolvePlan: (rawVal) => HOME_PLAN_MAP[rawVal] || HOME_PLAN_MAP.all
+      });
     }
 
     const SPANISH_COUNTRIES = new Set([

@@ -1245,6 +1245,63 @@
       font-size: 0.95rem;
       font-family: inherit;
       color: #0F233A;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .form-group select {
+      min-height: 44px;
+      height: auto;
+      padding: 10px 14px;
+      line-height: 1.35;
+    }
+
+    .form-group input:focus-visible,
+    .form-group select:focus-visible {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 1px;
+      border-color: var(--blue-primary);
+    }
+
+    .form-group input.is-invalid,
+    .form-group input:user-invalid {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    .req-mark {
+      color: #DC2626;
+    }
+
+    .form-contact-hint {
+      font-size: 0.82rem;
+      color: #475569;
+      margin: -4px 0 -4px;
+      line-height: 1.4;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #DC2626;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
     }
 
     .form-toast {
@@ -1256,6 +1313,12 @@
       font-size: 0.9rem;
       font-weight: 600;
       text-align: center;
+    }
+
+    .form-toast.is-error {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
     }
 
     .footer {
@@ -2205,19 +2268,28 @@
           </div>
         </div>
 
-        <form class="contact-form" onsubmit="submitConsultation(event)">
+        <form id="consultationForm" class="contact-form" novalidate>
           <h3 data-i18n="form_title">Đăng Ký Gói Dịch Vụ Phòng Khám</h3>
+          <input type="text" id="formWebsiteHp" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="visually-hidden" />
           <div class="form-group">
-            <label data-i18n="form_name_lbl">Họ tên &amp; Tên Phòng khám / Bệnh viện</label>
-            <input type="text" required data-i18n-placeholder="form_name_ph" placeholder="VD: BS. Minh — Phòng Khám Đa Khoa An Tâm" />
+            <label for="formNameInput"><span data-i18n="form_name_lbl">Họ tên &amp; Tên Phòng khám / Bệnh viện</span> <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="formNameInput" name="full_name" required autocomplete="name" enterkeyhint="next" aria-invalid="false" data-i18n-placeholder="form_name_ph" placeholder="VD: BS. Minh — Phòng Khám Đa Khoa An Tâm" />
+            <div id="formNameError" class="field-error" data-i18n="form_err_name">Vui lòng nhập họ tên và tên phòng khám / bệnh viện.</div>
+          </div>
+          <div class="form-contact-hint" id="formContactHint" data-i18n="form_contact_hint">Nhập ít nhất Số điện thoại / Zalo hoặc Email để HUDU liên hệ.</div>
+          <div class="form-group">
+            <label for="formPhoneInput" data-i18n="form_phone_lbl">Số điện thoại / Zalo</label>
+            <input type="tel" id="formPhoneInput" name="phone" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-invalid="false" aria-describedby="formContactHint" data-i18n-placeholder="form_phone_ph" placeholder="VD: 090x xxx xxx" />
           </div>
           <div class="form-group">
-            <label data-i18n="form_phone_lbl">Số điện thoại / Thư điện tử liên hệ</label>
-            <input type="text" required data-i18n-placeholder="form_phone_ph" placeholder="090x xxx xxx / lienhe@phongkham.vn" />
+            <label for="formEmailInput" data-i18n="form_email_lbl">Email</label>
+            <input type="email" id="formEmailInput" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="false" aria-describedby="formContactHint" data-i18n-placeholder="form_email_ph" placeholder="VD: lienhe@phongkham.vn" />
+            <div id="formEmailError" class="field-error" data-i18n="form_err_email">Email chưa đúng định dạng (VD: ten@phongkham.vn).</div>
           </div>
+          <div id="formContactError" class="field-error" role="alert" style="margin-top: -6px;" data-i18n="form_err_contact">Vui lòng nhập ít nhất Số điện thoại / Zalo hoặc Email.</div>
           <div class="form-group">
-            <label data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
-            <select id="formProdSelect">
+            <label for="formProdSelect" data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
+            <select id="formProdSelect" name="plan_code">
               <option value="CFMS_PREMIUM" data-i18n="form_opt_prem">CFMS Gói Nâng Cao (999k/tháng · Miễn phí lắp đặt · 100.000 hồ sơ · 10 Tài khoản/Vai trò)</option>
               <option value="CFMS_BASIC" data-i18n="form_opt_basic">CFMS Gói Cơ Bản (499k/tháng + 1tr799 lắp đặt · 5.000 hồ sơ · 01 Tài khoản/Vai trò)</option>
               <option value="CFMS_ENTERPRISE" data-i18n="form_opt_ent">CFMS Gói Bệnh Viện &amp; Chuỗi (Báo giá theo quy mô)</option>
@@ -2226,9 +2298,10 @@
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;" data-i18n="form_submit">
             Gửi Yêu Cầu Khởi Tạo Hệ Thống
           </button>
-          <div id="formToast" class="form-toast" data-i18n="form_toast">
+          <div id="formToast" class="form-toast" role="status" aria-live="polite" data-i18n="form_toast">
             &#10003; Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ bàn giao sớm nhất.
           </div>
+          <div id="formErrorToast" class="form-toast is-error" role="alert"></div>
         </form>
       </div>
     </div>
@@ -2306,6 +2379,7 @@
     </div>
   </footer>
 
+  <script src="../lead-client.js?v=20261222"></script>
   <script>
     (function initHeroCanvas() {
       const canvas = document.getElementById('heroCanvas');
@@ -2517,14 +2591,23 @@
         form_title: "Đăng Ký Gói Dịch Vụ Phòng Khám",
         form_name_lbl: "Họ tên & Tên Phòng khám / Bệnh viện",
         form_name_ph: "VD: BS. Minh — Phòng Khám Đa Khoa An Tâm",
-        form_phone_lbl: "Số điện thoại / Thư điện tử liên hệ",
-        form_phone_ph: "090x xxx xxx / lienhe@phongkham.vn",
+        form_phone_lbl: "Số điện thoại / Zalo",
+        form_phone_ph: "VD: 090x xxx xxx",
+        form_email_lbl: "Email",
+        form_email_ph: "VD: lienhe@phongkham.vn",
+        form_contact_hint: "Nhập ít nhất Số điện thoại / Zalo hoặc Email để HUDU liên hệ.",
+        form_err_name: "Vui lòng nhập họ tên và tên phòng khám / bệnh viện.",
+        form_err_contact: "Vui lòng nhập ít nhất Số điện thoại / Zalo hoặc Email.",
+        form_err_email: "Email chưa đúng định dạng (VD: ten@phongkham.vn).",
         form_plan_lbl: "Gói dịch vụ lựa chọn",
         form_opt_prem: "CFMS Gói Nâng Cao (999k/tháng · Miễn phí lắp đặt · 100.000 hồ sơ · 10 Tài khoản/Vai trò)",
         form_opt_basic: "CFMS Gói Cơ Bản (499k/tháng + 1tr799 lắp đặt · 5.000 hồ sơ · 01 Tài khoản/Vai trò)",
         form_opt_ent: "CFMS Gói Bệnh Viện & Chuỗi (Báo giá theo quy mô)",
         form_submit: "Gửi Yêu Cầu Khởi Tạo Hệ Thống",
         form_toast: "✓ Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ bàn giao sớm nhất.",
+        form_sending: "Đang gửi yêu cầu...",
+        form_err_network: "Không thể gửi yêu cầu lúc này. Vui lòng thử lại sau hoặc liên hệ trực tiếp HUDU.",
+        form_err_ratelimit: "Bạn thao tác hơi nhanh. Vui lòng đợi ít phút rồi thử lại.",
         footer_desc: "HUDU — Đơn vị phát triển các giải pháp phần mềm quản trị, phân tích dữ liệu và tự động hóa vận hành chuyên sâu cho doanh nghiệp và tổ chức.",
         footer_col1: "Sản phẩm",
         footer_col2: "Tính năng CFMS",
@@ -2666,14 +2749,23 @@
         form_title: "Subscribe to HUDU CFMS / QMS",
         form_name_lbl: "Full Name & Clinic / Hospital Name",
         form_name_ph: "e.g., Dr. Minh — An Tam Polyclinic",
-        form_phone_lbl: "Phone Number / Contact Email",
-        form_phone_ph: "090x xxx xxx / clinic@domain.vn",
+        form_phone_lbl: "Phone / Zalo",
+        form_phone_ph: "e.g., 090x xxx xxx",
+        form_email_lbl: "Email",
+        form_email_ph: "e.g., clinic@domain.vn",
+        form_contact_hint: "Enter at least a Phone / Zalo number or an Email so HUDU can reach you.",
+        form_err_name: "Please enter your name and clinic / hospital name.",
+        form_err_contact: "Please enter at least a Phone / Zalo number or an Email.",
+        form_err_email: "Please enter a valid email address (e.g., name@clinic.vn).",
         form_plan_lbl: "Select Subscription Plan",
         form_opt_prem: "CFMS Premium Plan (999k/mo · Free Setup · 100,000 profiles · 10 Acc/Role)",
         form_opt_basic: "CFMS Basic Plan (499k/mo + 1,799k setup · 5,000 profiles · 01 Acc/Role)",
         form_opt_ent: "CFMS Enterprise Plan (Hospital / Multi-Branch Chain)",
         form_submit: "Submit Setup Request",
         form_toast: "✓ Request received! Our HUDU team will contact you shortly.",
+        form_sending: "Sending request...",
+        form_err_network: "Unable to send your request right now. Please try again shortly or contact HUDU directly.",
+        form_err_ratelimit: "Too many requests. Please wait a moment and try again.",
         footer_desc: "HUDU — Enterprise software company specializing in data analytics, management platforms, and workflow automation for businesses and organizations.",
         footer_col1: "Products",
         footer_col2: "CFMS Features",
@@ -2815,14 +2907,23 @@
         form_title: "Suscribirse a HUDU CFMS / QMS",
         form_name_lbl: "Nombre completo y Nombre de Clínica / Hospital",
         form_name_ph: "Ej: Dr. Minh — Policlínica An Tam",
-        form_phone_lbl: "Teléfono / Correo de contacto",
-        form_phone_ph: "090x xxx xxx / clinic@domain.vn",
+        form_phone_lbl: "Teléfono / Zalo",
+        form_phone_ph: "Ej: 090x xxx xxx",
+        form_email_lbl: "Correo electrónico",
+        form_email_ph: "Ej: clinic@domain.vn",
+        form_contact_hint: "Ingrese al menos un Teléfono / Zalo o un Correo electrónico para que HUDU se comunique.",
+        form_err_name: "Por favor ingrese su nombre y el nombre de la clínica / hospital.",
+        form_err_contact: "Por favor ingrese al menos un Teléfono / Zalo o un Correo electrónico.",
+        form_err_email: "El correo electrónico no tiene un formato válido (Ej: nombre@clinica.vn).",
         form_plan_lbl: "Plan seleccionado",
         form_opt_prem: "CFMS Plan Premium (999k/mes · Instalación gratis · 100.000 perfiles · 10 Cuentas/Rol)",
         form_opt_basic: "CFMS Plan Básico (499k/mes + 1.799k instalación · 5.000 perfiles · 01 Cuenta/Rol)",
         form_opt_ent: "CFMS Plan Enterprise (Hospital / Cadena de clínicas)",
         form_submit: "Enviar Solicitud de Activación",
         form_toast: "✓ ¡Solicitud registrada! El equipo de HUDU se pondrá en contacto pronto.",
+        form_sending: "Enviando solicitud...",
+        form_err_network: "No se pudo enviar la solicitud en este momento. Inténtelo de nuevo o contacte directamente con HUDU.",
+        form_err_ratelimit: "Demasiados intentos. Espere un momento y vuelva a intentarlo.",
         footer_desc: "HUDU — Empresa de soluciones de software empresarial, analítica de datos y automatización operativa para empresas y organizaciones.",
         footer_col1: "Productos",
         footer_col2: "Funciones CFMS",
@@ -2964,14 +3065,23 @@
         form_title: "申请开通 CFMS / QMS 服务套餐",
         form_name_lbl: "您的姓名与诊所 / 医院名称",
         form_name_ph: "例如：明医生 — 安心综合门诊部",
-        form_phone_lbl: "联系电话 / 电子邮箱",
-        form_phone_ph: "090x xxx xxx / clinic@domain.vn",
+        form_phone_lbl: "电话 / Zalo",
+        form_phone_ph: "例如：090x xxx xxx",
+        form_email_lbl: "电子邮箱",
+        form_email_ph: "例如：clinic@domain.vn",
+        form_contact_hint: "请至少填写电话 / Zalo 或电子邮箱中的一项，以便 HUDU 与您联系。",
+        form_err_name: "请输入您的姓名及诊所 / 医院名称。",
+        form_err_contact: "请至少填写电话 / Zalo 或电子邮箱中的一项。",
+        form_err_email: "电子邮箱格式不正确（例如：name@clinic.vn）。",
         form_plan_lbl: "选择服务套餐",
         form_opt_prem: "CFMS 高级版 Premium (999k/月 · 免安装费 · 100,000 份档案 · 10 账号/角色)",
         form_opt_basic: "CFMS 基础版 Basic (499k/月 + 1,799k 安装费 · 5,000 份档案 · 01 账号/角色)",
         form_opt_ent: "CFMS 医院定制版 Enterprise (综合医院 / 连锁诊所)",
         form_submit: "提交系统开通申请",
         form_toast: "✓ 申请已收到！HUDU 团队将尽快联系您安排演示与交付。",
+        form_sending: "正在提交...",
+        form_err_network: "暂时无法提交申请，请稍后重试或直接联系 HUDU。",
+        form_err_ratelimit: "提交过于频繁，请稍候再试。",
         footer_desc: "HUDU — 专注于企业管理软件研发、深度数据分析与业务流程自动化解决方案的科技企业。",
         footer_col1: "产品中心",
         footer_col2: "CFMS 功能",
@@ -3113,14 +3223,23 @@
         form_title: "CFMS / QMS プランのお申し込み",
         form_name_lbl: "お名前＆クリニック・病院名",
         form_name_ph: "例：ミン医師 — アンタム総合クリニック",
-        form_phone_lbl: "電話番号 / メールアドレス",
-        form_phone_ph: "090x xxx xxx / clinic@domain.vn",
+        form_phone_lbl: "電話番号 / Zalo",
+        form_phone_ph: "例：090x xxx xxx",
+        form_email_lbl: "メールアドレス",
+        form_email_ph: "例：clinic@domain.vn",
+        form_contact_hint: "HUDUからのご連絡のため、電話番号 / Zalo またはメールアドレスのいずれかをご入力ください。",
+        form_err_name: "お名前とクリニック / 病院名をご入力ください。",
+        form_err_contact: "電話番号 / Zalo またはメールアドレスのいずれかをご入力ください。",
+        form_err_email: "メールアドレスの形式が正しくありません（例：name@clinic.vn）。",
         form_plan_lbl: "ご希望のプラン",
         form_opt_prem: "CFMS Premium プラン (999k/月 · 初期費用無料 · 100,000カルテ · 各ロール10名)",
         form_opt_basic: "CFMS Basic プラン (499k/月 + 初期1,799k · 5,000カルテ · 各ロール1名)",
         form_opt_ent: "CFMS Enterprise プラン (総合病院 / 複数分院チェーン)",
         form_submit: "システム導入を申し込む",
         form_toast: "✓ お申し込みを受け付けました！HUDU チームより速やかにご連絡いたします。",
+        form_sending: "送信中...",
+        form_err_network: "現在お申し込みを送信できません。しばらくしてから再度お試しいただくか、HUDUまで直接ご連絡ください。",
+        form_err_ratelimit: "リクエストが多すぎます。少し待ってから再度お試しください。",
         footer_desc: "HUDU — 業務管理ソフトウェア開発、データ解析および業務プロセス自動化ソリューションを提供するテクノロジー企業。",
         footer_col1: "製品一覧",
         footer_col2: "CFMS 機能",
@@ -3262,14 +3381,23 @@
         form_title: "CFMS / QMS 요금제 신청",
         form_name_lbl: "성함 및 의원 / 병원명",
         form_name_ph: "예: 민 원장 — 안심종합의원",
-        form_phone_lbl: "연락처 / 이메일",
-        form_phone_ph: "090x xxx xxx / clinic@domain.vn",
+        form_phone_lbl: "전화번호 / Zalo",
+        form_phone_ph: "예: 090x xxx xxx",
+        form_email_lbl: "이메일",
+        form_email_ph: "예: clinic@domain.vn",
+        form_contact_hint: "HUDU에서 연락드릴 수 있도록 전화번호 / Zalo 또는 이메일 중 하나 이상을 입력해 주세요.",
+        form_err_name: "성함과 클리닉 / 병원명을 입력해 주세요.",
+        form_err_contact: "전화번호 / Zalo 또는 이메일 중 하나 이상을 입력해 주세요.",
+        form_err_email: "이메일 형식이 올바르지 않습니다 (예: name@clinic.vn).",
         form_plan_lbl: "선택 요금제",
         form_opt_prem: "CFMS 프리미엄 플랜 (999k/월 · 설치비 무료 · 100,000 프로필 · 역할당 10계정)",
         form_opt_basic: "CFMS 베이직 플랜 (499k/월 + 설치비 1,799k · 5,000 프로필 · 역할당 01계정)",
         form_opt_ent: "CFMS 엔터프라이즈 플랜 (종합병원 / 네트워크 의원)",
         form_submit: "시스템 개통 요청하기",
         form_toast: "✓ 요청이 접수되었습니다! HUDU 팀에서 빠르게 연락드리겠습니다.",
+        form_sending: "요청 전송 중...",
+        form_err_network: "지금은 요청을 보낼 수 없습니다. 잠시 후 다시 시도하거나 HUDU로 직접 문의해 주세요.",
+        form_err_ratelimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
         footer_desc: "HUDU — 기업 관리 소프트웨어, 데이터 분석 및 업무 프로세스 자동화 솔루션을 개발하는 기술 기업.",
         footer_col1: "제품 안내",
         footer_col2: "CFMS 기능",
@@ -3338,10 +3466,20 @@
       if (sel) sel.value = planVal;
     }
 
-    function submitConsultation(e) {
-      e.preventDefault();
-      document.getElementById('formToast').style.display = 'block';
-      e.target.reset();
+    if (window.HUDULeadClient) {
+      window.HUDULeadClient.attachForm({
+        formId: 'consultationForm',
+        getLang: () => document.documentElement.lang || 'vi',
+        getDict: () => I18N[document.documentElement.lang || 'vi'] || I18N.vi,
+        resolvePlan: (rawVal) => {
+          const planCode = rawVal || 'CFMS_PREMIUM';
+          return {
+            project: 'CFMS',
+            plan_code: planCode,
+            billing_cycle: planCode === 'CFMS_ENTERPRISE' ? null : 'monthly'
+          };
+        }
+      });
     }
 
     const SPANISH_COUNTRIES = new Set([
