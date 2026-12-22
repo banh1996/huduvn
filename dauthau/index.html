@@ -1341,6 +1341,56 @@
       font-size: 0.88rem;
       font-family: inherit;
       color: #0F233A;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .form-group input:focus-visible,
+    .form-group select:focus-visible {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 1px;
+      border-color: var(--blue-primary);
+    }
+
+    .form-group input.is-invalid,
+    .form-group input:user-invalid {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    .req-mark {
+      color: #DC2626;
+    }
+
+    .form-contact-hint {
+      font-size: 0.78rem;
+      color: #475569;
+      margin: -4px 0 -4px;
+      line-height: 1.4;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #DC2626;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
     }
 
     .form-toast {
@@ -3230,19 +3280,28 @@
           </a>
         </div>
 
-        <form class="contact-form" onsubmit="submitConsultation(event)">
+        <form id="consultationForm" class="contact-form" novalidate onsubmit="submitConsultation(event)">
           <h3 data-i18n="form_title">Đăng Ký Sử Dụng Phần Mềm HUDU DauThau</h3>
+          <input type="text" id="formWebsiteHp" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="visually-hidden" />
           <div class="form-group">
-            <label data-i18n="form_name_lbl">Họ tên &amp; Tên Doanh nghiệp / Nhà thầu</label>
-            <input type="text" required data-i18n-placeholder="form_name_ph" placeholder="VD: Nguyễn Văn A — Công ty CP Xây Dựng & Thiết Bị..." />
+            <label for="formNameInput"><span data-i18n="form_name_lbl">Họ tên &amp; Tên Doanh nghiệp / Nhà thầu</span> <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="formNameInput" name="full_name" required autocomplete="name" enterkeyhint="next" aria-invalid="false" data-error="formNameError" data-i18n-placeholder="form_name_ph" placeholder="VD: Nguyễn Văn A — Công ty CP Xây Dựng & Thiết Bị..." />
+            <div id="formNameError" class="field-error" data-i18n="form_err_name">Vui lòng nhập họ tên và tên doanh nghiệp.</div>
+          </div>
+          <div class="form-contact-hint" id="formContactHint" data-i18n="form_contact_hint">Nhập ít nhất Số điện thoại / Zalo hoặc Email để HUDU liên hệ.</div>
+          <div class="form-group">
+            <label for="formPhoneInput" data-i18n="form_phone_lbl">Số điện thoại / Zalo</label>
+            <input type="tel" id="formPhoneInput" name="phone" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-invalid="false" aria-describedby="formContactHint" data-i18n-placeholder="form_phone_ph" placeholder="VD: 090x xxx xxx" />
           </div>
           <div class="form-group">
-            <label data-i18n="form_phone_lbl">Số điện thoại / Zalo nhận thông báo thầu</label>
-            <input type="text" required data-i18n-placeholder="form_phone_ph" placeholder="090x xxx xxx / dauthau@company.vn" />
+            <label for="formEmailInput" data-i18n="form_email_lbl">Email</label>
+            <input type="email" id="formEmailInput" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="false" aria-describedby="formContactHint" data-error="formEmailError" data-i18n-placeholder="form_email_ph" placeholder="VD: dauthau@company.vn" />
+            <div id="formEmailError" class="field-error" data-i18n="form_err_email">Email chưa đúng định dạng (VD: ten@congty.vn).</div>
           </div>
+          <div id="formContactError" class="field-error" role="alert" style="margin-top: -6px;" data-i18n="form_err_contact">Vui lòng nhập ít nhất Số điện thoại / Zalo hoặc Email.</div>
           <div class="form-group">
-            <label data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
-            <select id="formProdSelect">
+            <label for="formProdSelect" data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
+            <select id="formProdSelect" name="plan_code">
               <option value="DAUTHAU_TRIAL" data-i18n="form_opt_trial">Dùng thử 2 tuần miễn phí (Trải nghiệm thực tế HUDU DauThau)</option>
               <option value="DAUTHAU_PREMIUM" data-i18n="form_opt_pro">Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)</option>
               <option value="DAUTHAU_BASIC" data-i18n="form_opt_starter">Gói Cơ Bản (6tr325/năm hoặc 575k/tháng — 01 Lĩnh vực / 01 Công ty)</option>
@@ -3259,7 +3318,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           </div>
-          <div id="formToast" class="form-toast" data-i18n="form_toast">
+          <div id="formToast" class="form-toast" role="status" aria-live="polite" data-i18n="form_toast">
             &#10003; Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ hỗ trợ cài đặt ngay.
           </div>
         </form>
@@ -3557,8 +3616,14 @@
         form_title: "Đăng Ký Sử Dụng Phần Mềm HUDU DauThau",
         form_name_lbl: "Họ tên & Tên Doanh nghiệp / Nhà thầu",
         form_name_ph: "VD: Nguyễn Văn A — Công ty CP Xây Dựng & Thiết Bị...",
-        form_phone_lbl: "Số điện thoại / Zalo nhận thông báo thầu",
-        form_phone_ph: "090x xxx xxx / dauthau@company.vn",
+        form_phone_lbl: "Số điện thoại / Zalo",
+        form_phone_ph: "VD: 090x xxx xxx",
+        form_email_lbl: "Email",
+        form_email_ph: "VD: dauthau@company.vn",
+        form_contact_hint: "Nhập ít nhất Số điện thoại / Zalo hoặc Email để HUDU liên hệ.",
+        form_err_name: "Vui lòng nhập họ tên và tên doanh nghiệp.",
+        form_err_contact: "Vui lòng nhập ít nhất Số điện thoại / Zalo hoặc Email.",
+        form_err_email: "Email chưa đúng định dạng (VD: ten@congty.vn).",
         form_plan_lbl: "Gói dịch vụ lựa chọn",
         form_opt_trial: "Dùng thử 2 tuần miễn phí (Trải nghiệm thực tế HUDU DauThau)",
         form_opt_pro: "Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)",
@@ -3713,8 +3778,14 @@
         form_title: "Subscribe to HUDU DauThau",
         form_name_lbl: "Full Name & Company / Contractor Name",
         form_name_ph: "e.g., Nguyen Van A — ABC Construction & Equipment JSC...",
-        form_phone_lbl: "Phone Number / Email for Tender Alerts",
-        form_phone_ph: "090x xxx xxx / bidding@company.vn",
+        form_phone_lbl: "Phone / Zalo",
+        form_phone_ph: "e.g., 090x xxx xxx",
+        form_email_lbl: "Email",
+        form_email_ph: "e.g., bidding@company.vn",
+        form_contact_hint: "Provide at least Phone / Zalo or Email so HUDU can contact you.",
+        form_err_name: "Please enter your name and company name.",
+        form_err_contact: "Please enter at least Phone / Zalo or Email.",
+        form_err_email: "Please enter a valid email address (e.g., you@company.vn).",
         form_plan_lbl: "Select Subscription Plan",
         form_opt_trial: "2-Week Free Trial (Experience HUDU DauThau)",
         form_opt_pro: "DauThau Premium Plan (10.582M/year or 962k/mo — 02 Domains / 02 Companies · SMS, Zalo Alerts)",
@@ -3869,8 +3940,14 @@
         form_title: "Suscribirse a HUDU DauThau",
         form_name_lbl: "Nombre completo y Empresa / Contratista",
         form_name_ph: "Ej: Nguyen Van A — Constructora ABC S.A...",
-        form_phone_lbl: "Teléfono / Correo para recibir alertas",
-        form_phone_ph: "090x xxx xxx / licitaciones@empresa.vn",
+        form_phone_lbl: "Teléfono / Zalo",
+        form_phone_ph: "Ej: 090x xxx xxx",
+        form_email_lbl: "Correo electrónico",
+        form_email_ph: "Ej: licitaciones@empresa.vn",
+        form_contact_hint: "Ingrese al menos Teléfono / Zalo o Correo electrónico para que HUDU le contacte.",
+        form_err_name: "Por favor ingrese su nombre y el de su empresa.",
+        form_err_contact: "Por favor ingrese al menos Teléfono / Zalo o Correo electrónico.",
+        form_err_email: "El correo electrónico no tiene un formato válido (ej: usted@empresa.vn).",
         form_plan_lbl: "Plan seleccionado",
         form_opt_trial: "Prueba gratuita de 2 semanas (HUDU DauThau)",
         form_opt_pro: "DauThau Plan Premium (10,582M/año o 962k/mes — 02 Dominios / 02 Empresas · SMS, Zalo)",
@@ -4025,8 +4102,14 @@
         form_title: "申请开通 HUDU DauThau 服务套餐",
         form_name_lbl: "您的姓名与企业 / 承包商名称",
         form_name_ph: "例如：阮文 A — ABC 建设工程与设备股份公司...",
-        form_phone_lbl: "接收标讯的联系电话 / 企业邮箱",
-        form_phone_ph: "090x xxx xxx / dauthau@company.vn",
+        form_phone_lbl: "电话 / Zalo",
+        form_phone_ph: "例如：090x xxx xxx",
+        form_email_lbl: "电子邮箱",
+        form_email_ph: "例如：dauthau@company.vn",
+        form_contact_hint: "请至少填写电话 / Zalo 或电子邮箱中的一项，以便 HUDU 联系您。",
+        form_err_name: "请输入您的姓名及企业名称。",
+        form_err_contact: "请至少填写电话 / Zalo 或电子邮箱。",
+        form_err_email: "电子邮箱格式不正确（例如：you@company.vn）。",
         form_plan_lbl: "选择服务套餐",
         form_opt_trial: "免费试用 2 周 (体验 HUDU DauThau)",
         form_opt_pro: "DauThau Premium 套餐 (1,058.2万盾/年 或 962k/月 — 02 领域 / 02 公司 · SMS, Zalo)",
@@ -4181,8 +4264,14 @@
         form_title: "HUDU DauThau プランのお申し込み",
         form_name_lbl: "お名前＆企業・建設会社名",
         form_name_ph: "例：グエン・ヴァン・A — ABC建設設備株式会社...",
-        form_phone_lbl: "通知を受け取る電話番号 / メールアドレス",
-        form_phone_ph: "090x xxx xxx / dauthau@company.vn",
+        form_phone_lbl: "電話番号 / Zalo",
+        form_phone_ph: "例：090x xxx xxx",
+        form_email_lbl: "メールアドレス",
+        form_email_ph: "例：dauthau@company.vn",
+        form_contact_hint: "ご連絡のため、電話番号 / Zalo またはメールアドレスのいずれかをご入力ください。",
+        form_err_name: "お名前と企業名をご入力ください。",
+        form_err_contact: "電話番号 / Zalo またはメールアドレスのいずれかをご入力ください。",
+        form_err_email: "メールアドレスの形式が正しくありません（例：you@company.vn）。",
         form_plan_lbl: "ご希望のプラン",
         form_opt_trial: "2週間無料トライアル (HUDU DauThau 体験)",
         form_opt_pro: "DauThau Premium プラン (1,058.2万VND/年 または 962k/月 — 02 領域 / 02社 · SMS, Zalo)",
@@ -4337,8 +4426,14 @@
         form_title: "HUDU DauThau 서비스 신청",
         form_name_lbl: "성함 및 기업 / 시공사명",
         form_name_ph: "예: 응우옌 반 A — ABC 건설장비 주식회사...",
-        form_phone_lbl: "입찰 알림을 받을 연락처 / 이메일",
-        form_phone_ph: "090x xxx xxx / dauthau@company.vn",
+        form_phone_lbl: "전화번호 / Zalo",
+        form_phone_ph: "예: 090x xxx xxx",
+        form_email_lbl: "이메일",
+        form_email_ph: "예: dauthau@company.vn",
+        form_contact_hint: "연락을 위해 전화번호 / Zalo 또는 이메일 중 하나 이상을 입력해 주세요.",
+        form_err_name: "성함과 기업명을 입력해 주세요.",
+        form_err_contact: "전화번호 / Zalo 또는 이메일 중 하나 이상을 입력해 주세요.",
+        form_err_email: "올바른 이메일 형식을 입력해 주세요 (예: you@company.vn).",
         form_plan_lbl: "선택 요금제",
         form_opt_trial: "2주 무료 체험 (HUDU DauThau 체험)",
         form_opt_pro: "DauThau Premium 플랜 (1,058.2만동/년 또는 962k/월 — 02개 분야 / 02개 기업 · SMS, Zalo)",
@@ -4462,10 +4557,159 @@
       if (sel) sel.value = planVal;
     }
 
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function linkFieldError(inputEl, errorId, shown) {
+      if (!inputEl || !errorId) return;
+      const ids = (inputEl.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter(id => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) inputEl.setAttribute('aria-describedby', ids.join(' '));
+      else inputEl.removeAttribute('aria-describedby');
+    }
+
+    function setFieldInvalid(inputEl, errorEl, isInvalid) {
+      if (inputEl) {
+        inputEl.classList.toggle('is-invalid', isInvalid);
+        inputEl.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+        if (errorEl?.id) linkFieldError(inputEl, errorEl.id, isInvalid);
+      }
+      if (errorEl) {
+        errorEl.classList.toggle('is-visible', isInvalid);
+      }
+    }
+
+    function setContactMissingError(isMissing) {
+      const phoneEl = document.getElementById('formPhoneInput');
+      const emailEl = document.getElementById('formEmailInput');
+      const errEl = document.getElementById('formContactError');
+      if (errEl) errEl.classList.toggle('is-visible', isMissing);
+      if (phoneEl) {
+        phoneEl.classList.toggle('is-invalid', isMissing);
+        phoneEl.setAttribute('aria-invalid', isMissing ? 'true' : 'false');
+        linkFieldError(phoneEl, 'formContactError', isMissing);
+      }
+      if (emailEl) {
+        const emailHasFormatErr = document.getElementById('formEmailError')?.classList.contains('is-visible');
+        emailEl.classList.toggle('is-invalid', isMissing || emailHasFormatErr);
+        emailEl.setAttribute('aria-invalid', (isMissing || emailHasFormatErr) ? 'true' : 'false');
+        linkFieldError(emailEl, 'formContactError', isMissing);
+      }
+    }
+
+    function clearFormValidation() {
+      setFieldInvalid(document.getElementById('formNameInput'), document.getElementById('formNameError'), false);
+      setFieldInvalid(document.getElementById('formEmailInput'), document.getElementById('formEmailError'), false);
+      setContactMissingError(false);
+    }
+
+    (function initConsultationValidation() {
+      const nameEl = document.getElementById('formNameInput');
+      const phoneEl = document.getElementById('formPhoneInput');
+      const emailEl = document.getElementById('formEmailInput');
+      const nameErr = document.getElementById('formNameError');
+      const emailErr = document.getElementById('formEmailError');
+
+      if (nameEl) {
+        nameEl.addEventListener('input', () => {
+          if (nameEl.value.trim()) setFieldInvalid(nameEl, nameErr, false);
+        });
+      }
+      if (phoneEl) {
+        phoneEl.addEventListener('input', () => {
+          if (phoneEl.value.trim()) setContactMissingError(false);
+        });
+      }
+      if (emailEl) {
+        emailEl.addEventListener('input', () => {
+          const val = emailEl.value.trim();
+          if (val) setContactMissingError(false);
+          if (!val || EMAIL_REGEX.test(val)) {
+            emailEl.setCustomValidity('');
+            setFieldInvalid(emailEl, emailErr, false);
+          }
+        });
+        emailEl.addEventListener('blur', () => {
+          const val = emailEl.value.trim();
+          if (val && !EMAIL_REGEX.test(val)) {
+            const lang = document.documentElement.lang || 'vi';
+            emailEl.setCustomValidity((I18N[lang] || I18N.vi).form_err_email);
+            setFieldInvalid(emailEl, emailErr, true);
+          } else {
+            emailEl.setCustomValidity('');
+            setFieldInvalid(emailEl, emailErr, false);
+          }
+        });
+      }
+    })();
+
     function submitConsultation(e) {
       e.preventDefault();
-      document.getElementById('formToast').style.display = 'block';
-      e.target.reset();
+      const form = e.target;
+      const toast = document.getElementById('formToast');
+      if (toast) toast.style.display = 'none';
+
+      const nameEl = document.getElementById('formNameInput');
+      const phoneEl = document.getElementById('formPhoneInput');
+      const emailEl = document.getElementById('formEmailInput');
+      const planEl = document.getElementById('formProdSelect');
+      const hpEl = document.getElementById('formWebsiteHp');
+      const nameErr = document.getElementById('formNameError');
+      const emailErr = document.getElementById('formEmailError');
+
+      const fullName = (nameEl?.value || '').trim();
+      const phone = (phoneEl?.value || '').trim();
+      const email = (emailEl?.value || '').trim();
+      const lang = document.documentElement.lang || 'vi';
+      const dict = I18N[lang] || I18N.vi;
+
+      let firstInvalid = null;
+
+      if (!fullName) {
+        setFieldInvalid(nameEl, nameErr, true);
+        firstInvalid = firstInvalid || nameEl;
+      } else {
+        setFieldInvalid(nameEl, nameErr, false);
+      }
+
+      if (!phone && !email) {
+        setContactMissingError(true);
+        firstInvalid = firstInvalid || phoneEl;
+      } else {
+        setContactMissingError(false);
+      }
+
+      if (email && !EMAIL_REGEX.test(email)) {
+        if (emailEl) emailEl.setCustomValidity(dict.form_err_email);
+        setFieldInvalid(emailEl, emailErr, true);
+        firstInvalid = firstInvalid || emailEl;
+      } else {
+        if (emailEl) emailEl.setCustomValidity('');
+        setFieldInvalid(emailEl, emailErr, false);
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      // Ready-to-wire payload matching backend POST /api/v1/public/registration-requests
+      const payload = {
+        full_name: fullName,
+        phone: phone || null,
+        email: email ? email.toLowerCase() : null,
+        plan_code: planEl?.value || 'DAUTHAU_TRIAL',
+        billing_cycle: currentBillingCycle,
+        lang,
+        source_page: window.location.pathname,
+        website: (hpEl?.value || '').trim()
+      };
+      void payload;
+
+      if (toast) toast.style.display = 'block';
+      form.reset();
+      clearFormValidation();
     }
   </script>
   <script src="realtime-map-data.js?v=20261022"></script>
