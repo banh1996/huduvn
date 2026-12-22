@@ -2554,7 +2554,7 @@
           <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
 
-        <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Dùng thử</a>
+        <a href="#contact" onclick="selectPricingPlan('DAUTHAU_TRIAL')" class="btn btn-primary" data-i18n="nav_cta">Dùng thử</a>
       </div>
     </div>
   </header>
@@ -2640,14 +2640,14 @@
             <div style="background:rgba(15,23,42,0.7); padding:12px 14px; border-radius:10px; border:1px solid rgba(148,163,184,0.25);">
               <div style="font-size:0.86rem; color:#CBD5E1; font-weight:700;" data-i18n="sc_s_title">GÓI CƠ BẢN</div>
               <div style="font-size:0.78rem; color:#94A3B8; margin-top:2px; text-decoration:line-through;"><span id="scP1Strike">575.000đ</span><span data-i18n="sc_per_mo">/tháng</span></div>
-              <div style="font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-top:1px; white-space:nowrap;"><span id="scP1Main">~527.000đ</span><span style="font-size:0.78rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-top:1px; white-space:nowrap;"><span id="scP1Main">527.000đ</span><span style="font-size:0.78rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_mo">/tháng</span></div>
               <div style="font-size:0.8rem; color:#7DD3FC; font-weight:600; margin-top:4px;" data-i18n="sc_s_yr">Cả năm: 6.325.000đ/năm</div>
               <div style="font-size:0.82rem; color:#E2E8F0; margin-top:3px;" data-i18n="sc_s_sub">01 Lĩnh vực (01 Công ty)</div>
             </div>
             <div style="background:rgba(2,132,199,0.25); padding:12px 14px; border-radius:10px; border:1px solid #38BDF8;">
               <div style="font-size:0.86rem; color:#7DD3FC; font-weight:700;" data-i18n="sc_p_title">GÓI NÂNG CAO</div>
               <div style="font-size:0.78rem; color:#94A3B8; margin-top:2px; text-decoration:line-through;"><span id="scP2Strike">962.000đ</span><span data-i18n="sc_per_mo">/tháng</span></div>
-              <div style="font-size:1.15rem; font-weight:800; color:#7DD3FC; margin-top:1px; white-space:nowrap;"><span id="scP2Main">~882.000đ</span><span style="font-size:0.78rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:1.15rem; font-weight:800; color:#7DD3FC; margin-top:1px; white-space:nowrap;"><span id="scP2Main">882.000đ</span><span style="font-size:0.78rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_mo">/tháng</span></div>
               <div style="font-size:0.8rem; color:#FFFFFF; font-weight:600; margin-top:4px;" data-i18n="sc_p_yr">Cả năm: 10.582.000đ/năm</div>
               <div style="font-size:0.82rem; color:#BAE6FD; font-weight:700; margin-top:3px;" data-i18n="sc_p_sub">02 Lĩnh vực (02 Công ty) · SMS, Zalo</div>
             </div>
@@ -2931,7 +2931,7 @@
                 <span class="price-strike-period" data-i18n="plan_per_month">/ tháng</span>
               </div>
               <div class="price-main-line">
-                <span class="price-amount" id="plan1MainPrice">~527.000đ</span>
+                <span class="price-amount" id="plan1MainPrice">527.000đ</span>
                 <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
               </div>
             </div>
@@ -2993,7 +2993,7 @@
                 <span class="price-strike-period" data-i18n="plan_per_month">/ tháng</span>
               </div>
               <div class="price-main-line">
-                <span class="price-amount" id="plan2MainPrice">~882.000đ</span>
+                <span class="price-amount" id="plan2MainPrice">882.000đ</span>
                 <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
               </div>
             </div>
@@ -3243,6 +3243,7 @@
           <div class="form-group">
             <label data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
             <select id="formProdSelect">
+              <option value="DAUTHAU_TRIAL" data-i18n="form_opt_trial">Dùng thử 2 tuần miễn phí (Trải nghiệm thực tế HUDU DauThau)</option>
               <option value="DAUTHAU_PREMIUM" data-i18n="form_opt_pro">Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)</option>
               <option value="DAUTHAU_BASIC" data-i18n="form_opt_starter">Gói Cơ Bản (6tr325/năm hoặc 575k/tháng — 01 Lĩnh vực / 01 Công ty)</option>
               <option value="DAUTHAU_ENTERPRISE" data-i18n="form_opt_ent">Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)</option>
@@ -3474,9 +3475,9 @@
         plan_bill_mo_lbl: "Chu kỳ thanh toán:",
         plan_bill_mo_val: "Thanh toán linh hoạt hàng tháng",
         p1_mo_price: "575.000đ",
-        p1_yr_eff: "~527.000đ",
+        p1_yr_eff: "527.000đ",
         p2_mo_price: "962.000đ",
-        p2_yr_eff: "~882.000đ",
+        p2_yr_eff: "882.000đ",
         plan1_tier: "GÓI TIÊU CHUẨN",
         plan1_name: "Gói Cơ Bản",
         plan1_sub: "Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực (01 công ty), cần tự động tìm và chọn lọc gói thầu hàng ngày.",
@@ -3559,6 +3560,7 @@
         form_phone_lbl: "Số điện thoại / Zalo nhận thông báo thầu",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "Gói dịch vụ lựa chọn",
+        form_opt_trial: "Dùng thử 2 tuần miễn phí (Trải nghiệm thực tế HUDU DauThau)",
         form_opt_pro: "Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)",
         form_opt_starter: "Gói Cơ Bản (6tr325/năm hoặc 575k/tháng — 01 Lĩnh vực / 01 Công ty)",
         form_opt_ent: "Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)",
@@ -3629,9 +3631,9 @@
         plan_bill_mo_lbl: "Billing cycle:",
         plan_bill_mo_val: "Flexible monthly billing",
         p1_mo_price: "575,000đ",
-        p1_yr_eff: "~527,000đ",
+        p1_yr_eff: "527,000đ",
         p2_mo_price: "962,000đ",
-        p2_yr_eff: "~882,000đ",
+        p2_yr_eff: "882,000đ",
         plan1_tier: "STANDARD · BASIC PLAN",
         plan1_name: "Basic Plan",
         plan1_sub: "Designed for contractors focusing on 01 core domain (01 company) with intelligent daily tender discovery and matching.",
@@ -3714,6 +3716,7 @@
         form_phone_lbl: "Phone Number / Email for Tender Alerts",
         form_phone_ph: "090x xxx xxx / bidding@company.vn",
         form_plan_lbl: "Select Subscription Plan",
+        form_opt_trial: "2-Week Free Trial (Experience HUDU DauThau)",
         form_opt_pro: "DauThau Premium Plan (10.582M/year or 962k/mo — 02 Domains / 02 Companies · SMS, Zalo Alerts)",
         form_opt_starter: "DauThau Basic Plan (6.325M/year or 575k/mo — 01 Domain / 01 Company)",
         form_opt_ent: "DauThau Enterprise Plan (Unlimited Domains · Multi-Company & Custom Integration)",
@@ -3784,9 +3787,9 @@
         plan_bill_mo_lbl: "Ciclo de pago:",
         plan_bill_mo_val: "Pago mensual flexible",
         p1_mo_price: "575.000đ",
-        p1_yr_eff: "~527.000đ",
+        p1_yr_eff: "527.000đ",
         p2_mo_price: "962.000đ",
-        p2_yr_eff: "~882.000đ",
+        p2_yr_eff: "882.000đ",
         plan1_tier: "ESTÁNDAR · PLAN BASIC",
         plan1_name: "Plan Basic",
         plan1_sub: "Para contratistas enfocados en 01 dominio principal (01 empresa) con búsqueda y filtrado inteligente diario de licitaciones.",
@@ -3869,6 +3872,7 @@
         form_phone_lbl: "Teléfono / Correo para recibir alertas",
         form_phone_ph: "090x xxx xxx / licitaciones@empresa.vn",
         form_plan_lbl: "Plan seleccionado",
+        form_opt_trial: "Prueba gratuita de 2 semanas (HUDU DauThau)",
         form_opt_pro: "DauThau Plan Premium (10,582M/año o 962k/mes — 02 Dominios / 02 Empresas · SMS, Zalo)",
         form_opt_starter: "DauThau Plan Basic (6,325M/año o 575k/mes — 01 Dominio / 01 Empresa)",
         form_opt_ent: "DauThau Plan Enterprise (Dominios Ilimitados · Multiempresa e Integración a Medida)",
@@ -3939,9 +3943,9 @@
         plan_bill_mo_lbl: "计费周期：",
         plan_bill_mo_val: "按月灵活支付",
         p1_mo_price: "575,000đ",
-        p1_yr_eff: "~527,000đ",
+        p1_yr_eff: "527,000đ",
         p2_mo_price: "962,000đ",
-        p2_yr_eff: "~882,000đ",
+        p2_yr_eff: "882,000đ",
         plan1_tier: "标准版 · BASIC",
         plan1_name: "Basic 套餐",
         plan1_sub: "适合专注于 01 个核心领域（01 家公司）的承包商，日常自动搜标并精准筛选合适标段。",
@@ -4024,6 +4028,7 @@
         form_phone_lbl: "接收标讯的联系电话 / 企业邮箱",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "选择服务套餐",
+        form_opt_trial: "免费试用 2 周 (体验 HUDU DauThau)",
         form_opt_pro: "DauThau Premium 套餐 (1,058.2万盾/年 或 962k/月 — 02 领域 / 02 公司 · SMS, Zalo)",
         form_opt_starter: "DauThau Basic 套餐 (632.5万盾/年 或 575k/月 — 01 领域 / 01 公司)",
         form_opt_ent: "DauThau Enterprise 套餐 (不限领域 · 多公司与专属系统对接)",
@@ -4094,9 +4099,9 @@
         plan_bill_mo_lbl: "お支払い周期：",
         plan_bill_mo_val: "柔軟な月額払い",
         p1_mo_price: "575,000đ",
-        p1_yr_eff: "~527,000đ",
+        p1_yr_eff: "527,000đ",
         p2_mo_price: "962,000đ",
-        p2_yr_eff: "~882,000đ",
+        p2_yr_eff: "882,000đ",
         plan1_tier: "スタンダード · BASIC",
         plan1_name: "Basic プラン",
         plan1_sub: "01つの事業領域（01社）に特化し、毎日の入札案件発掘・選別を自動化したい企業に最適です。",
@@ -4179,6 +4184,7 @@
         form_phone_lbl: "通知を受け取る電話番号 / メールアドレス",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "ご希望のプラン",
+        form_opt_trial: "2週間無料トライアル (HUDU DauThau 体験)",
         form_opt_pro: "DauThau Premium プラン (1,058.2万VND/年 または 962k/月 — 02 領域 / 02社 · SMS, Zalo)",
         form_opt_starter: "DauThau Basic プラン (632.5万VND/年 または 575k/月 — 01 領域 / 01社)",
         form_opt_ent: "DauThau Enterprise プラン (領域無制限 · 複数企業＆専用連携)",
@@ -4249,9 +4255,9 @@
         plan_bill_mo_lbl: "결제 주기:",
         plan_bill_mo_val: "유연한 월간 결제",
         p1_mo_price: "575,000đ",
-        p1_yr_eff: "~527,000đ",
+        p1_yr_eff: "527,000đ",
         p2_mo_price: "962,000đ",
-        p2_yr_eff: "~882,000đ",
+        p2_yr_eff: "882,000đ",
         plan1_tier: "스탠다드 · BASIC",
         plan1_name: "Basic 플랜",
         plan1_sub: "01개 핵심 사업 분야(01개 기업)에 집중하며 매일 입찰 공고를 자동으로 탐색·선별하고자 하는 기업에 적합합니다.",
@@ -4334,6 +4340,7 @@
         form_phone_lbl: "입찰 알림을 받을 연락처 / 이메일",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "선택 요금제",
+        form_opt_trial: "2주 무료 체험 (HUDU DauThau 체험)",
         form_opt_pro: "DauThau Premium 플랜 (1,058.2만동/년 또는 962k/월 — 02개 분야 / 02개 기업 · SMS, Zalo)",
         form_opt_starter: "DauThau Basic 플랜 (632.5만동/년 또는 575k/월 — 01개 분야 / 01개 기업)",
         form_opt_ent: "DauThau Enterprise 플랜 (무제한 분야 · 다중 기업 및 맞춤형 연동)",
