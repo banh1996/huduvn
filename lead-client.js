@@ -89,10 +89,134 @@
     );
   }
 
+  function _injectStyles() {
+    if (typeof document === 'undefined' || !document.head || typeof document.createElement !== 'function') return;
+    if (document.getElementById('hudu-lead-client-styles')) return;
+
+    var style = document.createElement('style');
+    style.id = 'hudu-lead-client-styles';
+    style.textContent = [
+      '.contact-form.is-submitted > :not(.hudu-submit-success):not(.form-portal-row) { display: none !important; }',
+      '.hudu-submit-success {',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  align-items: center;',
+      '  gap: 12px;',
+      '  padding: 6px 2px 4px;',
+      '  text-align: center;',
+      '  outline: none;',
+      '  animation: huduSuccessFade 0.24s ease-out;',
+      '}',
+      '@keyframes huduSuccessFade {',
+      '  from { opacity: 0; transform: translateY(6px); }',
+      '  to { opacity: 1; transform: translateY(0); }',
+      '}',
+      '@media (prefers-reduced-motion: reduce) {',
+      '  .hudu-submit-success { animation: none; }',
+      '}',
+      '.hudu-success-icon {',
+      '  width: 56px;',
+      '  height: 56px;',
+      '  border-radius: 999px;',
+      '  background: #DCFCE7;',
+      '  color: #16A34A;',
+      '  border: 2px solid #86EFAC;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  flex-shrink: 0;',
+      '}',
+      '.hudu-success-title {',
+      '  font-size: 1.16rem;',
+      '  font-weight: 800;',
+      '  color: #065F46;',
+      '  margin: 0;',
+      '  line-height: 1.3;',
+      '}',
+      '.hudu-success-desc {',
+      '  font-size: 0.9rem;',
+      '  color: #334155;',
+      '  margin: 0;',
+      '  line-height: 1.5;',
+      '}',
+      '.hudu-success-summary {',
+      '  width: 100%;',
+      '  background: #F8FAFC;',
+      '  border: 1px solid #E2E8F0;',
+      '  border-radius: 10px;',
+      '  padding: 12px 14px;',
+      '  text-align: left;',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  gap: 6px;',
+      '  font-size: 0.84rem;',
+      '  color: #334155;',
+      '}',
+      '.hudu-success-row {',
+      '  display: flex;',
+      '  justify-content: space-between;',
+      '  align-items: baseline;',
+      '  gap: 10px;',
+      '  flex-wrap: wrap;',
+      '}',
+      '.hudu-success-key {',
+      '  color: #64748B;',
+      '  font-weight: 600;',
+      '  flex-shrink: 0;',
+      '}',
+      '.hudu-success-val {',
+      '  color: #0F233A;',
+      '  font-weight: 700;',
+      '  word-break: break-word;',
+      '  text-align: right;',
+      '  margin-left: auto;',
+      '}',
+      '.hudu-success-ref {',
+      '  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;',
+      '  background: #E0F2FE;',
+      '  color: #0369A1;',
+      '  padding: 2px 8px;',
+      '  border-radius: 6px;',
+      '  font-size: 0.82rem;',
+      '}',
+      '.hudu-success-hint {',
+      '  font-size: 0.8rem;',
+      '  color: #64748B;',
+      '  margin: 0;',
+      '  line-height: 1.45;',
+      '}',
+      '.hudu-success-reset {',
+      '  align-self: center;',
+      '  margin-top: 2px;',
+      '  background: #FFFFFF;',
+      '  color: #0F233A;',
+      '  border: 1px solid #CBD5E1;',
+      '  border-radius: 8px;',
+      '  padding: 9px 16px;',
+      '  font-size: 0.86rem;',
+      '  font-weight: 600;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '  transition: background-color 0.16s ease, border-color 0.16s ease;',
+      '}',
+      '.hudu-success-reset:hover {',
+      '  background: #F1F5F9;',
+      '  border-color: #94A3B8;',
+      '}',
+      '.hudu-success-reset:focus-visible {',
+      '  outline: 2px solid #0066CC;',
+      '  outline-offset: 2px;',
+      '}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
   function attachForm(opts) {
     opts = opts || {};
     var form = document.getElementById(opts.formId || 'consultationForm');
     if (!form) return;
+
+    _injectStyles();
 
     var nameInput = document.getElementById('formNameInput');
     var phoneInput = document.getElementById('formPhoneInput');
@@ -108,8 +232,7 @@
     var errToast = document.getElementById('formErrorToast');
     var submitBtn = form.querySelector('button[type="submit"]');
     var defaultBtnText = submitBtn ? submitBtn.textContent : '';
-    var toastTimer = null;
-    var errToastTimer = null;
+    var successPanel = null;
     var isSubmitting = false;
 
     function getDict() {
@@ -126,21 +249,123 @@
       el.style.display = 'none';
     }
 
-    function showToast(el, message, isError) {
+    function showToast(el, message, shouldScroll) {
       if (!el) return;
       if (message) el.textContent = message;
       el.style.display = 'block';
       el.classList.add('is-visible');
-      if (isError) {
-        if (errToastTimer) clearTimeout(errToastTimer);
-        errToastTimer = setTimeout(function () {
-          hideToast(el);
-        }, 7000);
-      } else {
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          hideToast(el);
-        }, 6000);
+      if (shouldScroll && typeof el.scrollIntoView === 'function') {
+        try {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (_) {}
+      }
+    }
+
+    function hideSuccessPanel() {
+      form.classList.remove('is-submitted');
+      if (successPanel && successPanel.parentNode && typeof successPanel.parentNode.removeChild === 'function') {
+        successPanel.parentNode.removeChild(successPanel);
+      }
+      successPanel = null;
+    }
+
+    function _makeEl(tag, className, text, i18nKey) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (i18nKey) el.setAttribute('data-i18n', i18nKey);
+      if (text !== undefined && text !== null) el.textContent = text;
+      return el;
+    }
+
+    function _makeSummaryRow(labelKey, labelFallback, valueText, valExtraClass) {
+      var row = _makeEl('div', 'hudu-success-row');
+      var k = _makeEl('span', 'hudu-success-key', labelFallback, labelKey);
+      var v = _makeEl('span', 'hudu-success-val' + (valExtraClass ? ' ' + valExtraClass : ''), valueText);
+      row.appendChild(k);
+      row.appendChild(v);
+      return row;
+    }
+
+    function showSuccessPanel(info) {
+      if (typeof document.createElement !== 'function') {
+        var fallbackDict = getDict();
+        showToast(okToast, fallbackDict.form_toast || fallbackDict.form_success || '', true);
+        return;
+      }
+
+      hideSuccessPanel();
+      hideToast(okToast);
+      hideToast(errToast);
+
+      var d = getDict();
+      var descKey = d.form_toast ? 'form_toast' : 'form_success';
+      var descText = d.form_toast || d.form_success || 'Your request has been received.';
+
+      var panel = _makeEl('div', 'hudu-submit-success');
+      panel.setAttribute('role', 'status');
+      panel.setAttribute('aria-live', 'polite');
+      panel.setAttribute('tabindex', '-1');
+
+      var iconWrap = _makeEl('div', 'hudu-success-icon');
+      iconWrap.setAttribute('aria-hidden', 'true');
+      iconWrap.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      panel.appendChild(iconWrap);
+
+      panel.appendChild(_makeEl('h3', 'hudu-success-title', d.form_ok_title || 'Registration Submitted!', 'form_ok_title'));
+      panel.appendChild(_makeEl('p', 'hudu-success-desc', descText, descKey));
+
+      var hasRef = !!(info && info.refId);
+      var hasPlan = !!(info && info.planLabel);
+      var hasContact = !!(info && info.contactLabel);
+      if (hasRef || hasPlan || hasContact) {
+        var summary = _makeEl('div', 'hudu-success-summary');
+        if (hasRef) {
+          var shortRef = '#' + String(info.refId).slice(0, 8).toUpperCase();
+          summary.appendChild(_makeSummaryRow('form_ok_ref_lbl', d.form_ok_ref_lbl || 'Reference ID', shortRef, 'hudu-success-ref'));
+        }
+        if (hasPlan) {
+          summary.appendChild(_makeSummaryRow('form_ok_plan_lbl', d.form_ok_plan_lbl || 'Selected plan', info.planLabel));
+        }
+        if (hasContact) {
+          summary.appendChild(_makeSummaryRow('form_ok_contact_lbl', d.form_ok_contact_lbl || 'Contact', info.contactLabel));
+        }
+        panel.appendChild(summary);
+      }
+
+      panel.appendChild(_makeEl('p', 'hudu-success-hint', d.form_ok_hint || 'Your request is safely recorded — no need to submit again.', 'form_ok_hint'));
+
+      var resetBtn = _makeEl('button', 'hudu-success-reset', d.form_ok_another || 'Submit another request', 'form_ok_another');
+      resetBtn.setAttribute('type', 'button');
+      resetBtn.addEventListener('click', function () {
+        hideSuccessPanel();
+        clearErrors();
+        if (nameInput && typeof nameInput.focus === 'function') {
+          nameInput.focus();
+        }
+      });
+      panel.appendChild(resetBtn);
+
+      var portalRow = typeof form.querySelector === 'function' ? form.querySelector('.form-portal-row') : null;
+      if (portalRow && typeof form.insertBefore === 'function') {
+        form.insertBefore(panel, portalRow);
+      } else if (typeof form.appendChild === 'function') {
+        form.appendChild(panel);
+      }
+
+      successPanel = panel;
+      form.classList.add('is-submitted');
+
+      if (typeof panel.scrollIntoView === 'function') {
+        try {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (_) {}
+      }
+      if (typeof panel.focus === 'function') {
+        try {
+          panel.focus({ preventScroll: true });
+        } catch (_) {
+          try { panel.focus(); } catch (__) {}
+        }
       }
     }
 
@@ -251,6 +476,7 @@
     function syncInvalidOnInput(field) {
       if (!field) return;
       field.addEventListener('input', function () {
+        hideToast(errToast);
         if (field === nameInput && nameInput.classList.contains('is-invalid')) {
           validateName();
         } else if (
@@ -314,14 +540,23 @@
 
       var phoneVal = phoneInput ? phoneInput.value.trim() : '';
       var emailVal = emailInput ? emailInput.value.trim() : '';
+      var normalizedEmail = emailVal ? emailVal.toLowerCase() : '';
       var notesVal = notesInput ? notesInput.value.trim() : '';
       var hpVal = hpInput ? hpInput.value.trim() : '';
+      var selectedPlanLabel =
+        planSelect && planSelect.options && planSelect.selectedIndex >= 0 && planSelect.options[planSelect.selectedIndex]
+          ? String(planSelect.options[planSelect.selectedIndex].textContent || '').trim()
+          : '';
+      var contactParts = [];
+      if (phoneVal) contactParts.push(phoneVal);
+      if (normalizedEmail) contactParts.push(normalizedEmail);
+      var contactLabel = contactParts.join(' · ');
 
       var payload = {
         project: meta.project,
         full_name: nameInput ? nameInput.value.trim() : '',
         phone: phoneVal || null,
-        email: emailVal ? emailVal.toLowerCase() : null,
+        email: normalizedEmail || null,
         plan_code: meta.plan_code,
         billing_cycle: meta.billing_cycle !== undefined ? meta.billing_cycle : null,
         notes: notesVal || null,
@@ -342,10 +577,20 @@
       submitInquiry(payload)
         .then(function (res) {
           if (res && res.ok) {
-            showToast(okToast, d.form_toast || d.form_success || '', false);
-            form.reset();
-            clearErrors();
-            return;
+            var parsePromise =
+              typeof res.json === 'function'
+                ? res.json().catch(function () { return null; })
+                : Promise.resolve(null);
+            return parsePromise.then(function (data) {
+              var refId = data && data.id ? data.id : null;
+              form.reset();
+              clearErrors();
+              showSuccessPanel({
+                refId: refId,
+                planLabel: selectedPlanLabel,
+                contactLabel: contactLabel
+              });
+            });
           }
           var status = res ? res.status : 0;
           if (status === 429) {
@@ -371,6 +616,7 @@
     form.addEventListener('submit', handleSubmit);
     return {
       clearErrors: clearErrors,
+      resetSubmitted: hideSuccessPanel,
       submit: handleSubmit
     };
   }
