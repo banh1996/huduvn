@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HUDU DauThau — Phần Mềm Tìm Kiếm &amp; Chọn Lọc Gói Thầu Thông Minh · Bảng Giá</title>
-  <meta name="description" content="Phần mềm tự động tìm kiếm, chấm điểm độ phù hợp (0–10 điểm) và chọn lọc gói thầu đúng năng lực, quy mô vốn và khu vực hoạt động của doanh nghiệp. Bảng giá Gói Cơ Bản 499k/tháng (4tr9/năm) · Gói Nâng Cao 899k/tháng (8tr9/năm)." />
+  <meta name="description" content="Phần mềm tự động tìm kiếm, chấm điểm độ phù hợp (0–10 điểm) và chọn lọc gói thầu đúng năng lực, quy mô vốn và khu vực hoạt động của doanh nghiệp. Bảng giá Gói Cơ Bản 575k/tháng (6tr325/năm) · Gói Nâng Cao 962k/tháng (10tr582/năm)." />
   <link rel="canonical" href="https://huduvn.com/dauthau/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://huduvn.com/dauthau/" />
@@ -773,22 +773,31 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto auto auto 1fr auto;
+      column-gap: 26px;
+      row-gap: 0;
       align-items: stretch;
     }
 
     .pricing-card {
+      grid-row: span 7;
+      display: grid;
+      grid-template-rows: auto auto auto auto auto 1fr auto;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-items: start;
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       box-shadow: var(--shadow-md);
       border-radius: var(--radius-xl);
       padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       position: relative;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .pricing-card > * {
+      min-width: 0;
     }
 
     .pricing-card:hover {
@@ -801,28 +810,33 @@
       background: linear-gradient(155deg, #0B192C 0%, #102A49 55%, #163860 100%);
       color: #F8FAFC;
       border: 2px solid #38BDF8;
+      padding: 31px 27px;
       box-shadow: 0 24px 60px rgba(0, 82, 163, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transform: translateY(-6px);
     }
 
     .pricing-card.featured:hover {
-      transform: translateY(-10px);
+      transform: translateY(-4px);
       box-shadow: 0 28px 68px rgba(0, 82, 163, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .pricing-popular-ribbon {
       position: absolute;
       top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
+      inset-inline: 16px;
+      margin-inline: auto;
+      width: fit-content;
+      max-width: calc(100% - 32px);
+      z-index: 2;
       background: linear-gradient(90deg, #0284C7 0%, #38BDF8 50%, #E2E8F0 100%);
       color: #071324;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      padding: 5px 16px;
+      padding: 5px 14px;
       border-radius: 99px;
+      text-align: center;
+      line-height: 1.25;
       white-space: nowrap;
       box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
     }
@@ -830,6 +844,7 @@
     .pricing-tier-label {
       display: inline-flex;
       align-items: center;
+      justify-self: start;
       gap: 6px;
       font-size: 0.84rem;
       font-weight: 800;
@@ -848,6 +863,7 @@
       font-weight: 800;
       margin-bottom: 8px;
       letter-spacing: -0.02em;
+      line-height: 1.28;
     }
 
     .pricing-card.featured h3 {
@@ -858,7 +874,6 @@
       font-size: 0.96rem;
       color: var(--text-body);
       margin-bottom: 20px;
-      min-height: 44px;
       line-height: 1.5;
     }
 
@@ -867,6 +882,10 @@
     }
 
     .pricing-price-box {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 18px;
       border-radius: var(--radius-md);
       background: var(--bg-surface-solid);
@@ -882,16 +901,23 @@
     .price-main-line {
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      margin-bottom: 8px;
+      flex-wrap: wrap;
+      column-gap: 6px;
+      row-gap: 2px;
+      margin-bottom: 10px;
     }
 
     .price-amount {
-      font-size: 2.1rem;
+      font-size: clamp(1.65rem, 2.2vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text-main);
-      line-height: 1.1;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .price-amount.price-custom {
+      font-size: clamp(1.5rem, 1.9vw, 1.85rem);
     }
 
     .pricing-card.featured .price-amount {
@@ -912,12 +938,12 @@
 
     .setup-fee-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border-light);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
@@ -925,18 +951,43 @@
       border-top-color: rgba(148, 163, 184, 0.28);
     }
 
+    .setup-annual-val {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 5px;
+      row-gap: 2px;
+      color: var(--blue-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
     .setup-free-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 99px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 5px;
+      row-gap: 2px;
+      padding: 5px 10px;
+      border-radius: 10px;
       background: rgba(56, 189, 248, 0.18);
       color: #7DD3FC;
       border: 1px solid rgba(125, 211, 252, 0.45);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
+      line-height: 1.35;
       font-weight: 700;
+      max-width: 100%;
+    }
+
+    .annual-promo-tag {
+      white-space: nowrap;
+      font-weight: 600;
+      opacity: 0.92;
     }
 
     .role-quota-banner {
+      align-self: stretch;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -948,6 +999,11 @@
       font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .pricing-card > .btn {
+      align-self: stretch;
     }
 
     body.dark-mode .role-quota-banner {
@@ -2008,6 +2064,15 @@
       .footer-grid {
         grid-template-columns: minmax(0, 1fr);
       }
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        row-gap: 28px;
+      }
+      .pricing-card {
+        grid-row: auto;
+        grid-template-rows: auto auto auto auto auto 1fr auto;
+      }
       .pricing-card.featured {
         transform: none;
       }
@@ -2206,14 +2271,18 @@
       .contact-form {
         padding: 22px 18px;
       }
+      .pricing-card.featured {
+        padding: 26px 17px 21px;
+      }
       .pricing-popular-ribbon {
+        inset-inline: 12px;
         max-width: calc(100% - 24px);
         white-space: normal;
         text-align: center;
         line-height: 1.25;
-        font-size: 0.66rem;
+        font-size: 0.68rem;
         padding: 4px 12px;
-        top: -14px;
+        top: -13px;
       }
       .price-amount {
         font-size: 1.75rem;
@@ -2464,20 +2533,20 @@
         <div class="mini-card" style="background: linear-gradient(145deg, #0B192C, #132A46); color: #F8FAFC; border-color: #38BDF8;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <span style="font-size:0.86rem; font-weight:800; color:#7DD3FC; text-transform:uppercase; letter-spacing:0.04em;" data-i18n="sc_price_head">Đăng Ký Theo Tháng Hoặc Trọn Năm</span>
-            <span style="font-size:0.82rem; background:rgba(56,189,248,0.2); color:#7DD3FC; padding:4px 11px; border-radius:99px; font-weight:700;" data-i18n="sc_price_badge">Đầy Đủ Tính Năng</span>
+            <span style="font-size:0.82rem; background:rgba(56,189,248,0.2); color:#7DD3FC; padding:4px 11px; border-radius:99px; font-weight:700;" data-i18n="sc_price_badge">Mua Năm KM 1 Tháng</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
             <div style="background:rgba(15,23,42,0.7); padding:12px 14px; border-radius:10px; border:1px solid rgba(148,163,184,0.25);">
               <div style="font-size:0.86rem; color:#CBD5E1; font-weight:700;" data-i18n="sc_s_title">GÓI CƠ BẢN</div>
-              <div style="font-size:1.3rem; font-weight:800; color:#FFFFFF; margin-top:2px;">499.000đ<span style="font-size:0.85rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_mo">/tháng</span></div>
-              <div style="font-size:0.85rem; color:#7DD3FC; font-weight:700; margin-top:4px;" data-i18n="sc_s_yr">Cả năm: 4.900.000đ/năm</div>
-              <div style="font-size:0.84rem; color:#E2E8F0; margin-top:3px;" data-i18n="sc_s_sub">01 Tài khoản · 01 Lĩnh vực</div>
+              <div style="font-size:1.3rem; font-weight:800; color:#FFFFFF; margin-top:2px;">575.000đ<span style="font-size:0.85rem; font-weight:500; color:#CBD5E1;" data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:0.85rem; color:#7DD3FC; font-weight:700; margin-top:4px;" data-i18n="sc_s_yr">Cả năm: 6.325.000đ/năm</div>
+              <div style="font-size:0.84rem; color:#E2E8F0; margin-top:3px;" data-i18n="sc_s_sub">01 Lĩnh vực (01 Công ty)</div>
             </div>
             <div style="background:rgba(2,132,199,0.25); padding:12px 14px; border-radius:10px; border:1px solid #38BDF8;">
               <div style="font-size:0.86rem; color:#7DD3FC; font-weight:700;" data-i18n="sc_p_title">GÓI NÂNG CAO</div>
-              <div style="font-size:1.3rem; font-weight:800; color:#7DD3FC; margin-top:2px;">899.000đ<span style="font-size:0.85rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_mo">/tháng</span></div>
-              <div style="font-size:0.85rem; color:#FFFFFF; font-weight:700; margin-top:4px;" data-i18n="sc_p_yr">Cả năm: 8.900.000đ/năm</div>
-              <div style="font-size:0.84rem; color:#BAE6FD; font-weight:700; margin-top:3px;" data-i18n="sc_p_sub">05 Tài khoản · 02 Lĩnh vực</div>
+              <div style="font-size:1.3rem; font-weight:800; color:#7DD3FC; margin-top:2px;">962.000đ<span style="font-size:0.85rem; font-weight:500; color:#E2E8F0;" data-i18n="sc_per_mo">/tháng</span></div>
+              <div style="font-size:0.85rem; color:#FFFFFF; font-weight:700; margin-top:4px;" data-i18n="sc_p_yr">Cả năm: 10.582.000đ/năm</div>
+              <div style="font-size:0.84rem; color:#BAE6FD; font-weight:700; margin-top:3px;" data-i18n="sc_p_sub">02 Lĩnh vực (02 Công ty) · SMS, Zalo</div>
             </div>
           </div>
         </div>
@@ -2725,62 +2794,60 @@
         </div>
         <h2 data-i18n="price_title">Chi Phí Hợp Lý Cho Doanh Nghiệp &amp; Phòng Đấu Thầu</h2>
         <p data-i18n="price_desc">
-          Sử dụng <strong>đầy đủ 100% tính năng thông minh</strong>. Linh hoạt đăng ký theo tháng hoặc <strong>thanh toán cả năm để tiết kiệm lớn</strong>, hỗ trợ cài đặt tiêu chí năng lực hoàn toàn miễn phí.
+          Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký theo tháng hoặc <strong>mua cả năm để nhận khuyến mãi 1 tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.
         </p>
       </div>
 
       <div class="pricing-grid">
         <!-- PLAN 1: BASIC -->
         <div class="pricing-card">
-          <div>
-            <div class="pricing-tier-label">
-              <span>●</span>
-              <span data-i18n="plan1_tier">GÓI TIÊU CHUẨN</span>
-            </div>
-            <h3 data-i18n="plan1_name">Gói Cơ Bản (01 Tài khoản)</h3>
-            <p class="pricing-subtitle" data-i18n="plan1_sub">
-              Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực ngành nghề, cần tự động tìm và chọn lọc gói thầu hàng ngày.
-            </p>
-
-            <div class="pricing-price-box">
-              <div class="price-main-line">
-                <span class="price-amount">499.000đ</span>
-                <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
-              </div>
-              <div class="setup-fee-row">
-                <span data-i18n="plan1_setup_lbl">Ưu đãi đăng ký cả năm:</span>
-                <strong style="color: var(--blue-primary);" data-i18n="plan1_setup_val">4.900.000đ / năm (Tiết kiệm 1tr088)</strong>
-              </div>
-            </div>
-
-            <div class="role-quota-banner">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              <span data-i18n="plan1_quota">01 Tài khoản sử dụng · 01 Lĩnh vực ngành nghề</span>
-            </div>
-
-            <ul class="pricing-feature-list">
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan1_f1"><strong>Đầy đủ 100% tính năng:</strong> Sử dụng toàn bộ công cụ tìm kiếm, chấm điểm và chọn lọc gói thầu thông minh.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan1_f2"><strong>Thiết lập tiêu chí riêng biệt, bảo mật:</strong> Cài đặt ngành nghề, tầm vốn, kinh nghiệm thi công cho 01 lĩnh vực hoạt động.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan1_f3"><strong>Chấm điểm phù hợp (0–10 điểm):</strong> Tự động ưu tiên tỉnh/thành trọng điểm và loại bỏ các mảng công việc đơn vị không nhận làm.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan1_f4"><strong>Tự động gộp tin sửa đổi, gia hạn:</strong> Không bị trùng lặp bản tin và rà soát ngay toàn bộ gói thầu đang còn hạn nộp.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan1_f5"><strong>Nhận tin nhanh qua Zalo, Điện thoại, Email:</strong> Xem thuận tiện trên cả máy tính và điện thoại kèm đường dẫn gốc chính thống.</span>
-              </li>
-            </ul>
+          <div class="pricing-tier-label">
+            <span>●</span>
+            <span data-i18n="plan1_tier">GÓI TIÊU CHUẨN</span>
           </div>
+          <h3 data-i18n="plan1_name">Gói Cơ Bản</h3>
+          <p class="pricing-subtitle" data-i18n="plan1_sub">
+            Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực (01 công ty), cần tự động tìm và chọn lọc gói thầu hàng ngày.
+          </p>
+
+          <div class="pricing-price-box">
+            <div class="price-main-line">
+              <span class="price-amount">575.000đ</span>
+              <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
+            </div>
+            <div class="setup-fee-row">
+              <span data-i18n="plan1_setup_lbl">Ưu đãi đăng ký cả năm:</span>
+              <strong class="setup-annual-val" data-i18n="plan1_setup_val">6.325.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span></strong>
+            </div>
+          </div>
+
+          <div class="role-quota-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span data-i18n="plan1_quota">01 Lĩnh vực ngành nghề (01&nbsp;Công&nbsp;ty)</span>
+          </div>
+
+          <ul class="pricing-feature-list">
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan1_f1"><strong>Đầy đủ công cụ tìm &amp; lọc thầu thông minh:</strong> Sử dụng toàn bộ công cụ tìm kiếm, đọc tóm tắt hồ sơ mời thầu, chấm điểm và chọn lọc gói thầu.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan1_f2"><strong>Thiết lập tiêu chí riêng biệt, bảo mật:</strong> Cài đặt ngành nghề, tầm vốn, kinh nghiệm thi công cho 01 lĩnh vực (01 công ty).</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan1_f3"><strong>Chấm điểm phù hợp (0–10 điểm):</strong> Tự động ưu tiên tỉnh/thành trọng điểm và loại bỏ các mảng công việc đơn vị không nhận làm.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan1_f4"><strong>Tự động gộp tin sửa đổi, gia hạn:</strong> Không bị trùng lặp bản tin và rà soát ngay toàn bộ gói thầu đang còn hạn nộp.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan1_f5"><strong>Theo dõi trên Web, Ứng dụng &amp; Email:</strong> Tra cứu thuận tiện trên máy tính, ứng dụng điện thoại và nhận thông báo qua Email kèm đường dẫn gốc chính thống.</span>
+            </li>
+          </ul>
 
           <a href="#contact" onclick="selectPricingPlan('DAUTHAU_BASIC')" class="btn btn-outline btn-lg" style="width: 100%; justify-content: center;" data-i18n="plan1_cta">
             Đăng Ký Gói Cơ Bản &rarr;
@@ -2789,56 +2856,54 @@
 
         <!-- PLAN 2: PREMIUM (FEATURED) -->
         <div class="pricing-card featured">
-          <div class="pricing-popular-ribbon" data-i18n="plan2_ribbon">ĐƯỢC CHỌN NHIỀU NHẤT · 05 TÀI KHOẢN &amp; 02 LĨNH VỰC</div>
-          <div>
-            <div class="pricing-tier-label">
-              <span>★</span>
-              <span data-i18n="plan2_tier">GÓI NÂNG CAO</span>
-            </div>
-            <h3 data-i18n="plan2_name">Gói Nâng Cao (05 Tài khoản)</h3>
-            <p class="pricing-subtitle" data-i18n="plan2_sub">
-              Tối ưu cho doanh nghiệp hoạt động trên 02 lĩnh vực và cần phối hợp giữa Ban Giám đốc với Phòng Đấu thầu.
-            </p>
-
-            <div class="pricing-price-box">
-              <div class="price-main-line">
-                <span class="price-amount">899.000đ</span>
-                <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
-              </div>
-              <div class="setup-fee-row">
-                <span data-i18n="plan2_setup_lbl">Ưu đãi đăng ký cả năm:</span>
-                <span class="setup-free-badge" data-i18n="plan2_setup_val">8.900.000đ / năm (Tiết kiệm 1tr888)</span>
-              </div>
-            </div>
-
-            <div class="role-quota-banner">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span data-i18n="plan2_quota">05 Tài khoản sử dụng · 02 Lĩnh vực ngành nghề</span>
-            </div>
-
-            <ul class="pricing-feature-list">
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan2_f1"><strong>Trọn bộ tính năng Gói Cơ Bản:</strong> Tự động đọc tóm tắt hồ sơ mời thầu, chấm điểm độ phù hợp và chọn lọc gói thầu đúng tầm vốn.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan2_f2"><strong>Mở rộng 02 Lĩnh vực ngành nghề:</strong> Theo dõi đồng thời 02 mảng hoạt động khác nhau của doanh nghiệp.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan2_f3"><strong>05 Tài khoản làm việc nhóm:</strong> Cấp tài khoản riêng cho Giám đốc, Trưởng phòng và Chuyên viên đấu thầu cùng theo dõi.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan2_f4"><strong>Quản lý tiến độ chọn thầu:</strong> Đánh dấu rõ ràng các gói Đã xem, Quan tâm hoặc Quyết định tham gia dự thầu.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan2_f5"><strong>Theo dõi việc tiếp nhận của nhân sự:</strong> Ban Giám đốc dễ dàng nắm bắt nhân viên nào đã mở xem thông báo gói thầu mới.</span>
-              </li>
-            </ul>
+          <div class="pricing-popular-ribbon" data-i18n="plan2_ribbon">ĐƯỢC CHỌN NHIỀU NHẤT · 02 LĨNH VỰC</div>
+          <div class="pricing-tier-label">
+            <span>★</span>
+            <span data-i18n="plan2_tier">GÓI NÂNG CAO</span>
           </div>
+          <h3 data-i18n="plan2_name">Gói Nâng Cao</h3>
+          <p class="pricing-subtitle" data-i18n="plan2_sub">
+            Tối ưu cho doanh nghiệp hoạt động trên 02 lĩnh vực (02 công ty) và cần nhận thông báo gói thầu tức thì qua SMS, Zalo.
+          </p>
+
+          <div class="pricing-price-box">
+            <div class="price-main-line">
+              <span class="price-amount">962.000đ</span>
+              <span class="price-period" data-i18n="plan_per_month">/ tháng</span>
+            </div>
+            <div class="setup-fee-row">
+              <span data-i18n="plan2_setup_lbl">Ưu đãi đăng ký cả năm:</span>
+              <span class="setup-free-badge" data-i18n="plan2_setup_val">10.582.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span></span>
+            </div>
+          </div>
+
+          <div class="role-quota-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-i18n="plan2_quota">02 Lĩnh vực ngành nghề (02&nbsp;Công&nbsp;ty)</span>
+          </div>
+
+          <ul class="pricing-feature-list">
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan2_f1"><strong>Trọn bộ tính năng Gói Cơ Bản:</strong> Tự động đọc tóm tắt hồ sơ mời thầu, chấm điểm độ phù hợp và chọn lọc gói thầu đúng tầm vốn.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan2_f2"><strong>Mở rộng 02 Lĩnh vực (02 Công ty):</strong> Thiết lập tiêu chí năng lực và theo dõi đồng thời 02 lĩnh vực ngành nghề hoặc 02 công ty khác nhau.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan2_f3"><strong>Báo tin tức thì qua SMS &amp; Zalo:</strong> Tự động gửi thông báo gói thầu phù hợp ngay lập tức về tin nhắn SMS và Zalo (chỉ có từ Gói Nâng Cao).</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan2_f4"><strong>Quản lý tiến độ chọn thầu:</strong> Đánh dấu rõ ràng các gói Đã xem, Quan tâm hoặc Quyết định tham gia dự thầu.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan2_f5"><strong>Tách biệt danh sách &amp; cảnh báo theo từng công ty:</strong> Dễ dàng chuyển đổi giữa 02 lĩnh vực với bộ lọc năng lực, chấm điểm và nhận tin SMS/Zalo độc lập.</span>
+            </li>
+          </ul>
 
           <a href="#contact" onclick="selectPricingPlan('DAUTHAU_PREMIUM')" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;" data-i18n="plan2_cta">
             Đăng Ký Gói Nâng Cao &rarr;
@@ -2847,51 +2912,49 @@
 
         <!-- PLAN 3: ENTERPRISE -->
         <div class="pricing-card">
-          <div>
-            <div class="pricing-tier-label">
-              <span>◆</span>
-              <span data-i18n="plan3_tier">GÓI TẬP ĐOÀN &amp; TỔNG CÔNG TY</span>
-            </div>
-            <h3 data-i18n="plan3_name">Tổng Công Ty &amp; Liên Danh Đa Ngành</h3>
-            <p class="pricing-subtitle" data-i18n="plan3_sub">
-              Dành cho Tổng công ty nhiều đơn vị thành viên cần trên 05 tài khoản và theo dõi nhiều lĩnh vực cùng lúc.
-            </p>
-
-            <div class="pricing-price-box">
-              <div class="price-main-line">
-                <span class="price-amount" data-i18n="plan3_price">Báo giá riêng</span>
-                <span class="price-period" data-i18n="plan3_period">/ theo quy mô đơn vị</span>
-              </div>
-              <div class="setup-fee-row">
-                <span data-i18n="plan3_setup_lbl">Triển khai &amp; Cài đặt:</span>
-                <strong style="color: var(--blue-primary);" data-i18n="plan3_setup_val">Thiết kế theo yêu cầu</strong>
-              </div>
-            </div>
-
-            <div class="role-quota-banner">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span data-i18n="plan3_quota">Trên 05 Tài khoản · Không giới hạn Lĩnh vực</span>
-            </div>
-
-            <ul class="pricing-feature-list">
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan3_f1"><strong>Không giới hạn Lĩnh vực &amp; Đơn vị thành viên:</strong> Quản lý tập trung nhiều công ty con và liên danh dự thầu.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan3_f2"><strong>Cài đặt trên máy chủ riêng theo yêu cầu:</strong> Đảm bảo an toàn và bảo mật tuyệt đối dữ liệu chiến lược của Tập đoàn.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan3_f3"><strong>Kết nối với phần mềm quản lý nội bộ:</strong> Đồng bộ trực tiếp danh sách gói thầu tiềm năng về hệ thống của doanh nghiệp.</span>
-              </li>
-              <li>
-                <span class="pricing-check">&#10003;</span>
-                <span data-i18n="plan3_f4"><strong>Phân quyền theo Chi nhánh &amp; Hỗ trợ 24/7:</strong> Đội ngũ kỹ thuật chuyên trách đồng hành và hỗ trợ xuyên suốt.</span>
-              </li>
-            </ul>
+          <div class="pricing-tier-label">
+            <span>◆</span>
+            <span data-i18n="plan3_tier">GÓI TẬP ĐOÀN &amp; TỔNG CÔNG TY</span>
           </div>
+          <h3 data-i18n="plan3_name">Tổng Công Ty &amp; Liên Danh Đa Ngành</h3>
+          <p class="pricing-subtitle" data-i18n="plan3_sub">
+            Dành cho Tổng công ty nhiều đơn vị thành viên cần theo dõi không giới hạn lĩnh vực và tích hợp hệ thống nội bộ.
+          </p>
+
+          <div class="pricing-price-box">
+            <div class="price-main-line">
+              <span class="price-amount price-custom" data-i18n="plan3_price">Báo giá riêng</span>
+              <span class="price-period" data-i18n="plan3_period">/ theo quy mô đơn vị</span>
+            </div>
+            <div class="setup-fee-row">
+              <span data-i18n="plan3_setup_lbl">Triển khai &amp; Cài đặt:</span>
+              <strong style="color: var(--blue-primary);" data-i18n="plan3_setup_val">Thiết kế theo yêu cầu</strong>
+            </div>
+          </div>
+
+          <div class="role-quota-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span data-i18n="plan3_quota">Không giới hạn Lĩnh vực &amp; Công&nbsp;ty thành viên</span>
+          </div>
+
+          <ul class="pricing-feature-list">
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan3_f1"><strong>Không giới hạn Lĩnh vực &amp; Đơn vị thành viên:</strong> Quản lý tập trung nhiều công ty con và liên danh dự thầu.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan3_f2"><strong>Cài đặt trên máy chủ riêng theo yêu cầu:</strong> Đảm bảo an toàn và bảo mật tuyệt đối dữ liệu chiến lược của Tập đoàn.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan3_f3"><strong>Kết nối với phần mềm quản lý nội bộ:</strong> Đồng bộ trực tiếp danh sách gói thầu tiềm năng về hệ thống của doanh nghiệp.</span>
+            </li>
+            <li>
+              <span class="pricing-check">&#10003;</span>
+              <span data-i18n="plan3_f4"><strong>Phân quyền theo Chi nhánh &amp; Hỗ trợ 24/7:</strong> Đội ngũ kỹ thuật chuyên trách đồng hành và hỗ trợ xuyên suốt.</span>
+            </li>
+          </ul>
 
           <a href="#contact" onclick="selectPricingPlan('DAUTHAU_ENTERPRISE')" class="btn btn-outline btn-lg" style="width: 100%; justify-content: center;" data-i18n="plan3_cta">
             Liên Hệ Tư Vấn Riêng &rarr;
@@ -3018,7 +3081,7 @@
             Đăng ký ngay để đội ngũ HUDU hỗ trợ thiết lập tiêu chí ngành nghề, tầm vốn và nhận ngay danh sách các gói thầu đang mở phù hợp nhất.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 0.96rem; color: #E2E8F0;">
-            <span data-i18n="cta_b1">&#10003; Đầy đủ 100% tính năng thông minh</span>
+            <span data-i18n="cta_b1">&#10003; Mua cả năm khuyến mãi 1 tháng</span>
             <span data-i18n="cta_b2">&#10003; Có ngay danh sách gói thầu đang mở</span>
             <span data-i18n="cta_b3">&#10003; Kèm đường dẫn gốc chính thống</span>
           </div>
@@ -3051,9 +3114,9 @@
           <div class="form-group">
             <label data-i18n="form_plan_lbl">Gói dịch vụ lựa chọn</label>
             <select id="formProdSelect">
-              <option value="DAUTHAU_PREMIUM" data-i18n="form_opt_pro">Gói Nâng Cao (899k/tháng hoặc 8tr9/năm — 05 Tài khoản · 02 Lĩnh vực)</option>
-              <option value="DAUTHAU_BASIC" data-i18n="form_opt_starter">Gói Cơ Bản (499k/tháng hoặc 4tr9/năm — 01 Tài khoản · 01 Lĩnh vực)</option>
-              <option value="DAUTHAU_ENTERPRISE" data-i18n="form_opt_ent">Gói Tập Đoàn (Trên 05 Tài khoản · Đa lĩnh vực · Cài đặt riêng)</option>
+              <option value="DAUTHAU_PREMIUM" data-i18n="form_opt_pro">Gói Nâng Cao (962k/tháng hoặc 10tr582/năm — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)</option>
+              <option value="DAUTHAU_BASIC" data-i18n="form_opt_starter">Gói Cơ Bản (575k/tháng hoặc 6tr325/năm — 01 Lĩnh vực / 01 Công ty)</option>
+              <option value="DAUTHAU_ENTERPRISE" data-i18n="form_opt_ent">Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)</option>
             </select>
           </div>
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;" data-i18n="form_submit">
@@ -3262,51 +3325,51 @@
         sc_pkg_rev: "✓ Đã cập nhật thông báo mới nhất",
         sc_pkg_push: "✓ Đã báo qua Zalo & Điện thoại",
         sc_price_head: "Đăng Ký Theo Tháng Hoặc Trọn Năm",
-        sc_price_badge: "Đầy Đủ Tính Năng",
+        sc_price_badge: "Mua Năm KM 1 Tháng",
         sc_s_title: "GÓI CƠ BẢN",
         sc_p_title: "GÓI NÂNG CAO",
         sc_per_mo: "/tháng",
-        sc_s_yr: "Cả năm: 4.900.000đ/năm",
-        sc_p_yr: "Cả năm: 8.900.000đ/năm",
-        sc_s_sub: "01 Tài khoản · 01 Lĩnh vực",
-        sc_p_sub: "05 Tài khoản · 02 Lĩnh vực",
+        sc_s_yr: "Cả năm: 6.325.000đ/năm",
+        sc_p_yr: "Cả năm: 10.582.000đ/năm",
+        sc_s_sub: "01 Lĩnh vực (01 Công ty)",
+        sc_p_sub: "02 Lĩnh vực (02 Công ty) · SMS, Zalo",
         price_tag: "Bảng Giá Phần Mềm Đấu Thầu HUDU",
         price_title: "Chi Phí Hợp Lý Cho Doanh Nghiệp & Phòng Đấu Thầu",
-        price_desc: "Sử dụng <strong>đầy đủ 100% tính năng thông minh</strong>. Linh hoạt đăng ký theo tháng hoặc <strong>thanh toán cả năm để tiết kiệm lớn</strong>, hỗ trợ cài đặt tiêu chí năng lực hoàn toàn miễn phí.",
+        price_desc: "Tự động tìm kiếm, chấm điểm và chọn lọc gói thầu đúng năng lực. Linh hoạt đăng ký theo tháng hoặc <strong>mua cả năm để nhận khuyến mãi 1 tháng</strong>, hỗ trợ cài đặt tiêu chí miễn phí.",
         plan_per_month: "/ tháng",
         plan1_tier: "GÓI TIÊU CHUẨN",
-        plan1_name: "Gói Cơ Bản (01 Tài khoản)",
-        plan1_sub: "Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực ngành nghề, cần tự động tìm và chọn lọc gói thầu hàng ngày.",
+        plan1_name: "Gói Cơ Bản",
+        plan1_sub: "Phù hợp cho doanh nghiệp chuyên sâu 01 lĩnh vực (01 công ty), cần tự động tìm và chọn lọc gói thầu hàng ngày.",
         plan1_setup_lbl: "Ưu đãi đăng ký cả năm:",
-        plan1_setup_val: "4.900.000đ / năm (Tiết kiệm 1tr088)",
-        plan1_quota: "01 Tài khoản sử dụng · 01 Lĩnh vực ngành nghề",
-        plan1_f1: "<strong>Đầy đủ 100% tính năng:</strong> Sử dụng toàn bộ công cụ tìm kiếm, chấm điểm và chọn lọc gói thầu thông minh.",
-        plan1_f2: "<strong>Thiết lập tiêu chí riêng biệt, bảo mật:</strong> Cài đặt ngành nghề, tầm vốn, kinh nghiệm thi công cho 01 lĩnh vực hoạt động.",
+        plan1_setup_val: '6.325.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span>',
+        plan1_quota: "01 Lĩnh vực ngành nghề (01&nbsp;Công&nbsp;ty)",
+        plan1_f1: "<strong>Đầy đủ công cụ tìm &amp; lọc thầu thông minh:</strong> Sử dụng toàn bộ công cụ tìm kiếm, đọc tóm tắt hồ sơ mời thầu, chấm điểm và chọn lọc gói thầu.",
+        plan1_f2: "<strong>Thiết lập tiêu chí riêng biệt, bảo mật:</strong> Cài đặt ngành nghề, tầm vốn, kinh nghiệm thi công cho 01 lĩnh vực (01 công ty).",
         plan1_f3: "<strong>Chấm điểm phù hợp (0–10 điểm):</strong> Tự động ưu tiên tỉnh/thành trọng điểm và loại bỏ các mảng công việc đơn vị không nhận làm.",
         plan1_f4: "<strong>Tự động gộp tin sửa đổi, gia hạn:</strong> Không bị trùng lặp bản tin và rà soát ngay toàn bộ gói thầu đang còn hạn nộp.",
-        plan1_f5: "<strong>Nhận tin nhanh qua Zalo, Điện thoại, Email:</strong> Xem thuận tiện trên cả máy tính và điện thoại kèm đường dẫn gốc chính thống.",
+        plan1_f5: "<strong>Theo dõi trên Web, Ứng dụng &amp; Email:</strong> Tra cứu thuận tiện trên máy tính, ứng dụng điện thoại và nhận thông báo qua Email kèm đường dẫn gốc chính thống.",
         plan1_cta: "Đăng Ký Gói Cơ Bản →",
-        plan2_ribbon: "ĐƯỢC CHỌN NHIỀU NHẤT · 05 TÀI KHOẢN & 02 LĨNH VỰC",
+        plan2_ribbon: "ĐƯỢC CHỌN NHIỀU NHẤT · 02 LĨNH VỰC",
         plan2_tier: "GÓI NÂNG CAO",
-        plan2_name: "Gói Nâng Cao (05 Tài khoản)",
-        plan2_sub: "Tối ưu cho doanh nghiệp hoạt động trên 02 lĩnh vực và cần phối hợp giữa Ban Giám đốc với Phòng Đấu thầu.",
+        plan2_name: "Gói Nâng Cao",
+        plan2_sub: "Tối ưu cho doanh nghiệp hoạt động trên 02 lĩnh vực (02 công ty) và cần nhận thông báo gói thầu tức thì qua SMS, Zalo.",
         plan2_setup_lbl: "Ưu đãi đăng ký cả năm:",
-        plan2_setup_val: "8.900.000đ / năm (Tiết kiệm 1tr888)",
-        plan2_quota: "05 Tài khoản sử dụng · 02 Lĩnh vực ngành nghề",
+        plan2_setup_val: '10.582.000đ / năm <span class="annual-promo-tag">(Khuyến mãi 1 tháng)</span>',
+        plan2_quota: "02 Lĩnh vực ngành nghề (02&nbsp;Công&nbsp;ty)",
         plan2_f1: "<strong>Trọn bộ tính năng Gói Cơ Bản:</strong> Tự động đọc tóm tắt hồ sơ mời thầu, chấm điểm độ phù hợp và chọn lọc gói thầu đúng tầm vốn.",
-        plan2_f2: "<strong>Mở rộng 02 Lĩnh vực ngành nghề:</strong> Theo dõi đồng thời 02 mảng hoạt động khác nhau của doanh nghiệp.",
-        plan2_f3: "<strong>05 Tài khoản làm việc nhóm:</strong> Cấp tài khoản riêng cho Giám đốc, Trưởng phòng và Chuyên viên đấu thầu cùng theo dõi.",
+        plan2_f2: "<strong>Mở rộng 02 Lĩnh vực (02 Công ty):</strong> Thiết lập tiêu chí năng lực và theo dõi đồng thời 02 lĩnh vực ngành nghề hoặc 02 công ty khác nhau.",
+        plan2_f3: "<strong>Báo tin tức thì qua SMS &amp; Zalo:</strong> Tự động gửi thông báo gói thầu phù hợp ngay lập tức về tin nhắn SMS và Zalo (chỉ có từ Gói Nâng Cao).",
         plan2_f4: "<strong>Quản lý tiến độ chọn thầu:</strong> Đánh dấu rõ ràng các gói Đã xem, Quan tâm hoặc Quyết định tham gia dự thầu.",
-        plan2_f5: "<strong>Theo dõi việc tiếp nhận của nhân sự:</strong> Ban Giám đốc dễ dàng nắm bắt nhân viên nào đã mở xem thông báo gói thầu mới.",
+        plan2_f5: "<strong>Tách biệt danh sách &amp; cảnh báo theo từng công ty:</strong> Dễ dàng chuyển đổi giữa 02 lĩnh vực với bộ lọc năng lực, chấm điểm và nhận tin SMS/Zalo độc lập.",
         plan2_cta: "Đăng Ký Gói Nâng Cao →",
         plan3_tier: "GÓI TẬP ĐOÀN & TỔNG CÔNG TY",
         plan3_name: "Tổng Công Ty & Liên Danh Đa Ngành",
-        plan3_sub: "Dành cho Tổng công ty nhiều đơn vị thành viên cần trên 05 tài khoản và theo dõi nhiều lĩnh vực cùng lúc.",
+        plan3_sub: "Dành cho Tổng công ty nhiều đơn vị thành viên cần theo dõi không giới hạn lĩnh vực và tích hợp hệ thống nội bộ.",
         plan3_price: "Báo giá riêng",
         plan3_period: "/ theo quy mô đơn vị",
         plan3_setup_lbl: "Triển khai & Cài đặt:",
         plan3_setup_val: "Thiết kế theo yêu cầu",
-        plan3_quota: "Trên 05 Tài khoản · Không giới hạn Lĩnh vực",
+        plan3_quota: "Không giới hạn Lĩnh vực & Công&nbsp;ty thành viên",
         plan3_f1: "<strong>Không giới hạn Lĩnh vực &amp; Đơn vị thành viên:</strong> Quản lý tập trung nhiều công ty con và liên danh dự thầu.",
         plan3_f2: "<strong>Cài đặt trên máy chủ riêng theo yêu cầu:</strong> Đảm bảo an toàn và bảo mật tuyệt đối dữ liệu chiến lược của Tập đoàn.",
         plan3_f3: "<strong>Kết nối với phần mềm quản lý nội bộ:</strong> Đồng bộ trực tiếp danh sách gói thầu tiềm năng về hệ thống của doanh nghiệp.",
@@ -3345,7 +3408,7 @@
         cta_tag: "HUDU DauThau · Hỗ Trợ Cài Đặt Trọn Gói Trong 15 Phút",
         cta_title: "Sẵn Sàng Tìm Kiếm Gói Thầu Nhanh & Nhàn Hơn Cho Doanh Nghiệp?",
         cta_desc: "Đăng ký ngay để đội ngũ HUDU hỗ trợ thiết lập tiêu chí ngành nghề, tầm vốn và nhận ngay danh sách các gói thầu đang mở phù hợp nhất.",
-        cta_b1: "✓ Đầy đủ 100% tính năng thông minh",
+        cta_b1: "✓ Mua cả năm khuyến mãi 1 tháng",
         cta_b2: "✓ Có ngay danh sách gói thầu đang mở",
         cta_b3: "✓ Kèm đường dẫn gốc chính thống",
         cta_portal_lbl: "Hệ Thống Trực Tuyến Chính Thức",
@@ -3356,9 +3419,9 @@
         form_phone_lbl: "Số điện thoại / Zalo nhận thông báo thầu",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "Gói dịch vụ lựa chọn",
-        form_opt_pro: "Gói Nâng Cao (899k/tháng hoặc 8tr9/năm — 05 Tài khoản · 02 Lĩnh vực)",
-        form_opt_starter: "Gói Cơ Bản (499k/tháng hoặc 4tr9/năm — 01 Tài khoản · 01 Lĩnh vực)",
-        form_opt_ent: "Gói Tập Đoàn (Trên 05 Tài khoản · Đa lĩnh vực · Cài đặt riêng)",
+        form_opt_pro: "Gói Nâng Cao (962k/tháng hoặc 10tr582/năm — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)",
+        form_opt_starter: "Gói Cơ Bản (575k/tháng hoặc 6tr325/năm — 01 Lĩnh vực / 01 Công ty)",
+        form_opt_ent: "Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)",
         form_submit: "Gửi Yêu Cầu Đăng Ký",
         form_portal_lbl: "Đã có tài khoản hoặc muốn xem thử ngay?",
         form_toast: "✓ Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ hỗ trợ cài đặt ngay.",
@@ -3406,51 +3469,51 @@
         sc_pkg_rev: "✓ Merged revision notice (-00 → -01)",
         sc_pkg_push: "✓ Alerted via App & Zalo",
         sc_price_head: "Flexible Monthly or Discounted Annual Plans",
-        sc_price_badge: "Full Features",
+        sc_price_badge: "1 Month Free Yearly",
         sc_s_title: "BASIC PLAN",
         sc_p_title: "PREMIUM PLAN",
         sc_per_mo: "/month",
-        sc_s_yr: "Full year: 4,900,000đ/year",
-        sc_p_yr: "Full year: 8,900,000đ/year",
-        sc_s_sub: "01 Account · 01 Industry Domain",
-        sc_p_sub: "05 Accounts · 02 Industry Domains",
+        sc_s_yr: "Full year: 6,325,000đ/year",
+        sc_p_yr: "Full year: 10,582,000đ/year",
+        sc_s_sub: "01 Domain (01 Company)",
+        sc_p_sub: "02 Domains (02 Companies) · SMS, Zalo",
         price_tag: "Smart Tender Matching Pricing (HUDU DauThau)",
         price_title: "Smart Investment for Bidding & Technical Planning Teams",
-        price_desc: "Unlock <strong>100% of all smart features</strong> with flexible monthly billing or <strong>discounted annual billing</strong>, plus free initial capability filter setup.",
+        price_desc: "Automatically discover, score, and match tenders to your capability. Choose flexible monthly billing or <strong>annual billing with 1 month free</strong>, plus free initial capability filter setup.",
         plan_per_month: "/ month",
         plan1_tier: "STANDARD · BASIC PLAN",
-        plan1_name: "Basic Plan (01 Account · 01 Domain)",
-        plan1_sub: "Designed for contractors focusing on 01 core industry domain with full access to all intelligent tender analysis & matching features.",
+        plan1_name: "Basic Plan",
+        plan1_sub: "Designed for contractors focusing on 01 core domain (01 company) with intelligent daily tender discovery and matching.",
         plan1_setup_lbl: "Discounted annual billing:",
-        plan1_setup_val: "4,900,000đ / year (Save 1.08M)",
-        plan1_quota: "01 User Account · 01 Industry Domain",
-        plan1_f1: "<strong>100% Full Platform Features Included:</strong> Complete access to all algorithmic analysis, scoring, and smart tender matching tools with zero feature restrictions.",
-        plan1_f2: "<strong>Secure Internal Capability Criteria Setup:</strong> Configures annual revenue bounds, similar contract scale, construction grades (I–IV), and key equipment for <strong>01 capability domain</strong> with complete internal data privacy.",
+        plan1_setup_val: '6,325,000đ / year <span class="annual-promo-tag">(1 month free)</span>',
+        plan1_quota: "01 Industry Domain (01 Company)",
+        plan1_f1: "<strong>Full Smart Discovery &amp; Matching Tools:</strong> Complete access to algorithmic search, E-HSMT summary extraction, scoring, and smart filtering.",
+        plan1_f2: "<strong>Secure Internal Capability Criteria Setup:</strong> Configures revenue bounds, similar contract scale, construction grades (I–IV), and key equipment for <strong>01 domain (01 company)</strong> with full privacy.",
         plan1_f3: "<strong>Chapter III, Chapter V &amp; Multi-Dimensional 0–10 Scoring:</strong> Evaluates sector fit, target region &amp; province priority, Financial Scale bounds, technical specs, key personnel/equipment &amp; negative sector exclusion.",
         plan1_f4: "<strong>Revision Merging &amp; Instant Open-Tender Scan:</strong> Automatically merges addenda/extensions and scans all active open tenders immediately upon activation.",
-        plan1_f5: "<strong>Cross-Platform &amp; Multi-Channel Alerts:</strong> Access via Web &amp; iOS/Android App; receive instant alerts via App, Zalo, SMS, Email with official source links preserved.",
+        plan1_f5: "<strong>Web, Mobile App &amp; Email Access:</strong> Conveniently track tenders on Web and iOS/Android App, and receive Email updates with official source links preserved.",
         plan1_cta: "Subscribe to Basic →",
-        plan2_ribbon: "MOST POPULAR · 05 ACCOUNTS & 02 CAPABILITY DOMAINS",
+        plan2_ribbon: "MOST POPULAR · 02 DOMAINS",
         plan2_tier: "ADVANCED · PREMIUM PLAN",
-        plan2_name: "Premium Plan (05 Accounts · 02 Domains)",
-        plan2_sub: "Ideal for enterprises operating across 02 industry domains requiring seamless team collaboration between executives and bidding engineers.",
+        plan2_name: "Premium Plan",
+        plan2_sub: "Ideal for enterprises operating across 02 industry domains (02 companies) that need instant tender alerts via SMS and Zalo.",
         plan2_setup_lbl: "Discounted annual billing:",
-        plan2_setup_val: "8,900,000đ / year (Save 1.88M)",
-        plan2_quota: "05 User Accounts · 02 Industry Domains",
-        plan2_f1: "<strong>100% Full System Features Included:</strong> 2-tier algorithmic capability analysis, PDF E-HSMT Chapter III &amp; V extraction, region/province priority, negative sector exclusion, and Financial Scale matching.",
-        plan2_f2: "<strong>Expanded to 02 Industry Domains:</strong> Configure capability criteria and track tenders simultaneously across 02 distinct business domains.",
-        plan2_f3: "<strong>05 Team Collaboration Accounts:</strong> Dedicated accounts for Executives, Bidding Managers, and Proposal Engineers to work together.",
+        plan2_setup_val: '10,582,000đ / year <span class="annual-promo-tag">(1 month free)</span>',
+        plan2_quota: "02 Industry Domains (02 Companies)",
+        plan2_f1: "<strong>Everything in Basic Plan:</strong> 2-tier algorithmic capability analysis, PDF E-HSMT Chapter III &amp; V extraction, region/province priority, negative sector exclusion, and Financial Scale matching.",
+        plan2_f2: "<strong>Expanded to 02 Domains (02 Companies):</strong> Configure capability criteria and track tenders simultaneously across 02 distinct domains or 02 separate companies.",
+        plan2_f3: "<strong>Instant SMS &amp; Zalo Alerts:</strong> Automatically push matched tender notifications directly to SMS and Zalo in real time (exclusive to Premium &amp; above).",
         plan2_f4: "<strong>Bidding Workflow &amp; Status Management:</strong> Track tender pipeline stages from Unread → Viewed → Interested → Bid Decision.",
-        plan2_f5: "<strong>Staff Read-Receipt Tracking:</strong> Transparently monitor which team member received alerts, when they opened them, and link click activity.",
+        plan2_f5: "<strong>Dedicated Feeds &amp; Alert Rules per Company:</strong> Seamlessly switch between both domains with independent capability filters, scoring, and SMS/Zalo alert rules.",
         plan2_cta: "Subscribe to Premium →",
         plan3_tier: "CORPORATE · ENTERPRISE",
         plan3_name: "Holding Group & Multi-Domain JV",
-        plan3_sub: "For large corporations and joint ventures needing more than 05 accounts, multi-domain coverage, and internal ERP/CRM integration.",
+        plan3_sub: "For large corporations and joint ventures needing unlimited domain coverage, multiple member companies, and internal ERP/CRM integration.",
         plan3_price: "Custom Quote",
         plan3_period: "/ tailored to group scale",
         plan3_setup_lbl: "Deployment & Integration:",
         plan3_setup_val: "Tailored Turnkey Setup",
-        plan3_quota: "5+ User Accounts · Unlimited Capability Domains",
+        plan3_quota: "Unlimited Domains & Member Companies",
         plan3_f1: "<strong>Unlimited Domains &amp; Subsidiary Entities:</strong> Centrally manage multiple member companies and joint-venture capability criteria on one platform.",
         plan3_f2: "<strong>Dedicated On-Premise Server Deployment:</strong> Optional standalone installation on your corporate infrastructure for maximum strategic privacy.",
         plan3_f3: "<strong>Automated ERP / CRM Integration:</strong> Synchronize matched tender packages and fit scores directly into your internal enterprise workflow.",
@@ -3489,7 +3552,7 @@
         cta_tag: "HUDU DauThau · Fast 15-Minute Activation",
         cta_title: "Ready to Automate Tender Discovery for Your Business?",
         cta_desc: "Register now to configure secure internal Financial Scale capability filters and receive your matched open tenders today.",
-        cta_b1: "✓ 100% Full Smart Features Included",
+        cta_b1: "✓ 1 Month Free on Annual Billing",
         cta_b2: "✓ Instant Scan of Open Tenders",
         cta_b3: "✓ Official Source Links Preserved",
         cta_portal_lbl: "Official Web App Platform",
@@ -3500,9 +3563,9 @@
         form_phone_lbl: "Phone Number / Email for Tender Alerts",
         form_phone_ph: "090x xxx xxx / bidding@company.vn",
         form_plan_lbl: "Select Subscription Plan",
-        form_opt_pro: "DauThau Premium Plan (899k/mo or 8.9M/year — 05 Accounts · 02 Domains)",
-        form_opt_starter: "DauThau Basic Plan (499k/mo or 4.9M/year — 01 Account · 01 Domain)",
-        form_opt_ent: "DauThau Enterprise Plan (5+ Accounts · Multi-Domain & Custom Integration)",
+        form_opt_pro: "DauThau Premium Plan (962k/mo or 10.582M/year — 02 Domains / 02 Companies · SMS, Zalo Alerts)",
+        form_opt_starter: "DauThau Basic Plan (575k/mo or 6.325M/year — 01 Domain / 01 Company)",
+        form_opt_ent: "DauThau Enterprise Plan (Unlimited Domains · Multi-Company & Custom Integration)",
         form_submit: "Request Account Activation",
         form_portal_lbl: "Direct portal access:",
         form_toast: "✓ Request received! Our HUDU team will contact you to activate your system.",
@@ -3550,51 +3613,51 @@
         sc_pkg_rev: "✓ Enmienda unificada (-00 → -01)",
         sc_pkg_push: "✓ Notificado por App y Zalo",
         sc_price_head: "Planes Mensuales Flexibles o Ahorro Anual",
-        sc_price_badge: "Funciones Completas",
+        sc_price_badge: "1 Mes Gratis Anual",
         sc_s_title: "PLAN BASIC",
         sc_p_title: "PLAN PREMIUM",
         sc_per_mo: "/mes",
-        sc_s_yr: "Anual: 4.900.000đ/año",
-        sc_p_yr: "Anual: 8.900.000đ/año",
-        sc_s_sub: "01 Cuenta · 01 Dominio Sectorial",
-        sc_p_sub: "05 Cuentas · 02 Dominios Sectoriales",
+        sc_s_yr: "Anual: 6.325.000đ/año",
+        sc_p_yr: "Anual: 10.582.000đ/año",
+        sc_s_sub: "01 Dominio (01 Empresa)",
+        sc_p_sub: "02 Dominios (02 Empresas) · SMS, Zalo",
         price_tag: "Precios del Sistema de Licitaciones Inteligentes (HUDU DauThau)",
         price_title: "Inversión Óptima para Departamentos de Licitaciones",
-        price_desc: "Desbloquee el <strong>100% de las funciones inteligentes existentes</strong>, con pago mensual flexible o <strong>descuento por pago anual</strong> y configuración inicial gratuita de criterios.",
+        price_desc: "Busque, califique y seleccione licitaciones automáticamente. Pago mensual flexible o <strong>plan anual con 1 mes gratis</strong>, más configuración inicial gratuita de criterios.",
         plan_per_month: "/ mes",
         plan1_tier: "ESTÁNDAR · PLAN BASIC",
-        plan1_name: "Plan Basic (01 Cuenta · 01 Dominio)",
-        plan1_sub: "Para contratistas enfocados en 01 área de actividad con acceso completo a todas las funciones de análisis y ajuste inteligente.",
+        plan1_name: "Plan Basic",
+        plan1_sub: "Para contratistas enfocados en 01 dominio principal (01 empresa) con búsqueda y filtrado inteligente diario de licitaciones.",
         plan1_setup_lbl: "Oferta pago anual completo:",
-        plan1_setup_val: "4.900.000đ / año (Ahorre 1,08M)",
-        plan1_quota: "01 Cuenta (Account) · 01 Área Sectorial (01 Domain)",
-        plan1_f1: "<strong>100% de las funciones actuales incluidas:</strong> Acceso completo a todas las herramientas algorítmicas de análisis, calificación y filtrado sin restricciones.",
-        plan1_f2: "<strong>Configuración Segura de Criterios de Capacidad:</strong> Establece rangos de facturación, contratos similares, grado de obra (I–IV) y equipos para <strong>01 dominio de capacidad</strong> con total privacidad interna.",
+        plan1_setup_val: '6.325.000đ / año <span class="annual-promo-tag">(1 mes gratis)</span>',
+        plan1_quota: "01 Dominio Sectorial (01 Empresa)",
+        plan1_f1: "<strong>Herramientas completas de búsqueda y filtrado inteligente:</strong> Acceso a todo el análisis algorítmico, resumen de pliegos, calificación y selección.",
+        plan1_f2: "<strong>Configuración Segura de Criterios de Capacidad:</strong> Establece rangos de facturación, contratos similares, grado de obra (I–IV) y equipos para <strong>01 dominio (01 empresa)</strong> con total privacidad interna.",
         plan1_f3: "<strong>Análisis Capítulo III, Capítulo V y Puntaje Multidimensional 0–10:</strong> Evalúa especialidad, prioridad por región/provincia, límites Suelo/Techo, escala técnica, personal/equipos y exclusión de subsectores.",
         plan1_f4: "<strong>Fusión de enmiendas y Escaneo de licitaciones vigentes:</strong> Unifica avisos de prórroga/modificación y escanea todas las licitaciones abiertas al activar.",
-        plan1_f5: "<strong>Multiplataforma y Alertas Multicanal:</strong> Acceso en Web y App iOS/Android; alertas instantáneas por App, Zalo, SMS, Email conservando el enlace oficial.",
+        plan1_f5: "<strong>Acceso Web, App Móvil y Correo:</strong> Consulte licitaciones en Web y App iOS/Android, y reciba avisos por Correo conservando el enlace oficial.",
         plan1_cta: "Suscribir Plan Basic →",
-        plan2_ribbon: "MÁS POPULAR · 05 CUENTAS Y 02 DOMINIOS DE CAPACIDAD",
+        plan2_ribbon: "MÁS POPULAR · 02 DOMINIOS",
         plan2_tier: "AVANZADO · PLAN PREMIUM",
-        plan2_name: "Plan Premium (05 Cuentas · 02 Dominios)",
-        plan2_sub: "Óptimo para empresas que operan en 02 áreas sectoriales y requieren trabajo colaborativo entre Dirección y el equipo de Licitaciones.",
+        plan2_name: "Plan Premium",
+        plan2_sub: "Óptimo para empresas que operan en 02 dominios (02 empresas) y necesitan alertas inmediatas por SMS y Zalo.",
         plan2_setup_lbl: "Oferta pago anual completo:",
-        plan2_setup_val: "8.900.000đ / año (Ahorre 1,88M)",
-        plan2_quota: "05 Cuentas (Accounts) · 02 Áreas Sectoriales (02 Domains)",
-        plan2_f1: "<strong>100% de todas las funciones del sistema:</strong> Análisis algorítmico de 2 niveles, extracción PDF de Capítulos III y V, prioridad por región/provincia, exclusión de sectores no deseados y filtro Suelo/Techo.",
-        plan2_f2: "<strong>Ampliado a 02 Dominios Sectoriales (02 Domains):</strong> Configure criterios y busque licitaciones simultáneamente en 02 ramas de actividad de la empresa.",
-        plan2_f3: "<strong>05 Cuentas de Trabajo en Equipo (05 Accounts):</strong> Cuentas individuales para la Directiva, Jefe de Licitaciones e Ingenieros de Presupuestos.",
+        plan2_setup_val: '10.582.000đ / año <span class="annual-promo-tag">(1 mes gratis)</span>',
+        plan2_quota: "02 Dominios Sectoriales (02 Empresas)",
+        plan2_f1: "<strong>Todo lo incluido en el Plan Basic:</strong> Análisis algorítmico de 2 niveles, extracción PDF de Capítulos III y V, prioridad por región/provincia, exclusión de sectores no deseados y filtro Suelo/Techo.",
+        plan2_f2: "<strong>Ampliado a 02 Dominios (02 Empresas):</strong> Configure criterios y busque licitaciones simultáneamente en 02 áreas sectoriales o 02 empresas diferentes.",
+        plan2_f3: "<strong>Alertas Instantáneas por SMS y Zalo:</strong> Envío automático e inmediato de licitaciones compatibles por SMS y Zalo (exclusivo desde Plan Premium).",
         plan2_f4: "<strong>Gestión del Flujo de Licitación:</strong> Seguimiento del estado desde No visto → Visto → Interesado → Decisión de licitar.",
-        plan2_f5: "<strong>Control de Estado de Lectura del Personal:</strong> Verifique quién recibió la alerta, hora de apertura y clics en el enlace original.",
+        plan2_f5: "<strong>Listas y Alertas Independientes por Empresa:</strong> Alterne fácilmente entre ambos dominios con filtros de capacidad, puntajes y alertas SMS/Zalo propios.",
         plan2_cta: "Suscribir Plan Premium →",
         plan3_tier: "CORPORATIVO · ENTERPRISE",
         plan3_name: "Grupo Empresarial y Consorcio Multidominio",
-        plan3_sub: "Para corporaciones con múltiples filiales que requieren más de 05 cuentas, múltiples dominios e integración ERP/CRM.",
+        plan3_sub: "Para corporaciones con múltiples filiales que requieren cobertura ilimitada de dominios e integración ERP/CRM interna.",
         plan3_price: "A Medida",
         plan3_period: "/ según escala corporativa",
         plan3_setup_lbl: "Despliegue e Integración:",
         plan3_setup_val: "A Medida del Cliente",
-        plan3_quota: "Más de 05 Cuentas · Múltiples Dominios Ilimitados",
+        plan3_quota: "Dominios y Empresas Miembro Ilimitados",
         plan3_f1: "<strong>Dominios y Entidades Filiales Ilimitados:</strong> Gestione múltiples empresas miembro y consorcios en una sola plataforma.",
         plan3_f2: "<strong>Servidor Dedicado (On-Premise):</strong> Instalación independiente en la infraestructura del grupo para máxima confidencialidad estratégica.",
         plan3_f3: "<strong>Conexión Automática con ERP / CRM:</strong> Sincronización directa de licitaciones y puntajes de ajuste con el sistema interno de la empresa.",
@@ -3633,7 +3696,7 @@
         cta_tag: "HUDU DauThau · Activación Rápida en 15 Minutos",
         cta_title: "¿Listo para Automatizar la Búsqueda de Licitaciones?",
         cta_desc: "Regístrese hoy para configurar sus filtros Suelo/Techo con privacidad interna y recibir al instante las licitaciones abiertas compatibles.",
-        cta_b1: "✓ 100% de las funciones inteligentes incluidas",
+        cta_b1: "✓ 1 Mes Gratis en Pago Anual",
         cta_b2: "✓ Escaneo inmediato de licitaciones vigentes",
         cta_b3: "✓ Enlaces oficiales de origen garantizados",
         cta_portal_lbl: "Plataforma Web App Oficial",
@@ -3644,9 +3707,9 @@
         form_phone_lbl: "Teléfono / Correo para recibir alertas",
         form_phone_ph: "090x xxx xxx / licitaciones@empresa.vn",
         form_plan_lbl: "Plan seleccionado",
-        form_opt_pro: "DauThau Plan Premium (899k/mes o 8,9M/año — 05 Cuentas · 02 Dominios)",
-        form_opt_starter: "DauThau Plan Basic (499k/mes o 4,9M/año — 01 Cuenta · 01 Dominio)",
-        form_opt_ent: "DauThau Plan Enterprise (+05 Cuentas · Multidominio e Integración a Medida)",
+        form_opt_pro: "DauThau Plan Premium (962k/mes o 10,582M/año — 02 Dominios / 02 Empresas · SMS, Zalo)",
+        form_opt_starter: "DauThau Plan Basic (575k/mes o 6,325M/año — 01 Dominio / 01 Empresa)",
+        form_opt_ent: "DauThau Plan Enterprise (Dominios Ilimitados · Multiempresa e Integración a Medida)",
         form_submit: "Solicitar Activación de Cuenta",
         form_portal_lbl: "Acceso directo al sistema:",
         form_toast: "✓ ¡Solicitud registrada! El equipo de HUDU se pondrá en contacto de inmediato.",
@@ -3694,51 +3757,51 @@
         sc_pkg_rev: "✓ 已合并修正公告 (-00 → -01)",
         sc_pkg_push: "✓ 已通过 App 与 Zalo 推送",
         sc_price_head: "支持按月灵活订阅或包年特惠",
-        sc_price_badge: "全功能开放",
+        sc_price_badge: "包年赠送 1 个月",
         sc_s_title: "基础版 BASIC",
         sc_p_title: "高级版 PREMIUM",
         sc_per_mo: "/月",
-        sc_s_yr: "包年特惠: 4,900,000đ/年",
-        sc_p_yr: "包年特惠: 8,900,000đ/年",
-        sc_s_sub: "01 账号 · 01 专业领域 Domain",
-        sc_p_sub: "05 账号 · 02 专业领域 Domain",
+        sc_s_yr: "包年特惠: 6,325,000đ/年",
+        sc_p_yr: "包年特惠: 10,582,000đ/年",
+        sc_s_sub: "01 个领域 (01 家公司)",
+        sc_p_sub: "02 个领域 (02 家公司) · SMS, Zalo",
         price_tag: "智能招投标匹配系统价格表 (HUDU DauThau)",
         price_title: "为投标部与市场经营部打造的高回报投资",
-        price_desc: "解锁<strong>系统现有 100% 全部智能功能</strong>，支持按月灵活订阅或<strong>包年大幅立减优惠</strong>，免费初始化内部能力筛选指标。",
+        price_desc: "自动搜标、评分并精准匹配能力范围。支持按月灵活订阅或<strong>包年赠送 1 个月</strong>，免费初始化内部能力筛选指标。",
         plan_per_month: "/ 月",
         plan1_tier: "标准版 · BASIC",
-        plan1_name: "Basic 套餐 (01 Account · 01 Domain)",
-        plan1_sub: "适合专注于 01 个核心业务领域的承包商，完整享用系统全部智能算法分析与招投标匹配功能。",
+        plan1_name: "Basic 套餐",
+        plan1_sub: "适合专注于 01 个核心领域（01 家公司）的承包商，日常自动搜标并精准筛选合适标段。",
         plan1_setup_lbl: "包年特惠价格：",
-        plan1_setup_val: "4,900,000đ / 年 (立省 108.8万盾)",
-        plan1_quota: "01 个账号 (Account) · 01 个业务领域 (01 Domain)",
-        plan1_f1: "<strong>包含系统现有 100% 全部功能：</strong>完整开放所有算法解析、多维评分与智能筛标工具，无任何功能阉割。",
-        plan1_f2: "<strong>安全配置内部企业能力指标：</strong>配置年均营收、类似合同规模、工程等级（一至四级）与核心设备，管理 <strong>01 个能力领域 (Domain)</strong>，全面保护企业数据隐私。",
+        plan1_setup_val: '6,325,000đ / 年 <span class="annual-promo-tag">(赠送1个月)</span>',
+        plan1_quota: "01 个业务领域 (01 家公司)",
+        plan1_f1: "<strong>完整智能搜标与筛标工具：</strong>开放全部算法解析、标书摘要提取、多维评分与智能筛选功能。",
+        plan1_f2: "<strong>安全配置内部企业能力指标：</strong>配置年均营收、类似合同规模、工程等级（一至四级）与核心设备，管理 <strong>01 个领域（01 家公司）</strong>，全面保护数据隐私。",
         plan1_f3: "<strong>第三章、第五章解析与多维 0–10 评分：</strong>全面评估专业契合度、区域与重点省市优先、财务上下限、技术参数、人员/设备及排除不做行业。",
         plan1_f4: "<strong>合并变更公告与即刻扫描在招项目：</strong>自动合并澄清/延期通知，并在激活时立即扫描所有未截标项目。",
-        plan1_f5: "<strong>跨平台与全渠道通知：</strong>支持网页端与 iOS/Android App；通过 App、Zalo、短信、邮件即时推送并保留原始链接。",
+        plan1_f5: "<strong>网页端、手机 App 与邮件查看：</strong>支持电脑网页与 iOS/Android App 便捷查询及邮件提醒，完整保留官方原始链接。",
         plan1_cta: "订购 Basic 套餐 →",
-        plan2_ribbon: "最受欢迎 · 05 个账号 & 02 个能力领域 DOMAIN",
+        plan2_ribbon: "最受欢迎 · 02 个专业领域",
         plan2_tier: "高级版 · PREMIUM",
-        plan2_name: "Premium 套餐 (05 Accounts · 02 Domains)",
-        plan2_sub: "专为跨 02 个业务领域经营、需要管理层与投标工程师团队协同作业的企业打造。",
+        plan2_name: "Premium 套餐",
+        plan2_sub: "专为跨 02 个业务领域（02 家公司）经营、需要通过 SMS 与 Zalo 即时接收标讯的企业打造。",
         plan2_setup_lbl: "包年特惠价格：",
-        plan2_setup_val: "8,900,000đ / 年 (立省 188.8万盾)",
-        plan2_quota: "05 个账号 (Accounts) · 02 个业务领域 (02 Domains)",
-        plan2_f1: "<strong>包含系统现有 100% 全部功能：</strong>涵盖双层算法能力核验、PDF 标书第三章与第五章提取、区域/省市优先、自动排除不做行业及上下限精准匹配。",
-        plan2_f2: "<strong>扩展至 02 个业务领域 (02 Domains)：</strong>可同时为企业旗下的 02 个专业领域方向独立配置能力标准并追踪标讯。",
-        plan2_f3: "<strong>05 个团队协作账号 (05 Accounts)：</strong>为总经理、投标部经理及标书工程师分配独立账号协同跟进。",
+        plan2_setup_val: '10,582,000đ / 年 <span class="annual-promo-tag">(赠送1个月)</span>',
+        plan2_quota: "02 个业务领域 (02 家公司)",
+        plan2_f1: "<strong>包含 Basic 套餐全部功能：</strong>涵盖双层算法能力核验、PDF 标书第三章与第五章提取、区域/省市优先、自动排除不做行业及上下限精准匹配。",
+        plan2_f2: "<strong>扩展至 02 个领域 (02 家公司)：</strong>可同时为企业旗下的 02 个业务领域或 02 家不同公司独立配置能力标准并追踪标讯。",
+        plan2_f3: "<strong>SMS 短信与 Zalo 即时推送：</strong>自动将高匹配标讯实时推送至手机短信 (SMS) 与 Zalo（高级版及以上专属）。",
         plan2_f4: "<strong>投标流程与处理状态管理：</strong>全程跟踪项目状态：未读 → 已阅 → 关注 → 决定投标或放弃。",
-        plan2_f5: "<strong>团队成员已读回执追踪：</strong>透明掌握哪位成员已收到通知、打开时间及原始链接访问记录。",
+        plan2_f5: "<strong>按企业独立分栏与提醒规则：</strong>轻松切换 02 个业务领域，独立配置各自的能力标准、评分列表与 SMS/Zalo 提醒。",
         plan2_cta: "订购 Premium 套餐 →",
         plan3_tier: "集团定制版 · ENTERPRISE",
         plan3_name: "大型集团与多领域联合体",
-        plan3_sub: "面向拥有多家下属分子公司、需要超过 05 个账号、多业务领域及对接内部 ERP/CRM 的集团。",
+        plan3_sub: "面向拥有多家下属分子公司、需要不限业务领域追踪及对接内部 ERP/CRM 的集团。",
         plan3_price: "定制报价",
         plan3_period: "/ 按集团单位规模",
         plan3_setup_lbl: "部署与系统集成：",
         plan3_setup_val: "按需定制开发",
-        plan3_quota: "05 个以上账号 · 不限业务领域 Domain 数量",
+        plan3_quota: "不限业务领域与成员公司",
         plan3_f1: "<strong>不限业务领域 Domain 与成员单位：</strong>在同一平台集中管理多家成员企业与联合体投标标准。",
         plan3_f2: "<strong>企业私有服务器部署 (On-Premise)：</strong>支持在集团自有服务器独立部署，绝对保障投标数据与商业战略安全。",
         plan3_f3: "<strong>自动对接内部管理系统 (ERP/CRM)：</strong>将匹配标讯与算法评分直接同步至企业内部办公平台。",
@@ -3777,7 +3840,7 @@
         cta_tag: "HUDU DauThau · 15 分钟快速开通",
         cta_title: "准备好为您的企业实现自动化搜标与筛标了吗？",
         cta_desc: "立即登记，安全配置企业能力上下限匹配区间，并在今天获取所有匹配的在招项目清单。",
-        cta_b1: "✓ 包含 100% 全部现有智能功能",
+        cta_b1: "✓ 包年订阅赠送 1 个月",
         cta_b2: "✓ 自动扫描当前全部有效在招项目",
         cta_b3: "✓ 完整保留官方原始招标链接",
         cta_portal_lbl: "官方 Web App 平台",
@@ -3788,9 +3851,9 @@
         form_phone_lbl: "接收标讯的联系电话 / 企业邮箱",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "选择服务套餐",
-        form_opt_pro: "DauThau Premium 套餐 (899k/月 或 890万盾/年 — 05 账号 · 02 Domain)",
-        form_opt_starter: "DauThau Basic 套餐 (499k/月 或 490万盾/年 — 01 账号 · 01 Domain)",
-        form_opt_ent: "DauThau Enterprise 套餐 (05+ 账号 · 多领域 Domain 与专属系统对接)",
+        form_opt_pro: "DauThau Premium 套餐 (962k/月 或 1,058.2万盾/年 — 02 领域 / 02 公司 · SMS, Zalo)",
+        form_opt_starter: "DauThau Basic 套餐 (575k/月 或 632.5万盾/年 — 01 领域 / 01 公司)",
+        form_opt_ent: "DauThau Enterprise 套餐 (不限领域 · 多公司与专属系统对接)",
         form_submit: "提交账号激活申请",
         form_portal_lbl: "直接访问系统平台：",
         form_toast: "✓ 申请已收到！HUDU 团队将立即联系您协助开通系统。",
@@ -3838,51 +3901,51 @@
         sc_pkg_rev: "✓ 訂正公告を統合済 (-00 → -01)",
         sc_pkg_push: "✓ アプリ＆Zaloで通知済",
         sc_price_head: "柔軟な月額プラン・お得な年額一括プラン",
-        sc_price_badge: "フル機能搭載",
+        sc_price_badge: "年額1ヶ月無料",
         sc_s_title: "BASIC プラン",
         sc_p_title: "PREMIUM プラン",
         sc_per_mo: "/月",
-        sc_s_yr: "年額一括: 4,900,000đ/年",
-        sc_p_yr: "年額一括: 8,900,000đ/年",
-        sc_s_sub: "01 アカウント · 01 専門領域 Domain",
-        sc_p_sub: "05 アカウント · 02 専門領域 Domain",
+        sc_s_yr: "年額一括: 6,325,000đ/年",
+        sc_p_yr: "年額一括: 10,582,000đ/年",
+        sc_s_sub: "01 事業領域 (01社)",
+        sc_p_sub: "02 事業領域 (02社) · SMS, Zalo",
         price_tag: "スマート入札マッチングシステム料金表 (HUDU DauThau)",
         price_title: "入札担当部門・技術営業チームに最適な投資",
-        price_desc: "<strong>既存の全スマート機能を100%開放</strong>。柔軟な月額払いまたは<strong>大幅割引の年額一括払い</strong>を選択でき、能力基準の初期設定は無料です。",
+        price_desc: "入札案件を自動で検索・採点・選別。柔軟な月額払いまたは<strong>1ヶ月無料特典付きの年額払い</strong>を選択でき、能力基準の初期設定は無料です。",
         plan_per_month: "/ 月",
         plan1_tier: "スタンダード · BASIC",
-        plan1_name: "Basic プラン (01 Account · 01 Domain)",
-        plan1_sub: "01つの専門事業領域に特化し、すべてのスマート入札解析・適合度マッチング機能をフル活用したい企業に最適です。",
+        plan1_name: "Basic プラン",
+        plan1_sub: "01つの事業領域（01社）に特化し、毎日の入札案件発掘・選別を自動化したい企業に最適です。",
         plan1_setup_lbl: "年額一括払い優待価格：",
-        plan1_setup_val: "4,900,000đ / 年 (108.8万ドンお得)",
-        plan1_quota: "01 アカウント (Account) · 01 事業領域 (01 Domain)",
-        plan1_f1: "<strong>既存の全機能を100%フル提供：</strong>アルゴリズム解析、多角的スコアリング、スマート選別ツールのすべてを機能制限なしで利用可能。",
-        plan1_f2: "<strong>安全な社内能力基準の設定：</strong>平均売上高、類似契約規模、工事等級（I〜IV級）、主要機材を安全に設定し<strong>01事業領域 (Domain)</strong> を構築。",
+        plan1_setup_val: '6,325,000đ / 年 <span class="annual-promo-tag">(1ヶ月無料)</span>',
+        plan1_quota: "01 事業領域 (01社)",
+        plan1_f1: "<strong>充実のスマート入札検索・選別ツール：</strong>アルゴリズム解析、仕様書要約、適合度スコアリング、スマートフィルタを完備。",
+        plan1_f2: "<strong>安全な社内能力基準の設定：</strong>平均売上高、類似契約規模、工事等級（I〜IV級）、主要機材を安全に設定し<strong>01領域（01社）</strong>を管理。",
         plan1_f3: "<strong>第III章・第V章解析＆多角的0–10点スコアリング：</strong>専門性、重点地域・省市、下限/上限レンジ、技術仕様、主要人員/機材、対象外業種除外を総合評価。",
         plan1_f4: "<strong>訂正公告の自動統合＆公募中案件の即時スキャン：</strong>条件変更や期限延長を自動統合し、導入時に受付中の全案件を即座に抽出。",
-        plan1_f5: "<strong>マルチデバイス＆マルチチャネル通知：</strong>Web・iOS/Androidアプリ対応。アプリ・Zalo・SMS・メールで元リンク付き通知を即時配信。",
+        plan1_f5: "<strong>Web・モバイルアプリ＆メール対応：</strong>PCブラウザおよびiOS/Androidアプリで閲覧可能。メール通知と公式元リンクを完備。",
         plan1_cta: "Basic プランを申し込む →",
-        plan2_ribbon: "人気 No.1 · 05 アカウント＆ 02 専門領域 DOMAIN",
+        plan2_ribbon: "人気 No.1 · 02 事業領域",
         plan2_tier: "アドバンス · PREMIUM",
-        plan2_name: "Premium プラン (05 Accounts · 02 Domains)",
-        plan2_sub: "02つの事業領域を展開し、経営陣と入札技術チームの間でスムーズな情報共有・業務連携を行う企業に最適です。",
+        plan2_name: "Premium プラン",
+        plan2_sub: "02つの事業領域（02社）を展開し、SMSおよびZaloで入札通知をリアルタイムに受け取りたい企業に最適です。",
         plan2_setup_lbl: "年額一括払い優待価格：",
-        plan2_setup_val: "8,900,000đ / 年 (188.8万ドンお得)",
-        plan2_quota: "05 アカウント (Accounts) · 02 事業領域 (02 Domains)",
-        plan2_f1: "<strong>システムの全機能を100%フル搭載：</strong>2段階アルゴリズム能力解析、PDF第III章・第V章抽出、地域・省市優先、対象外業種の自動除外、下限/上限マッチングを完備。",
-        plan2_f2: "<strong>02つの専門事業領域 (02 Domains) に対応：</strong>自社の異なる2つの事業ドメインについて、能力基準の設定と案件追跡を同時実行。",
-        plan2_f3: "<strong>チーム連携用の 05 アカウント (05 Accounts)：</strong>経営陣、入札部門長、積算・技術エンジニアに個別アカウントを付与して共同管理。",
-        plan2_f4: "<strong>入札ワークフロー＆対応ステータス管理：</strong>未読 → 確認済 → 検討中 → 入札決定 / 見送りまでの進行状況をチームで一元管理。",
-        plan2_f5: "<strong>担当者の既読・リンク閲覧トラッキング：</strong>どのメンバーが通知を受け取り、いつ開封して元リンクを開いたかを透明に把握。",
+        plan2_setup_val: '10,582,000đ / 年 <span class="annual-promo-tag">(1ヶ月無料)</span>',
+        plan2_quota: "02 事業領域 (02社)",
+        plan2_f1: "<strong>Basic プランの全機能を収録：</strong>2段階アルゴリズム能力解析、PDF第III章・第V章抽出、地域・省市優先、対象外業種の自動除外、下限/上限マッチングを完備。",
+        plan2_f2: "<strong>02つの事業領域 (02社) に対応：</strong>異なる2つの事業領域または2社分の能力基準設定と案件追跡を同時に実行可能。",
+        plan2_f3: "<strong>SMS＆Zalo リアルタイム通知：</strong>適合度の高い入札案件を SMS および Zalo へ即時自動配信（Premiumプラン以上限定）。",
+        plan2_f4: "<strong>入札ワークフロー＆対応ステータス管理：</strong>未読 → 確認済 → 検討中 → 入札決定 / 見送りまでの進行状況を一元管理。",
+        plan2_f5: "<strong>企業・領域別の独立リスト＆通知設定：</strong>2つの事業領域をスムーズに切り替え、それぞれの能力条件とSMS/Zalo通知ルールを個別に管理。",
         plan2_cta: "Premium プランを申し込む →",
         plan3_tier: "エンタープライズ · ENTERPRISE",
         plan3_name: "ホールディングス＆多領域JV",
-        plan3_sub: "06名以上のアカウント、3つ以上の事業領域、および社内基幹システム (ERP/CRM) 連携が必要な大手企業グループ向け。",
+        plan3_sub: "複数のグループ企業、無制限の事業領域追跡、および社内基幹システム (ERP/CRM) 連携が必要な大手企業グループ向け。",
         plan3_price: "個別見積",
         plan3_period: "/ グループ規模に応じる",
         plan3_setup_lbl: "導入＆システム連携：",
         plan3_setup_val: "オーダーメイド構築",
-        plan3_quota: "06 アカウント以上 · 事業領域 Domain 数無制限",
+        plan3_quota: "事業領域＆グループ企業数 無制限",
         plan3_f1: "<strong>事業領域 Domain ＆グループ企業設定無制限：</strong>複数のグループ企業や共同企業体(JV)の能力基準を一元管理。",
         plan3_f2: "<strong>専用サーバー導入 (オンプレミス対応)：</strong>自社インフラ上への独立構築に対応し、入札データと戦略機密を完全保護。",
         plan3_f3: "<strong>社内 ERP / CRM への自動データ連携：</strong>抽出した案件情報と適合度スコアを社内の営業管理システムへ直接同期。",
@@ -3921,7 +3984,7 @@
         cta_tag: "HUDU DauThau · 最短15分でスピード開通",
         cta_title: "貴社の入札案件発掘を今すぐ自動化しませんか？",
         cta_desc: "今すぐお申し込みいただくと、安全な社内下限/上限レンジ設定により、公募中の適合案件リストを即日お届けします。",
-        cta_b1: "✓ 全スマート機能を100%フル開放",
+        cta_b1: "✓ 年額プランで1ヶ月無料",
         cta_b2: "✓ 公募中の全案件を即時自動スキャン",
         cta_b3: "✓ 公式の元リンクを完全保持",
         cta_portal_lbl: "公式 Web App プラットフォーム",
@@ -3932,9 +3995,9 @@
         form_phone_lbl: "通知を受け取る電話番号 / メールアドレス",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "ご希望のプラン",
-        form_opt_pro: "DauThau Premium プラン (899k/月 または 890万VND/年 — 05 アカウント · 02 Domain)",
-        form_opt_starter: "DauThau Basic プラン (499k/月 または 490万VND/年 — 01 アカウント · 01 Domain)",
-        form_opt_ent: "DauThau Enterprise プラン (06名以上 · マルチDomain＆専用連携)",
+        form_opt_pro: "DauThau Premium プラン (962k/月 または 1,058.2万VND/年 — 02 領域 / 02社 · SMS, Zalo)",
+        form_opt_starter: "DauThau Basic プラン (575k/月 または 632.5万VND/年 — 01 領域 / 01社)",
+        form_opt_ent: "DauThau Enterprise プラン (領域無制限 · 複数企業＆専用連携)",
         form_submit: "アカウント有効化を申し込む",
         form_portal_lbl: "システムへ直接アクセス：",
         form_toast: "✓ お申し込みを受け付けました！HUDUチームより速やかにご連絡いたします。",
@@ -3982,51 +4045,51 @@
         sc_pkg_rev: "✓ 정정공고 자동 병합 완료 (-00 → -01)",
         sc_pkg_push: "✓ 앱 & Zalo 알림 발송 완료",
         sc_price_head: "유연한 월간 구독 또는 연간 할인 요금제",
-        sc_price_badge: "전체 기능 포함",
+        sc_price_badge: "연간 1개월 무료",
         sc_s_title: "BASIC 플랜",
         sc_p_title: "PREMIUM 플랜",
         sc_per_mo: "/월",
-        sc_s_yr: "연간 결제: 4,900,000đ/년",
-        sc_p_yr: "연간 결제: 8,900,000đ/년",
-        sc_s_sub: "01 계정 · 01 전문 분야 Domain",
-        sc_p_sub: "05 계정 · 02 전문 분야 Domain",
+        sc_s_yr: "연간 결제: 6,325,000đ/년",
+        sc_p_yr: "연간 결제: 10,582,000đ/년",
+        sc_s_sub: "01개 분야 (01개 기업)",
+        sc_p_sub: "02개 분야 (02개 기업) · SMS, Zalo",
         price_tag: "스마트 입찰 매칭 시스템 요금표 (HUDU DauThau)",
         price_title: "입찰팀 및 기술영업부를 위한 최적의 투자",
-        price_desc: "<strong>시스템의 모든 스마트 기능을 100% 그대로 제공</strong>하며, 월간 구독 또는 <strong>대폭 할인된 연간 구독</strong>을 선택할 수 있고 초기 역량 기준 세팅비가 무료입니다.",
+        price_desc: "기업 역량에 맞는 입찰 공고를 자동으로 검색·평가·선별합니다. 월간 구독 또는 <strong>1개월 무료 연간 구독</strong>을 선택할 수 있으며 초기 기준 세팅비가 무료입니다.",
         plan_per_month: "/ 월",
         plan1_tier: "스탠다드 · BASIC",
-        plan1_name: "Basic 플랜 (01 Account · 01 Domain)",
-        plan1_sub: "01개 주력 사업 분야에 집중하며 시스템의 모든 스마트 입찰 분석 및 역량 매칭 기능을 제한 없이 활용하고자 하는 기업에 적합합니다.",
+        plan1_name: "Basic 플랜",
+        plan1_sub: "01개 핵심 사업 분야(01개 기업)에 집중하며 매일 입찰 공고를 자동으로 탐색·선별하고자 하는 기업에 적합합니다.",
         plan1_setup_lbl: "연간 일시불 할인 혜택:",
-        plan1_setup_val: "4,900,000đ / 년 (108.8만 동 절약)",
-        plan1_quota: "01개 계정 (Account) · 01개 전문 분야 (01 Domain)",
-        plan1_f1: "<strong>시스템의 모든 현행 기능 100% 제공:</strong> 기능 제한 없이 모든 알고리즘 문서 분석, 다차원 점수 산출 및 스마트 입찰 필터링 도구를 완비.",
-        plan1_f2: "<strong>안전한 내부 기업 역량 기준 설정:</strong> 연평균 매출, 유사 계약 실적, 공사 등급(I~IV급) 및 주요 장비를 안전하게 표준화하여 <strong>01개 역량 도메인(Domain)</strong> 설정.",
+        plan1_setup_val: '6,325,000đ / 년 <span class="annual-promo-tag">(1개월 무료)</span>',
+        plan1_quota: "01개 전문 분야 (01개 기업)",
+        plan1_f1: "<strong>완벽한 스마트 입찰 검색·선별 도구:</strong> 알고리즘 문서 분석, 입찰서 요약, 다차원 점수 산출 및 스마트 필터링 기능을 모두 제공합니다.",
+        plan1_f2: "<strong>안전한 내부 기업 역량 기준 설정:</strong> 연평균 매출, 유사 계약 실적, 공사 등급(I~IV급) 및 주요 장비를 안전하게 표준화하여 <strong>01개 분야(01개 기업)</strong>를 설정합니다.",
         plan1_f3: "<strong>제3장, 제5장 분석 및 다차원 0–10점 산출:</strong> 전문 업종, 선호 권역·시/도 우선순위, 하한/상한 재무 범위, 기술 규격, 핵심 인력/장비 및 비수행 업종 제외를 종합 평가.",
         plan1_f4: "<strong>정정공고 병합 및 진행 중인 입찰 즉시 스캔:</strong> 변경·연기 공고를 하나로 합치고 개통 즉시 마감 전인 모든 유효 입찰을 전수 조사.",
-        plan1_f5: "<strong>멀티 플랫폼 및 멀티채널 알림:</strong> 웹 및 iOS/Android 앱 지원; 앱, Zalo, SMS, 이메일로 원본 공고 링크와 함께 즉시 알림 발송.",
+        plan1_f5: "<strong>웹, 모바일 앱 및 이메일 지원:</strong> PC 웹 및 iOS/Android 앱에서 편리하게 조회하고 공식 원본 링크가 포함된 이메일 알림을 제공합니다.",
         plan1_cta: "Basic 플랜 신청하기 →",
-        plan2_ribbon: "인기 1위 · 05개 계정 & 02개 역량 도메인 DOMAIN",
+        plan2_ribbon: "인기 1위 · 02개 전문 분야",
         plan2_tier: "어드밴스드 · PREMIUM",
-        plan2_name: "Premium 플랜 (05 Accounts · 02 Domains)",
-        plan2_sub: "02개 사업 분야를 영위하며 경영진과 입찰 전담팀 간의 유기적인 협업과 진행 상태 관리가 필요한 기업에 최적입니다.",
+        plan2_name: "Premium 플랜",
+        plan2_sub: "02개 사업 분야(02개 기업)를 운영하며 SMS와 Zalo로 실시간 입찰 알림을 받아야 하는 기업에 최적입니다.",
         plan2_setup_lbl: "연간 일시불 할인 혜택:",
-        plan2_setup_val: "8,900,000đ / 년 (188.8만 동 절약)",
-        plan2_quota: "05개 계정 (Accounts) · 02개 전문 분야 (02 Domains)",
-        plan2_f1: "<strong>시스템의 모든 현행 기능 100% 포함:</strong> 2단계 알고리즘 역량 분석, PDF 제3장·제5장 추출, 권역/시·도 우선순위, 비수행 업종 자동 제외 및 하한/상한 매칭 완비.",
-        plan2_f2: "<strong>02개 전문 사업 분야 (02 Domains) 확장:</strong> 기업의 서로 다른 02개 사업 영역에 대해 각각 역량 기준을 설정하고 동시에 입찰 추적.",
-        plan2_f3: "<strong>팀 협업을 위한 05개 계정 (05 Accounts):</strong> 대표이사, 입찰팀장 및 공무·내역 엔지니어에게 개별 계정을 부여하여 함께 관리.",
+        plan2_setup_val: '10,582,000đ / 년 <span class="annual-promo-tag">(1개월 무료)</span>',
+        plan2_quota: "02개 전문 분야 (02개 기업)",
+        plan2_f1: "<strong>Basic 플랜의 모든 기능 포함:</strong> 2단계 알고리즘 역량 분석, PDF 제3장·제5장 추출, 권역/시·도 우선순위, 비수행 업종 자동 제외 및 하한/상한 매칭 완비.",
+        plan2_f2: "<strong>02개 전문 분야 (02개 기업) 확장:</strong> 서로 다른 02개 사업 분야 또는 02개 기업의 역량 기준을 설정하고 동시에 입찰 추적.",
+        plan2_f3: "<strong>SMS 및 Zalo 실시간 알림:</strong> 적합도가 높은 입찰 공고를 휴대폰 SMS와 Zalo로 즉시 자동 발송 (Premium 플랜 이상 전용).",
         plan2_f4: "<strong>입찰 워크플로우 및 처리 상태 관리:</strong> 미열람 → 열람 완료 → 관심 공고 → 입찰 참여 결정 또는 제외까지 전 과정을 체계적으로 추적.",
-        plan2_f5: "<strong>담당자 알림 열람 상태 확인 (Read-Receipt):</strong> 어느 직원이 알림을 받았고, 언제 열어보았으며 원본 링크를 클릭했는지 투명하게 파악.",
+        plan2_f5: "<strong>기업·분야별 독립 목록 및 알림 설정:</strong> 02개 사업 분야를 간편하게 전환하며 각 분야별 역량 조건과 SMS/Zalo 알림 규칙을 개별 관리.",
         plan2_cta: "Premium 플랜 신청하기 →",
         plan3_tier: "그룹사 맞춤형 · ENTERPRISE",
         plan3_name: "대기업 그룹 및 다분야 컨소시엄",
-        plan3_sub: "다수의 계열사를 보유하고 05개 초과 계정, 다중 도메인 및 사내 ERP/CRM 연동이 필요한 그룹사를 위한 플랜입니다.",
+        plan3_sub: "다수의 계열사를 보유하고 무제한 사업 분야 추적 및 사내 ERP/CRM 연동이 필요한 그룹사를 위한 플랜입니다.",
         plan3_price: "맞춤 견적",
         plan3_period: "/ 기업 규모별 협의",
         plan3_setup_lbl: "구축 및 시스템 연동:",
         plan3_setup_val: "요구사항 맞춤형 구축",
-        plan3_quota: "05개 초과 계정 · 전문 분야 Domain 무제한",
+        plan3_quota: "전문 분야 및 계열사 수 무제한",
         plan3_f1: "<strong>사업 분야 Domain 및 계열사 설정 무제한:</strong> 여러 계열사 및 컨소시엄의 역량 기준을 단일 플랫폼에서 중앙 통합 관리.",
         plan3_f2: "<strong>전용 서버 구축 (On-Premise):</strong> 그룹사 자체 인프라에 독립적으로 설치하여 입찰 데이터와 전략 보안을 완벽히 유지.",
         plan3_f3: "<strong>사내 ERP / CRM 자동 연동:</strong> 선별된 입찰 공고와 적합도 점수를 기업의 내부 업무 시스템으로 직접 동기화.",
@@ -4065,7 +4128,7 @@
         cta_tag: "HUDU DauThau · 15분 내 신속 개통",
         cta_title: "귀사의 입찰 발굴 프로세스를 지금 자동화하시겠습니까?",
         cta_desc: "지금 신청하여 사내 보안 하한/상한 역량 기준을 설정하고 오늘 바로 진행 중인 맞춤 입찰 목록을 받아보세요.",
-        cta_b1: "✓ 현행 모든 스마트 기능 100% 포함",
+        cta_b1: "✓ 연간 결제 시 1개월 무료",
         cta_b2: "✓ 진행 중인 입찰 공고 즉시 자동 스캔",
         cta_b3: "✓ 공식 원본 입찰 링크 완벽 보존",
         cta_portal_lbl: "공식 웹 앱 플랫폼",
@@ -4076,9 +4139,9 @@
         form_phone_lbl: "입찰 알림을 받을 연락처 / 이메일",
         form_phone_ph: "090x xxx xxx / dauthau@company.vn",
         form_plan_lbl: "선택 요금제",
-        form_opt_pro: "DauThau Premium 플랜 (899k/월 또는 890만동/년 — 05 계정 · 02 Domain)",
-        form_opt_starter: "DauThau Basic 플랜 (499k/월 또는 490만동/년 — 01 계정 · 01 Domain)",
-        form_opt_ent: "DauThau Enterprise 플랜 (05+ 계정 · 다중 Domain 및 맞춤형 연동)",
+        form_opt_pro: "DauThau Premium 플랜 (962k/월 또는 1,058.2만동/년 — 02개 분야 / 02개 기업 · SMS, Zalo)",
+        form_opt_starter: "DauThau Basic 플랜 (575k/월 또는 632.5만동/년 — 01개 분야 / 01개 기업)",
+        form_opt_ent: "DauThau Enterprise 플랜 (무제한 분야 · 다중 기업 및 맞춤형 연동)",
         form_submit: "계정 개통 요청하기",
         form_portal_lbl: "시스템 직접 접속:",
         form_toast: "✓ 요청이 접수되었습니다! HUDU 팀에서 즉시 연락드리겠습니다.",
