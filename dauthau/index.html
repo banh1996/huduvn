@@ -1331,7 +1331,8 @@
     }
 
     .form-group input,
-    .form-group select {
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       height: 40px;
       padding: 0 12px;
@@ -1344,6 +1345,14 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
+    .form-group textarea {
+      height: auto;
+      min-height: 76px;
+      padding: 9px 12px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
     .form-group select {
       min-height: 40px;
       height: auto;
@@ -1352,7 +1361,8 @@
     }
 
     .form-group input:focus-visible,
-    .form-group select:focus-visible {
+    .form-group select:focus-visible,
+    .form-group textarea:focus-visible {
       outline: 2px solid var(--blue-primary);
       outline-offset: 1px;
       border-color: var(--blue-primary);
@@ -3321,6 +3331,10 @@
               <option value="DAUTHAU_ENTERPRISE" data-i18n="form_opt_ent">Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="formNotesInput" data-i18n="form_notes_lbl">Ghi chú / Nội dung yêu cầu (không bắt buộc)</label>
+            <textarea id="formNotesInput" name="notes" rows="3" maxlength="2000" data-i18n-placeholder="form_notes_ph" placeholder="VD: Lĩnh vực ngành nghề, tỉnh thành, tầm vốn hoặc nhu cầu tư vấn thêm..."></textarea>
+          </div>
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;" data-i18n="form_submit">
             Gửi Yêu Cầu Đăng Ký
           </button>
@@ -3412,7 +3426,7 @@
     </div>
   </footer>
 
-  <script src="../lead-client.js?v=20261222"></script>
+  <script src="../lead-client.js?v=20261222b"></script>
   <script>
     (function initHeroCanvas() {
       const canvas = document.getElementById('heroCanvas');
@@ -3644,6 +3658,8 @@
         form_opt_pro: "Gói Nâng Cao (10tr582/năm hoặc 962k/tháng — 02 Lĩnh vực / 02 Công ty · Báo SMS, Zalo)",
         form_opt_starter: "Gói Cơ Bản (6tr325/năm hoặc 575k/tháng — 01 Lĩnh vực / 01 Công ty)",
         form_opt_ent: "Gói Tập Đoàn (Không giới hạn Lĩnh vực · Đa công ty · Cài đặt riêng)",
+        form_notes_lbl: "Ghi chú / Nội dung yêu cầu (không bắt buộc)",
+        form_notes_ph: "VD: Lĩnh vực ngành nghề, tỉnh thành, tầm vốn hoặc nhu cầu tư vấn thêm...",
         form_submit: "Gửi Yêu Cầu Đăng Ký",
         form_portal_lbl: "Đã có tài khoản hoặc muốn xem thử ngay?",
         form_toast: "✓ Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ hỗ trợ cài đặt ngay.",
@@ -3809,6 +3825,8 @@
         form_opt_pro: "DauThau Premium Plan (10.582M/year or 962k/mo — 02 Domains / 02 Companies · SMS, Zalo Alerts)",
         form_opt_starter: "DauThau Basic Plan (6.325M/year or 575k/mo — 01 Domain / 01 Company)",
         form_opt_ent: "DauThau Enterprise Plan (Unlimited Domains · Multi-Company & Custom Integration)",
+        form_notes_lbl: "Notes / Additional details (optional)",
+        form_notes_ph: "e.g., Industry sectors, regions, bid value range, or specific questions...",
         form_submit: "Request Account Activation",
         form_portal_lbl: "Direct portal access:",
         form_toast: "✓ Request received! Our HUDU team will contact you to activate your system.",
@@ -3974,6 +3992,8 @@
         form_opt_pro: "DauThau Plan Premium (10,582M/año o 962k/mes — 02 Dominios / 02 Empresas · SMS, Zalo)",
         form_opt_starter: "DauThau Plan Basic (6,325M/año o 575k/mes — 01 Dominio / 01 Empresa)",
         form_opt_ent: "DauThau Plan Enterprise (Dominios Ilimitados · Multiempresa e Integración a Medida)",
+        form_notes_lbl: "Notas / Detalles adicionales (opcional)",
+        form_notes_ph: "Ej: Sectores, regiones, rango de presupuesto o consultas adicionales...",
         form_submit: "Solicitar Activación de Cuenta",
         form_portal_lbl: "Acceso directo al sistema:",
         form_toast: "✓ ¡Solicitud registrada! El equipo de HUDU se pondrá en contacto de inmediato.",
@@ -4139,6 +4159,8 @@
         form_opt_pro: "DauThau Premium 套餐 (1,058.2万盾/年 或 962k/月 — 02 领域 / 02 公司 · SMS, Zalo)",
         form_opt_starter: "DauThau Basic 套餐 (632.5万盾/年 或 575k/月 — 01 领域 / 01 公司)",
         form_opt_ent: "DauThau Enterprise 套餐 (不限领域 · 多公司与专属系统对接)",
+        form_notes_lbl: "备注 / 需求说明（选填）",
+        form_notes_ph: "例如：行业领域、地区、标段金额范围或其他咨询需求...",
         form_submit: "提交账号激活申请",
         form_portal_lbl: "直接访问系统平台：",
         form_toast: "✓ 申请已收到！HUDU 团队将立即联系您协助开通系统。",
@@ -4304,6 +4326,8 @@
         form_opt_pro: "DauThau Premium プラン (1,058.2万VND/年 または 962k/月 — 02 領域 / 02社 · SMS, Zalo)",
         form_opt_starter: "DauThau Basic プラン (632.5万VND/年 または 575k/月 — 01 領域 / 01社)",
         form_opt_ent: "DauThau Enterprise プラン (領域無制限 · 複数企業＆専用連携)",
+        form_notes_lbl: "備考・ご要望（任意）",
+        form_notes_ph: "例：対象業種、地域、予算規模、その他ご相談内容...",
         form_submit: "アカウント有効化を申し込む",
         form_portal_lbl: "システムへ直接アクセス：",
         form_toast: "✓ お申し込みを受け付けました！HUDUチームより速やかにご連絡いたします。",
@@ -4469,6 +4493,8 @@
         form_opt_pro: "DauThau Premium 플랜 (1,058.2만동/년 또는 962k/월 — 02개 분야 / 02개 기업 · SMS, Zalo)",
         form_opt_starter: "DauThau Basic 플랜 (632.5만동/년 또는 575k/월 — 01개 분야 / 01개 기업)",
         form_opt_ent: "DauThau Enterprise 플랜 (무제한 분야 · 다중 기업 및 맞춤형 연동)",
+        form_notes_lbl: "메모 / 추가 요청 사항 (선택)",
+        form_notes_ph: "예: 업종 분야, 지역, 입찰 규모 또는 추가 문의 사항...",
         form_submit: "계정 개통 요청하기",
         form_portal_lbl: "시스템 직접 접속:",
         form_toast: "✓ 요청이 접수되었습니다! HUDU 팀에서 즉시 연락드리겠습니다.",

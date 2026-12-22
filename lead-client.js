@@ -98,6 +98,7 @@
     var phoneInput = document.getElementById('formPhoneInput');
     var emailInput = document.getElementById('formEmailInput');
     var planSelect = document.getElementById('formProdSelect');
+    var notesInput = document.getElementById('formNotesInput');
     var hpInput = document.getElementById('formWebsiteHp');
     var nameErr = document.getElementById('formNameError');
     var emailErr = document.getElementById('formEmailError');
@@ -313,6 +314,7 @@
 
       var phoneVal = phoneInput ? phoneInput.value.trim() : '';
       var emailVal = emailInput ? emailInput.value.trim() : '';
+      var notesVal = notesInput ? notesInput.value.trim() : '';
       var hpVal = hpInput ? hpInput.value.trim() : '';
 
       var payload = {
@@ -322,6 +324,7 @@
         email: emailVal ? emailVal.toLowerCase() : null,
         plan_code: meta.plan_code,
         billing_cycle: meta.billing_cycle !== undefined ? meta.billing_cycle : null,
+        notes: notesVal || null,
         lang: getLang(),
         source_page: window.location.pathname || '/',
         utm: _readUtm(),

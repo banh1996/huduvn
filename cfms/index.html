@@ -1235,7 +1235,8 @@
     }
 
     .form-group input,
-    .form-group select {
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       height: 44px;
       padding: 0 14px;
@@ -1248,6 +1249,14 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
+    .form-group textarea {
+      height: auto;
+      min-height: 78px;
+      padding: 10px 14px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
     .form-group select {
       min-height: 44px;
       height: auto;
@@ -1256,7 +1265,8 @@
     }
 
     .form-group input:focus-visible,
-    .form-group select:focus-visible {
+    .form-group select:focus-visible,
+    .form-group textarea:focus-visible {
       outline: 2px solid var(--blue-primary);
       outline-offset: 1px;
       border-color: var(--blue-primary);
@@ -2295,6 +2305,10 @@
               <option value="CFMS_ENTERPRISE" data-i18n="form_opt_ent">CFMS Gói Bệnh Viện &amp; Chuỗi (Báo giá theo quy mô)</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="formNotesInput" data-i18n="form_notes_lbl">Ghi chú / Nội dung yêu cầu (không bắt buộc)</label>
+            <textarea id="formNotesInput" name="notes" rows="3" maxlength="2000" data-i18n-placeholder="form_notes_ph" placeholder="VD: Số phòng khám, chuyên khoa, nhu cầu loa gọi số / TV / quét CCCD..."></textarea>
+          </div>
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;" data-i18n="form_submit">
             Gửi Yêu Cầu Khởi Tạo Hệ Thống
           </button>
@@ -2379,7 +2393,7 @@
     </div>
   </footer>
 
-  <script src="../lead-client.js?v=20261222"></script>
+  <script src="../lead-client.js?v=20261222b"></script>
   <script>
     (function initHeroCanvas() {
       const canvas = document.getElementById('heroCanvas');
@@ -2603,6 +2617,8 @@
         form_opt_prem: "CFMS Gói Nâng Cao (999k/tháng · Miễn phí lắp đặt · 100.000 hồ sơ · 10 Tài khoản/Vai trò)",
         form_opt_basic: "CFMS Gói Cơ Bản (499k/tháng + 1tr799 lắp đặt · 5.000 hồ sơ · 01 Tài khoản/Vai trò)",
         form_opt_ent: "CFMS Gói Bệnh Viện & Chuỗi (Báo giá theo quy mô)",
+        form_notes_lbl: "Ghi chú / Nội dung yêu cầu (không bắt buộc)",
+        form_notes_ph: "VD: Số phòng khám, chuyên khoa, nhu cầu loa gọi số / TV / quét CCCD...",
         form_submit: "Gửi Yêu Cầu Khởi Tạo Hệ Thống",
         form_toast: "✓ Đã ghi nhận yêu cầu! Đội ngũ HUDU sẽ liên hệ bàn giao sớm nhất.",
         form_sending: "Đang gửi yêu cầu...",
@@ -2761,6 +2777,8 @@
         form_opt_prem: "CFMS Premium Plan (999k/mo · Free Setup · 100,000 profiles · 10 Acc/Role)",
         form_opt_basic: "CFMS Basic Plan (499k/mo + 1,799k setup · 5,000 profiles · 01 Acc/Role)",
         form_opt_ent: "CFMS Enterprise Plan (Hospital / Multi-Branch Chain)",
+        form_notes_lbl: "Notes / Additional details (optional)",
+        form_notes_ph: "e.g., Number of rooms, specialties, queue display / audio / ID scanner needs...",
         form_submit: "Submit Setup Request",
         form_toast: "✓ Request received! Our HUDU team will contact you shortly.",
         form_sending: "Sending request...",
@@ -2919,6 +2937,8 @@
         form_opt_prem: "CFMS Plan Premium (999k/mes · Instalación gratis · 100.000 perfiles · 10 Cuentas/Rol)",
         form_opt_basic: "CFMS Plan Básico (499k/mes + 1.799k instalación · 5.000 perfiles · 01 Cuenta/Rol)",
         form_opt_ent: "CFMS Plan Enterprise (Hospital / Cadena de clínicas)",
+        form_notes_lbl: "Notas / Detalles adicionales (opcional)",
+        form_notes_ph: "Ej: Número de consultorios, especialidades, pantalla TV / audio / escáner...",
         form_submit: "Enviar Solicitud de Activación",
         form_toast: "✓ ¡Solicitud registrada! El equipo de HUDU se pondrá en contacto pronto.",
         form_sending: "Enviando solicitud...",
@@ -3077,6 +3097,8 @@
         form_opt_prem: "CFMS 高级版 Premium (999k/月 · 免安装费 · 100,000 份档案 · 10 账号/角色)",
         form_opt_basic: "CFMS 基础版 Basic (499k/月 + 1,799k 安装费 · 5,000 份档案 · 01 账号/角色)",
         form_opt_ent: "CFMS 医院定制版 Enterprise (综合医院 / 连锁诊所)",
+        form_notes_lbl: "备注 / 需求说明（选填）",
+        form_notes_ph: "例如：诊室数量、科室类型、叫号语音 / TV屏 / 证件扫描等需求...",
         form_submit: "提交系统开通申请",
         form_toast: "✓ 申请已收到！HUDU 团队将尽快联系您安排演示与交付。",
         form_sending: "正在提交...",
@@ -3235,6 +3257,8 @@
         form_opt_prem: "CFMS Premium プラン (999k/月 · 初期費用無料 · 100,000カルテ · 各ロール10名)",
         form_opt_basic: "CFMS Basic プラン (499k/月 + 初期1,799k · 5,000カルテ · 各ロール1名)",
         form_opt_ent: "CFMS Enterprise プラン (総合病院 / 複数分院チェーン)",
+        form_notes_lbl: "備考・ご要望（任意）",
+        form_notes_ph: "例：診察室数、診療科、音声呼出・待合TV・本人確認スキャンなどのご要望...",
         form_submit: "システム導入を申し込む",
         form_toast: "✓ お申し込みを受け付けました！HUDU チームより速やかにご連絡いたします。",
         form_sending: "送信中...",
@@ -3393,6 +3417,8 @@
         form_opt_prem: "CFMS 프리미엄 플랜 (999k/월 · 설치비 무료 · 100,000 프로필 · 역할당 10계정)",
         form_opt_basic: "CFMS 베이직 플랜 (499k/월 + 설치비 1,799k · 5,000 프로필 · 역할당 01계정)",
         form_opt_ent: "CFMS 엔터프라이즈 플랜 (종합병원 / 네트워크 의원)",
+        form_notes_lbl: "메모 / 추가 요청 사항 (선택)",
+        form_notes_ph: "예: 진료실 수, 진료과목, 음성 호출 / 대기 TV / 신분증 스캔 요구 사항...",
         form_submit: "시스템 개통 요청하기",
         form_toast: "✓ 요청이 접수되었습니다! HUDU 팀에서 빠르게 연락드리겠습니다.",
         form_sending: "요청 전송 중...",

@@ -1793,7 +1793,8 @@
     }
 
     .form-group input,
-    .form-group select {
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       height: 44px;
       padding: 0 14px;
@@ -1806,6 +1807,14 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
+    .form-group textarea {
+      height: auto;
+      min-height: 78px;
+      padding: 10px 14px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
     .form-group select {
       min-height: 44px;
       height: auto;
@@ -1814,7 +1823,8 @@
     }
 
     .form-group input:focus-visible,
-    .form-group select:focus-visible {
+    .form-group select:focus-visible,
+    .form-group textarea:focus-visible {
       outline: 2px solid var(--blue-primary);
       outline-offset: 1px;
       border-color: var(--blue-primary);
@@ -3117,6 +3127,10 @@
               <option value="all" data-i18n="form_opt_4">Tư vấn toàn bộ giải pháp HUDU</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="formNotesInput" data-i18n="form_notes_lbl">Ghi chú / Nội dung yêu cầu (không bắt buộc)</label>
+            <textarea id="formNotesInput" name="notes" rows="3" maxlength="2000" data-i18n-placeholder="form_notes_ph" placeholder="VD: Nhu cầu cụ thể về lĩnh vực đấu thầu, quy mô phòng khám hoặc câu hỏi thêm..."></textarea>
+          </div>
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; border-radius: 10px;" data-i18n="form_submit">
             Gửi Yêu Cầu Đăng Ký
           </button>
@@ -3202,7 +3216,7 @@
   </footer>
 
   <!-- ANIMATED TECH CONSTELLATION CANVAS + MULTI-LANGUAGE LOGIC -->
-  <script src="lead-client.js?v=20261222"></script>
+  <script src="lead-client.js?v=20261222b"></script>
   <script>
     (function initHeroCanvas() {
       const canvas = document.getElementById('heroCanvas');
@@ -3450,6 +3464,8 @@
         form_opt_cfms_ent: "Hệ thống Bệnh viện Đa khoa & Chuỗi Phòng khám",
         form_opt_3: "Phần mềm Điểm danh Phòng học & Trung tâm Đào tạo",
         form_opt_4: "Tư vấn toàn bộ giải pháp HUDU",
+        form_notes_lbl: "Ghi chú / Nội dung yêu cầu (không bắt buộc)",
+        form_notes_ph: "VD: Nhu cầu cụ thể về lĩnh vực đấu thầu, quy mô phòng khám hoặc câu hỏi thêm...",
         form_submit: "Gửi Yêu Cầu Đăng Ký",
         form_success: "✓ Đã ghi nhận thông tin! Đội ngũ HUDU sẽ liên hệ hỗ trợ ngay.",
         form_sending: "Đang gửi yêu cầu...",
@@ -3630,6 +3646,8 @@
         form_opt_cfms_ent: "CFMS/QMS Enterprise Plan — Hospitals & Multi-Branch Chains",
         form_opt_3: "HUDU CSMS — Education & Tutoring Center Management",
         form_opt_4: "Full HUDU Enterprise Suite",
+        form_notes_lbl: "Notes / Additional details (optional)",
+        form_notes_ph: "e.g., Specific tender sectors, clinic scale, or any questions for HUDU...",
         form_submit: "Submit Registration Request",
         form_success: "✓ Request received! Our engineering team at HUDU will contact you shortly.",
         form_sending: "Sending request...",
@@ -3810,6 +3828,8 @@
         form_opt_cfms_ent: "CFMS/QMS Plan Enterprise — Hospitales y Cadenas de Clínicas",
         form_opt_3: "HUDU CSMS — Gestión de Centros Educativos",
         form_opt_4: "Suite Empresarial Completa HUDU",
+        form_notes_lbl: "Notas / Detalles adicionales (opcional)",
+        form_notes_ph: "Ej: Sectores de licitación, tamaño de la clínica o consultas adicionales...",
         form_submit: "Enviar Solicitud",
         form_success: "✓ ¡Solicitud recibida! El equipo de HUDU se pondrá en contacto con usted pronto.",
         form_sending: "Enviando solicitud...",
@@ -3990,6 +4010,8 @@
         form_opt_cfms_ent: "CFMS/QMS 医院与连锁定制版 Enterprise",
         form_opt_3: "HUDU CSMS — 教培机构排课与学员管理系统",
         form_opt_4: "HUDU 全套企业级解决方案",
+        form_notes_lbl: "备注 / 需求说明（选填）",
+        form_notes_ph: "例如：招标行业需求、诊所规模或其他想咨询的问题...",
         form_submit: "提交预约申请",
         form_success: "✓ 提交成功！HUDU 技术团队将尽快与您联系。",
         form_sending: "正在提交...",
@@ -4170,6 +4192,8 @@
         form_opt_cfms_ent: "CFMS/QMS エンタープライズ — 総合病院・複数拠点",
         form_opt_3: "HUDU CSMS — 学習塾・教育機関向け管理システム",
         form_opt_4: "HUDU エンタープライズ統合スイート",
+        form_notes_lbl: "備考・ご要望（任意）",
+        form_notes_ph: "例：対象業種、クリニック規模、その他ご質問など...",
         form_submit: "申し込む",
         form_success: "✓ 受付いたしました。HUDU エンジニアリングチームより速やかにご連絡いたします。",
         form_sending: "送信中...",
@@ -4350,6 +4374,8 @@
         form_opt_cfms_ent: "CFMS/QMS 엔터프라이즈 — 종합병원 및 네트워크 의원",
         form_opt_3: "HUDU CSMS — 학원·교육기관 수강 및 출결 관리",
         form_opt_4: "HUDU 엔터프라이즈 통합 솔루션",
+        form_notes_lbl: "메모 / 추가 요청 사항 (선택)",
+        form_notes_ph: "예: 입찰 분야, 클리닉 규모 또는 HUDU에 문의할 내용...",
         form_submit: "상담 및 신청하기",
         form_success: "✓ 신청이 접수되었습니다! HUDU 기술팀에서 빠르게 연락드리겠습니다.",
         form_sending: "요청 전송 중...",
